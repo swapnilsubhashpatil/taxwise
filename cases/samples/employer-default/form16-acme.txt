@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Acme Analytics Pvt Ltd
+TAN: MUMA12345B
+Employee PAN: AKPPS4821K
+Employee Name: Priya Sharma
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | MUMAQ14821 | 400000 | 29250 | 29250
+Q2 | MUMAQ24821 | 400000 | 29250 | 29250
+Q3 | MUMAQ34821 | 400000 | 29250 | 29250
+Q4 | MUMAQ44821 | 400000 | 29250 | 29250
+
+PART B
+Gross Salary: 1600000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

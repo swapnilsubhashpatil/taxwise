@@ -1,0 +1,31 @@
+{
+  "caseId": "employer-default",
+  "asOf": "2026-12-15",
+  "pan": "AKPPS4821K",
+  "firstName": "Priya",
+  "lastName": "Sharma",
+  "dob": "1991-03-14",
+  "regime": "NEW",
+  "filedOn": "2026-07-20",
+  "intimationOn": "2026-10-20",
+  "demandId": "2026DM0004471",
+  "employers": [
+    {
+      "slug": "acme",
+      "name": "Acme Analytics Pvt Ltd",
+      "tan": "MUMA12345B",
+      "gross": 1600000,
+      "quarters": [
+        { "deducted": 29250 },
+        { "deducted": 29250 },
+        { "deducted": 29250 },
+        { "deducted": 29250, "in26as": 0 }
+      ]
+    }
+  ],
+  "otherIncome": { "interestDeposits": 25000 },
+  "ais": [
+    { "infoCode": "SFT-016(TD)", "description": "Interest income - term deposit", "sourceName": "Bharat Cooperative Bank", "sourceId": "BCBK00123A", "amount": 25000 },
+    { "infoCode": "TDS-192", "description": "Salary", "sourceName": "Acme Analytics Pvt Ltd", "sourceId": "MUMA12345B", "amount": 1200000 }
+  ]
+}
