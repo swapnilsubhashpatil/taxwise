@@ -4,7 +4,8 @@ conductor/
 .claude/
 CLAUDE.local.md
 
-# Scratch work: throwaway scripts, generated test batches, experiments
+# Local-only tests and scratch work (run, never committed)
+test/
 .scratch/
 
 # Secrets (ship .env.example only)
