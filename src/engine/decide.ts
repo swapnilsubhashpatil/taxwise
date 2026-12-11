@@ -200,8 +200,9 @@ function decide(c: CaseModel, tds: TdsReconciliation, income: IncomeReconciliati
       if (replay.variances.length) plan.notes.push("CPC changed some figures, but there is no demand to answer.");
     }
 
-    if (responseBy < c.asOf) plan.notes.push(`The 30-day response window ended on ${responseBy}. Respond now; interest u/s 220(2) runs on unpaid demand.`);
+    if (responseBy < c.asOf) plan.notes.push(`The 30-day response window ended on ${responseBy}. Respond now.`);
     if (plan.money.agreed.value > 0) {
+      if (responseBy < c.asOf) plan.notes.push("Interest u/s 220(2) runs on the unpaid agreed demand until it is paid.");
       plan.money.interest220ToDate = fig(interest220(plan.money.agreed.value, intimation.issuedOn, c.asOf), "engine#interest220");
     }
     if (intimation.adjustment245) {
