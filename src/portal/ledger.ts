@@ -55,6 +55,12 @@ export class Ledger {
     return full;
   }
 
+  async clear(): Promise<void> {
+    this.entries = [];
+    await mkdir(dirname(this.path), { recursive: true });
+    await writeFile(this.path, "[]");
+  }
+
   async verify(): Promise<{ ok: boolean; brokenAt: number | null }> {
     let prev = GENESIS;
     for (const e of await this.all()) {
