@@ -10,6 +10,7 @@ export interface McpServerOptions {
   token: string;
   tools: ToolDefinition[];
   log: (line: string) => void;
+  onReset?: () => Promise<void>;
 }
 
 const MAX_BODY_BYTES = 1024 * 1024;
@@ -49,6 +50,16 @@ export async function startMcpServer(options: McpServerOptions): Promise<{ url: 
     try {
       if (request.url === "/health") {
         response.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify({ ok: true, tools: options.tools.length }));
+        return;
+      }
+      if (request.url === "/admin/reset" && request.method === "POST" && options.onReset) {
+        if (!authorized(request.headers.authorization)) {
+          response.writeHead(401).end();
+          return;
+        }
+        await options.onReset();
+        options.log("desk reset: plans and ledger cleared");
+        response.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify({ ok: true }));
         return;
       }
       if (!request.url?.startsWith("/mcp")) {

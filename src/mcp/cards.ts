@@ -1,7 +1,7 @@
 import { formatInr } from "../domain/money.ts";
 import type { Analysis, Plan } from "../engine/decide.ts";
 import type { CorrectionCosts } from "../engine/itrU.ts";
-import { REASON_TEXT } from "../engine/reasonCodes.ts";
+import { REASON_LABEL, REASON_TEXT } from "../engine/reasonCodes.ts";
 
 const q = (s: unknown) =>
   `"${String(s ?? "").replace(/```/g, "'''").replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/[\r\n]+/g, " ")}"`;
@@ -53,7 +53,7 @@ export function decisionCard(analysis: Analysis): string {
       `Table([Col("Row", ${arr(v.map((x) => q(x.label)))}), Col("As filed", ${arr(v.map((x) => q(formatInr(x.taxpayer.value))))}), Col("CPC", ${arr(
         v.map((x) => q(formatInr(x.cpc.value))),
       )}), Col("Our engine", ${arr(v.map((x) => q(formatInr(x.engine.value))))}), Col("Why", ${arr(
-        v.map((x) => tag(x.reasons.join(", "), x.reasons.includes("UNEXPLAINED") ? "danger" : x.reasons.includes("CONSEQUENTIAL") ? "info" : "warning")),
+        v.map((x) => tag(x.reasons.map((r) => REASON_LABEL[r]).join(", "), x.reasons.includes("UNEXPLAINED") ? "danger" : x.reasons.includes("CONSEQUENTIAL") ? "info" : "warning")),
       )}), Col("Source", ${arr(v.map((x) => q(x.cpc.refs.join(" "))))})])`,
     );
   }

@@ -15,6 +15,7 @@ const server = await startMcpServer({
   port: cfg.mcpPort,
   token: cfg.mcpToken,
   tools,
+  onReset: () => desk.reset(),
   log: (line) => console.log(`[mcp] ${new Date().toISOString().slice(11, 19)} ${line}`),
 });
 console.log(`Kar Nirnay MCP server on ${server.url} (${tools.length} tools, cases from ${cfg.casesDir}, as of ${cfg.asOf()})`);

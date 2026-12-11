@@ -36,3 +36,23 @@ export const REASON_TEXT: Record<ReasonCode, string> = {
   AIS_OWNERSHIP_UNCLEAR: "The AIS item is from a joint account; who funded it decides whose income it is.",
   UNEXPLAINED: "The engine cannot explain this difference.",
 };
+
+export const REASON_LABEL: Record<ReasonCode, string> = {
+  TDS_MATCHED: "TDS matches",
+  TDS_UNDER_CLAIMED: "TDS under-claimed",
+  TDS_OVER_CLAIMED: "TDS over-claimed",
+  TDS_NOT_IN_26AS_DEDUCTOR_DEFAULT: "Deductor default",
+  TDS_UNMATCHED_IN_26AS: "26AS status U",
+  CPC_TDS_CREDIT_SHORT: "CPC short credit",
+  DOUBLE_STANDARD_DEDUCTION: "Std. deduction twice",
+  DEDUCTION_NOT_ALLOWED_NEW_REGIME: "Not allowed in new regime",
+  DEDUCTION_ABOVE_LIMIT: "Above limit",
+  ARITHMETIC_CORRECTION: "Arithmetic fix",
+  LATE_FILING_INTEREST_FEE: "Late filing",
+  CONSEQUENTIAL: "Follows from above",
+  INCOME_NOT_REPORTED: "Income not reported",
+  AIS_DUPLICATE: "AIS duplicate",
+  AIS_OTHER_PERSON: "Other person",
+  AIS_OWNERSHIP_UNCLEAR: "Ownership unclear",
+  UNEXPLAINED: "Unexplained",
+};

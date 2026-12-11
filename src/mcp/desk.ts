@@ -53,6 +53,11 @@ export class Desk {
     return { ...loaded, analysis };
   }
 
+  async reset(): Promise<void> {
+    this.plans.clear();
+    await this.ledger.clear();
+  }
+
   planFor(caseId: string): Analysis | undefined {
     return this.plans.get(caseId)?.analysis;
   }
