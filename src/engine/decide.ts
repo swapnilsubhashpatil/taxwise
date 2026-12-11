@@ -316,3 +316,15 @@ function headline(plan: Plan): string {
       return m.refund.value > 0 ? `No action needed. The refund of ${formatInr(m.refund.value)} matches the law.` : "No action needed. The intimation matches the law.";
   }
 }
+
+export const MONEY_ARG_KEYS = new Set(["amount", "disputedAmount", "agreedAmount", "tdsAmount", "additionalIncome", "extraTax", "extraInterest", "extraCharge"]);
+
+export function argsInRupees(args: Record<string, string | number>): Record<string, string | number> {
+  return Object.fromEntries(Object.entries(args).map(([k, v]) => [k, MONEY_ARG_KEYS.has(k) && typeof v === "number" ? v / 100 : v]));
+}
+
+export function argsInPaise(args: Record<string, unknown>): Record<string, string | number> {
+  return Object.fromEntries(
+    Object.entries(args).map(([k, v]) => [k, MONEY_ARG_KEYS.has(k) && typeof v === "number" ? Math.round(v * 100) : typeof v === "number" ? v : String(v ?? "")]),
+  );
+}
