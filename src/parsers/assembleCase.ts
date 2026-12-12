@@ -73,7 +73,9 @@ export function assembleCase(caseId: string, files: CaseFile[], asOf: IsoDate): 
   if (intimation) pans.set(CASE_FILES.intimation, intimation.pan);
   for (const f of form16) pans.set(f.file, f.pan);
   if (new Set(pans.values()).size > 1) {
-    issues.push(issue("PAN_MISMATCH", "stop", `PAN differs across files: ${[...pans].map(([f, p]) => `${f}=${maskPan(p)}`).join(", ")}`, [...pans.keys()]));
+    const reference = filed?.pan ?? [...pans.values()][0];
+    const differing = [...pans].filter(([, p]) => p !== reference).map(([f]) => f);
+    issues.push(issue("PAN_MISMATCH", "stop", `PAN in ${differing.join(", ")} does not match the return (${maskPan(reference ?? "")})`, [...pans.keys()]));
   }
   const ays = [form26as?.ay, intimation?.ay, ...form16.map((f) => f.ay)].filter((a): a is string => Boolean(a));
   if (ays.some((a) => a !== "2026-27")) {
