@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Lumen Media Pvt Ltd
+TAN: CHEL22334H
+Employee PAN: GHKPT5512S
+Employee Name: Kavya Thomas
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | CHELQ15512 | 375000 | 21500 | 21500
+Q2 | CHELQ25512 | 375000 | 21500 | 21500
+Q3 | CHELQ35512 | 375000 | 21500 | 21500
+Q4 | CHELQ45512 | 375000 | 21500 | 21500
+
+PART B
+Gross Salary: 1500000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

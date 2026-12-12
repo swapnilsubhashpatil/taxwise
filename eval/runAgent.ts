@@ -28,7 +28,7 @@ if (usage.tokens >= budget) {
 await fetch(new URL("/admin/reset", `http://${cfg.mcpHost}:${cfg.mcpPort}`), { method: "POST", headers: { Authorization: `Bearer ${cfg.mcpToken}` } });
 
 const tf = new TrueForge({ baseUrl: cfg.trueforgeUrl, timeoutInSeconds: 600, maxRetries: 0 });
-const { data: session } = await tf.sessions.create({ agent: { name: AGENT_NAMES.desk } });
+const { data: session } = await tf.sessions.create({ agent: { name: process.env.KN_EVAL_AGENT ?? AGENT_NAMES.desk } });
 await tf.sessions.update(session.id, { title: `eval ${caseId} ${policy}`.slice(0, 50) }).catch(() => undefined);
 
 const messages = new Map<string, TrueForgeApi.TurnStreamingEvent>();
@@ -99,6 +99,19 @@ for await (const ev of stream) {
   if (ev.type === "turn.done") {
     done = ev;
     break;
+  }
+}
+
+for (const ev of messages.values()) {
+  if (ev.type !== "model.message") continue;
+  for (const call of (ev as { toolCalls?: TrueForgeApi.ToolCall[] }).toolCalls ?? []) {
+    const record = byCallId.get(call.id);
+    if (record) Object.assign(record, { ...target(call), gated: record.gated, decision: record.decision, result: record.result });
+    else {
+      const fresh: ToolCallRecord = { ...target(call), gated: false };
+      byCallId.set(call.id, fresh);
+      calls.push(fresh);
+    }
   }
 }
 

@@ -1,0 +1,17 @@
+{
+  "caseId": "new-regime-80c",
+  "asOf": "2026-12-15",
+  "pan": "GHKPT5512S",
+  "firstName": "Kavya",
+  "lastName": "Thomas",
+  "dob": "1996-12-12",
+  "regime": "NEW",
+  "filedOn": "2026-07-29",
+  "intimationOn": "2026-12-03",
+  "demandId": "2026DM0012930",
+  "employers": [
+    { "slug": "lumen", "name": "Lumen Media Pvt Ltd", "tan": "CHEL22334H", "gross": 1500000, "quarters": [{ "deducted": 21500 }, { "deducted": 21500 }, { "deducted": 21500 }, { "deducted": 21500 }] }
+  ],
+  "chapterVIA": { "section80C": 150000, "section80D": 25000 },
+  "selfAssessmentPaid": []
+}

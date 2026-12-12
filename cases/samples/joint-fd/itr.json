@@ -1,0 +1,87 @@
+{
+  "ITR": {
+    "ITR1": {
+      "Form_ITR1": {
+        "FormName": "ITR-1",
+        "AssessmentYear": "2026-27",
+        "SchemaVer": "Ver1.1"
+      },
+      "PersonalInfo": {
+        "PAN": "DLMPK6634Q",
+        "AssesseeName": {
+          "FirstName": "Meera",
+          "SurNameOrOrgName": "Kulkarni"
+        },
+        "DOB": "1985-01-09"
+      },
+      "FilingStatus": {
+        "ReturnFileSec": 11,
+        "OptOutNewTaxRegime": "N"
+      },
+      "ITR1_IncomeDeductions": {
+        "GrossSalary": 1100000,
+        "DeductionUs16ia": 75000,
+        "IncomeFromSal": 1025000,
+        "OthersInc": {
+          "InterestSavings": 0,
+          "InterestDeposits": 0,
+          "Dividend": 0,
+          "Other": 0
+        },
+        "IncomeOthSrc": 0,
+        "GrossTotIncome": 1025000,
+        "DeductUndChapVIA": {
+          "Section80C": 0,
+          "Section80D": 0,
+          "Section80TTA": 0,
+          "Other": 0,
+          "TotalChapVIADeductions": 0
+        },
+        "TotalIncome": 1025000
+      },
+      "ITR1_TaxComputation": {
+        "TotalTaxPayable": 42500,
+        "Rebate87A": 42500,
+        "TaxPayableOnRebate": 0,
+        "EducationCess": 0,
+        "GrossTaxLiability": 0,
+        "NetTaxLiability": 0,
+        "IntrstPay": {
+          "IntrstPayUs234A": 0,
+          "IntrstPayUs234B": 0,
+          "IntrstPayUs234C": 0,
+          "LateFilingFee234F": 0
+        },
+        "TotTaxPlusIntrstPay": 0
+      },
+      "TaxPaid": {
+        "TaxesPaid": {
+          "AdvanceTax": 0,
+          "TDS": 0,
+          "TCS": 0,
+          "SelfAssessmentTax": 0,
+          "TotalTaxesPaid": 0
+        },
+        "BalTaxPayable": 0
+      },
+      "Refund": {
+        "RefundDue": 0
+      },
+      "TaxPayments": {
+        "TaxPayment": []
+      },
+      "TDSonSalaries": {
+        "TDSonSalary": [
+          {
+            "EmployerOrDeductorOrCollectDetl": {
+              "TAN": "PNEN44556F",
+              "EmployerOrDeductorOrCollecterName": "Nimbus Health Pvt Ltd"
+            },
+            "IncChrgSal": 1100000,
+            "TotalTDSSal": 0
+          }
+        ]
+      }
+    }
+  }
+}

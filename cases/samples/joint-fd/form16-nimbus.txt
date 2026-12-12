@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Nimbus Health Pvt Ltd
+TAN: PNEN44556F
+Employee PAN: DLMPK6634Q
+Employee Name: Meera Kulkarni
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | PNENQ16634 | 275000 | 0 | 0
+Q2 | PNENQ26634 | 275000 | 0 | 0
+Q3 | PNENQ36634 | 275000 | 0 | 0
+Q4 | PNENQ46634 | 275000 | 0 | 0
+
+PART B
+Gross Salary: 1100000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

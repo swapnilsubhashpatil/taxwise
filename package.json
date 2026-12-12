@@ -15,7 +15,8 @@
     "analyse": "node src/cli/analyse.ts",
     "serve": "node src/cli/serve.ts",
     "start": "node src/cli/start.ts",
-    "eval:agent": "node eval/runAgent.ts"
+    "eval:agent": "node eval/runAgent.ts",
+    "preflight": "node src/cli/preflight.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

@@ -1,0 +1,17 @@
+{
+  "caseId": "joint-fd",
+  "asOf": "2026-12-15",
+  "pan": "DLMPK6634Q",
+  "firstName": "Meera",
+  "lastName": "Kulkarni",
+  "dob": "1985-01-09",
+  "regime": "NEW",
+  "filedOn": "2026-07-18",
+  "employers": [
+    { "slug": "nimbus", "name": "Nimbus Health Pvt Ltd", "tan": "PNEN44556F", "gross": 1100000, "quarters": [{ "deducted": 0 }, { "deducted": 0 }, { "deducted": 0 }, { "deducted": 0 }] }
+  ],
+  "ais": [
+    { "infoCode": "SFT-016(TD)", "description": "Interest income - term deposit", "sourceName": "Deccan Bank Ltd", "sourceId": "DCCB00451M", "amount": 180000, "remarks": "Joint account (2 holders)" }
+  ],
+  "nudge": "Dear taxpayer, high-value interest income reported in your AIS for AY 2026-27 is not reflected in your return. You may revise your return by 31-12-2026."
+}

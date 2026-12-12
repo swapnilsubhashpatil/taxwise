@@ -1,0 +1,16 @@
+{
+  "caseId": "cpc-short-credit",
+  "asOf": "2026-12-15",
+  "pan": "EFTPS1209R",
+  "firstName": "Arjun",
+  "lastName": "Sen",
+  "dob": "1990-06-30",
+  "regime": "NEW",
+  "filedOn": "2026-07-10",
+  "intimationOn": "2026-12-01",
+  "demandId": "2026DM0011208",
+  "employers": [
+    { "slug": "quanta", "name": "Quanta Systems Ltd", "tan": "KOLQ77889G", "gross": 2000000, "quarters": [{ "deducted": 57000 }, { "deducted": 57000 }, { "deducted": 57000 }, { "deducted": 57000 }] }
+  ],
+  "cpcOverrides": { "tds": 171000 }
+}
