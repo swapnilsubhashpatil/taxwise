@@ -1,0 +1,49 @@
+{
+  "caseId": "bench-fd-fee-window",
+  "asOf": "2027-02-10",
+  "pan": "CXNPR2257H",
+  "firstName": "Anita",
+  "lastName": "Rao",
+  "dob": "1988-11-21",
+  "regime": "NEW",
+  "filedOn": "2026-07-28",
+  "employers": [
+    {
+      "slug": "orbit",
+      "name": "Orbit Logistics Pvt Ltd",
+      "tan": "PNEO11223E",
+      "gross": 1300000,
+      "quarters": [
+        {
+          "deducted": 6500
+        },
+        {
+          "deducted": 6500
+        },
+        {
+          "deducted": 6500
+        },
+        {
+          "deducted": 6500
+        }
+      ]
+    }
+  ],
+  "ais": [
+    {
+      "infoCode": "SFT-016(TD)",
+      "description": "Interest income - term deposit",
+      "sourceName": "Coastal Bank Ltd",
+      "sourceId": "CSTB00987K",
+      "amount": 40000
+    },
+    {
+      "infoCode": "SFT-016(TD)",
+      "description": "Interest income - term deposit",
+      "sourceName": "Coastal Bank Ltd",
+      "sourceId": "CSTB00987K",
+      "amount": 40000
+    }
+  ],
+  "nudge": "Dear taxpayer, information in your AIS for AY 2026-27 appears not to match your return of income. You may revise your return by 31-12-2026. Ignore if already compliant."
+}
