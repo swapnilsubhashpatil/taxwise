@@ -208,5 +208,10 @@ export function buildCaseFiles(spec: CaseSpec): CaseFile[] {
     if (!replay) throw new Error(`Cannot build intimation for ${spec.caseId}: ${model.issues.map((i) => i.message).join("; ")}`);
     files.push({ name: "intimation.txt", text: intimationText(spec, t.rows, replay.engineRows) });
   }
+  for (const edit of spec.edits) {
+    const file = files.find((f) => f.name === edit.file);
+    if (!file || !file.text.includes(edit.find)) throw new Error(`Edit for ${edit.file} did not match "${edit.find}"`);
+    file.text = file.text.replace(edit.find, edit.replace);
+  }
   return files;
 }

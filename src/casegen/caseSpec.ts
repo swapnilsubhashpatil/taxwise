@@ -58,6 +58,7 @@ export const caseSpecSchema = z.object({
   adjustment245: z.object({ amount: rupeesAmount, ay: z.string() }).optional(),
   nudge: z.string().optional(),
   answers: z.record(z.string(), z.string()).optional(),
+  edits: z.array(z.object({ file: z.string(), find: z.string(), replace: z.string() })).default([]),
 });
 
 export type CaseSpec = z.infer<typeof caseSpecSchema>;
