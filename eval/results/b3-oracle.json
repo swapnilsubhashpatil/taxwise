@@ -1,0 +1,8 @@
+{
+  "benchmark": "B3 engine vs independent oracle",
+  "seed": 20261215,
+  "randomCases": 500,
+  "checks": 1500,
+  "agreement": "1500/1500",
+  "mismatches": []
+}

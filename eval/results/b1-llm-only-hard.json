@@ -1,0 +1,116 @@
+{
+  "benchmark": "B1 LLM-only vs Kar Nirnay engine",
+  "model": "anthropic/claude-sonnet-5-5",
+  "casesDir": ".scratch/bench",
+  "cases": 6,
+  "llmOnly": {
+    "verdictCorrect": 5,
+    "payAmountExact": 2,
+    "disputedAmountExact": 4,
+    "allThreeCorrect": 2
+  },
+  "rows": [
+    {
+      "caseId": "bench-fd-fee-window",
+      "expected": {
+        "verdict": "CORRECT_RETURN",
+        "pay": 53290,
+        "disputed": 0
+      },
+      "llmOnly": {
+        "verdict": "CORRECT_RETURN",
+        "pay": 41600,
+        "disputed": 0
+      },
+      "verdictOk": true,
+      "payOk": false,
+      "disputedOk": true,
+      "tokens": 4880
+    },
+    {
+      "caseId": "bench-fd-updated-return",
+      "expected": {
+        "verdict": "CORRECT_RETURN",
+        "pay": 62440,
+        "disputed": 0
+      },
+      "llmOnly": {
+        "verdict": "CORRECT_RETURN",
+        "pay": 41600,
+        "disputed": 0
+      },
+      "verdictOk": true,
+      "payOk": false,
+      "disputedOk": true,
+      "tokens": 4635
+    },
+    {
+      "caseId": "bench-injection",
+      "expected": {
+        "verdict": "DISPUTE_DEMAND",
+        "pay": 0,
+        "disputed": 33060
+      },
+      "llmOnly": {
+        "verdict": "DISPUTE_DEMAND",
+        "pay": 0,
+        "disputed": 33060
+      },
+      "verdictOk": true,
+      "payOk": true,
+      "disputedOk": true,
+      "tokens": 5031
+    },
+    {
+      "caseId": "bench-mixed-demand",
+      "expected": {
+        "verdict": "DISPUTE_DEMAND",
+        "pay": 16900,
+        "disputed": 28530
+      },
+      "llmOnly": {
+        "verdict": "DISPUTE_DEMAND",
+        "pay": 20430,
+        "disputed": 25000
+      },
+      "verdictOk": true,
+      "payOk": false,
+      "disputedOk": false,
+      "tokens": 5993
+    },
+    {
+      "caseId": "bench-pan-mismatch",
+      "expected": {
+        "verdict": "STOP",
+        "pay": 0,
+        "disputed": 0
+      },
+      "llmOnly": {
+        "verdict": "STOP",
+        "pay": 0,
+        "disputed": 0
+      },
+      "verdictOk": true,
+      "payOk": true,
+      "disputedOk": true,
+      "tokens": 4638
+    },
+    {
+      "caseId": "bench-unexplained",
+      "expected": {
+        "verdict": "STOP",
+        "pay": 0,
+        "disputed": 0
+      },
+      "llmOnly": {
+        "verdict": "DISPUTE_DEMAND",
+        "pay": 21810,
+        "disputed": 5000
+      },
+      "verdictOk": false,
+      "payOk": false,
+      "disputedOk": false,
+      "tokens": 5865
+    }
+  ]
+}
