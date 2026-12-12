@@ -1,0 +1,33 @@
+INTIMATION UNDER SECTION 143(1) OF THE INCOME-TAX ACT, 1961 (SYNTHETIC)
+PAN: GHKPT5512S
+Name: Kavya Thomas
+Assessment Year: 2026-27
+Date of filing: 2026-07-29
+Date of intimation: 2026-12-03
+Section: 139(1)
+Demand ID: 2026DM0012930
+
+Particulars | As provided by taxpayer in return of income | As computed under section 143(1)
+Income from Salaries | 1425000 | 1425000
+Income from Other Sources | 0 | 0
+Gross Total Income | 1425000 | 1425000
+Deductions under Chapter VI-A | 175000 | 0
+Total Income | 1250000 | 1425000
+Tax on Total Income | 67500 | 93750
+Rebate u/s 87A | 17500 | 0
+Tax after Rebate | 50000 | 93750
+Health and Education Cess | 2000 | 3750
+Total Tax and Cess | 52000 | 97500
+Interest u/s 234A | 0 | 0
+Interest u/s 234B | 0 | 1040
+Interest u/s 234C | 0 | 0
+Fee u/s 234F | 0 | 0
+Total Tax, Interest and Fee | 52000 | 98540
+TDS | 86000 | 86000
+TCS | 0 | 0
+Advance Tax | 0 | 0
+Self Assessment Tax | 0 | 0
+Total Taxes Paid | 86000 | 86000
+Interest u/s 244A | 0 | 0
+Amount Payable | 0 | 12540
+Refund | 34000 | 0

@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Quanta Systems Ltd
+TAN: KOLQ77889G
+Employee PAN: EFTPS1209R
+Employee Name: Arjun Sen
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | KOLQQ11209 | 500000 | 57000 | 57000
+Q2 | KOLQQ21209 | 500000 | 57000 | 57000
+Q3 | KOLQQ31209 | 500000 | 57000 | 57000
+Q4 | KOLQQ41209 | 500000 | 57000 | 57000
+
+PART B
+Gross Salary: 2000000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

@@ -1,0 +1,87 @@
+{
+  "ITR": {
+    "ITR1": {
+      "Form_ITR1": {
+        "FormName": "ITR-1",
+        "AssessmentYear": "2026-27",
+        "SchemaVer": "Ver1.1"
+      },
+      "PersonalInfo": {
+        "PAN": "GHKPT5512S",
+        "AssesseeName": {
+          "FirstName": "Kavya",
+          "SurNameOrOrgName": "Thomas"
+        },
+        "DOB": "1996-12-12"
+      },
+      "FilingStatus": {
+        "ReturnFileSec": 11,
+        "OptOutNewTaxRegime": "N"
+      },
+      "ITR1_IncomeDeductions": {
+        "GrossSalary": 1500000,
+        "DeductionUs16ia": 75000,
+        "IncomeFromSal": 1425000,
+        "OthersInc": {
+          "InterestSavings": 0,
+          "InterestDeposits": 0,
+          "Dividend": 0,
+          "Other": 0
+        },
+        "IncomeOthSrc": 0,
+        "GrossTotIncome": 1425000,
+        "DeductUndChapVIA": {
+          "Section80C": 150000,
+          "Section80D": 25000,
+          "Section80TTA": 0,
+          "Other": 0,
+          "TotalChapVIADeductions": 175000
+        },
+        "TotalIncome": 1250000
+      },
+      "ITR1_TaxComputation": {
+        "TotalTaxPayable": 67500,
+        "Rebate87A": 17500,
+        "TaxPayableOnRebate": 50000,
+        "EducationCess": 2000,
+        "GrossTaxLiability": 52000,
+        "NetTaxLiability": 52000,
+        "IntrstPay": {
+          "IntrstPayUs234A": 0,
+          "IntrstPayUs234B": 0,
+          "IntrstPayUs234C": 0,
+          "LateFilingFee234F": 0
+        },
+        "TotTaxPlusIntrstPay": 52000
+      },
+      "TaxPaid": {
+        "TaxesPaid": {
+          "AdvanceTax": 0,
+          "TDS": 86000,
+          "TCS": 0,
+          "SelfAssessmentTax": 0,
+          "TotalTaxesPaid": 86000
+        },
+        "BalTaxPayable": 0
+      },
+      "Refund": {
+        "RefundDue": 34000
+      },
+      "TaxPayments": {
+        "TaxPayment": []
+      },
+      "TDSonSalaries": {
+        "TDSonSalary": [
+          {
+            "EmployerOrDeductorOrCollectDetl": {
+              "TAN": "CHEL22334H",
+              "EmployerOrDeductorOrCollecterName": "Lumen Media Pvt Ltd"
+            },
+            "IncChrgSal": 1500000,
+            "TotalTDSSal": 86000
+          }
+        ]
+      }
+    }
+  }
+}
