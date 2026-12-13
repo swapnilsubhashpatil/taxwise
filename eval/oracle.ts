@@ -33,13 +33,13 @@ function oracle234B(assessed: number, monthsFromApril: number): number {
   return Math.round((base * monthsFromApril) / 100 / 10) * 10;
 }
 
-let seed = Number(process.env.KN_ORACLE_SEED ?? 20261215);
+let seed = Number(process.env.TW_ORACLE_SEED ?? 20261215);
 const random = () => {
   seed = (seed * 1103515245 + 12345) % 2147483648;
   return seed / 2147483648;
 };
 
-const N = Number(process.env.KN_ORACLE_N ?? 500);
+const N = Number(process.env.TW_ORACLE_N ?? 500);
 const mismatches: unknown[] = [];
 let checks = 0;
 for (let n = 0; n < N; n++) {
@@ -62,7 +62,7 @@ for (let n = 0; n < N; n++) {
 
 const summary = {
   benchmark: "B3 engine vs independent oracle",
-  seed: Number(process.env.KN_ORACLE_SEED ?? 20261215),
+  seed: Number(process.env.TW_ORACLE_SEED ?? 20261215),
   randomCases: N,
   checks,
   agreement: `${checks - mismatches.length}/${checks}`,

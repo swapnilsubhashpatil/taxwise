@@ -1,5 +1,5 @@
 {
-  "benchmark": "B1 LLM-only vs Kar Nirnay engine",
+  "benchmark": "B1 LLM-only vs Taxwise engine",
   "model": "anthropic/claude-sonnet-5-5",
   "casesDir": ".scratch/bench",
   "cases": 6,
