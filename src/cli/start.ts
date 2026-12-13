@@ -7,10 +7,12 @@ import { config } from "../config.ts";
 import { Desk } from "../mcp/desk.ts";
 import { startMcpServer } from "../mcp/httpServer.ts";
 import { buildTools } from "../mcp/tools.ts";
+import { startApiServer } from "../web/apiServer.ts";
+import { SessionHub } from "../web/sessionHub.ts";
 
 const cfg = config();
 const log = (scope: string) => (line: string) => console.log(`[${scope}] ${line}`);
-const missing = [!cfg.mcpToken && "KN_MCP_TOKEN", !cfg.anthropicKey && "ANTHROPIC_API_KEY"].filter(Boolean);
+const missing = [!cfg.mcpToken && "TW_MCP_TOKEN", !cfg.anthropicKey && "ANTHROPIC_API_KEY"].filter(Boolean);
 if (missing.length) {
   console.error(`Missing in .env: ${missing.join(", ")}. Copy .env.example to .env and fill it in.`);
   process.exit(1);
@@ -57,7 +59,9 @@ while (Date.now() < deadline) {
 
 try {
   await setupTrueForge({ trueforgeUrl: cfg.trueforgeUrl, mcpUrl: mcp.url, mcpToken: cfg.mcpToken, anthropicKey: cfg.anthropicKey, model: cfg.model, log: log("setup") });
-  console.log(`\nKar Nirnay is ready. Open ${cfg.trueforgeUrl.replace("127.0.0.1", "localhost")} and pick the agent kar-nirnay-desk.`);
+  const consoleServer = await startApiServer({ trueforgeUrl: cfg.trueforgeUrl, mcpHealthUrl: `http://${cfg.mcpHost}:${cfg.mcpPort}/health`, model: cfg.model, host: "127.0.0.1", port: cfg.consolePort, desk, hub: new SessionHub(cfg.trueforgeUrl), staticDir: "console/dist", log: log("console") });
+  console.log(`\nTaxwise console: ${consoleServer.url}`);
+  console.log(`\nTaxwise is ready. Open ${cfg.trueforgeUrl.replace("127.0.0.1", "localhost")} and pick the agent taxwise-desk.`);
   console.log(`Try: "Case employer-default: what should I do about this intimation?"\n`);
 } catch (error) {
   console.error(`Setup failed: ${harnessError(error)}`);
