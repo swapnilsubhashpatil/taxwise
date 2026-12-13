@@ -238,10 +238,11 @@ function decide(c: CaseModel, tds: TdsReconciliation, income: IncomeReconciliati
     const corrected = computeTax({ ...input, otherSources: [...input.otherSources, income.totalUnderReported] });
     const extraTax = Math.max(0, corrected.totalTax.value - base.totalTax.value);
     const credits = replay?.tdsCreditUsed.value ?? tds.totalExpectedCredit.value;
-    const interestOn = (totalTax: number) =>
-      interest234B(totalTax - credits, filed.payments, c.asOf) + interest234C(totalTax - credits, filed.payments);
-    const extraInterest = Math.max(0, interestOn(corrected.totalTax.value) - interestOn(base.totalTax.value));
-    const costs = correctionCosts(extraTax, extraInterest, corrected.totalIncome.value, c.asOf);
+    const interestOnAt = (totalTax: number, date: string) =>
+      interest234B(totalTax - credits, filed.payments, date) + interest234C(totalTax - credits, filed.payments);
+    const interestAt = (date: string) => Math.max(0, interestOnAt(corrected.totalTax.value, date) - interestOnAt(base.totalTax.value, date));
+    const extraInterest = interestAt(c.asOf);
+    const costs = correctionCosts(extraTax, interestAt, corrected.totalIncome.value, c.asOf);
     plan.correction = costs;
     plan.reasons.push("INCOME_NOT_REPORTED");
     if (extraTax > 0 && costs.current) {
@@ -253,10 +254,10 @@ function decide(c: CaseModel, tds: TdsReconciliation, income: IncomeReconciliati
       addStep({
         tool: "file_return",
         args: { ay: RULES.ay, section, additionalIncome: income.totalUnderReported.value, extraTax, extraInterest, extraCharge: costs.current.extraCharge },
-        why: `${REASON_TEXT.INCOME_NOT_REPORTED} ${costs.current.label} is the cheapest correction available on ${c.asOf}.`,
+        why: `${REASON_TEXT.INCOME_NOT_REPORTED} ${costs.current.label} is the cheapest correction available on ${c.asOf}. File it after the challan is paid.`,
         decisionRow: row,
         deadline: costs.current.until,
-        blockedUntil: "the self-assessment tax challan is paid",
+        blockedUntil: null,
         irreversible: true,
         refs: income.totalUnderReported.refs,
       });
