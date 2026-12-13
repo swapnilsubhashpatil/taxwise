@@ -1,4 +1,4 @@
-export const PLAYBOOK = `Kar Nirnay playbook (AY 2026-27, Income-tax Act 1961)
+export const PLAYBOOK = `Taxwise playbook (AY 2026-27, Income-tax Act 1961)
 
 Decision rows
 D0  Stop: missing/unreadable file, PAN or AY mismatch, out of scope, or a CPC figure the engine cannot reproduce. Ask the user or refer to a CA. No drafts.

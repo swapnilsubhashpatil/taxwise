@@ -37,7 +37,7 @@ export async function setupTrueForge(o: SetupOptions): Promise<void> {
     manifest: {
       type: "remote",
       name: MCP_SERVER_NAME,
-      description: "Kar Nirnay income-tax notice desk tools (local)",
+      description: "Taxwise income-tax notice desk tools (local)",
       url: o.mcpUrl,
       auth: { type: "header", headers: { Authorization: `Bearer ${o.mcpToken}` } },
     },

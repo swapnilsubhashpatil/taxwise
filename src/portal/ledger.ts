@@ -46,7 +46,7 @@ export class Ledger {
     const prevHash = entries.at(-1)?.hash ?? GENESIS;
     const seq = entries.length + 1;
     const at = new Date().toISOString();
-    const acknowledgement = `KN-${entry.tool.slice(0, 4).toUpperCase()}-${createHash("sha256").update(`${prevHash}${seq}`).digest("hex").slice(0, 10).toUpperCase()}`;
+    const acknowledgement = `TW-${entry.tool.slice(0, 4).toUpperCase()}-${createHash("sha256").update(`${prevHash}${seq}`).digest("hex").slice(0, 10).toUpperCase()}`;
     const base = { seq, at, ...entry, acknowledgement, prevHash };
     const full: LedgerEntry = { ...base, hash: entryHash(base) };
     entries.push(full);

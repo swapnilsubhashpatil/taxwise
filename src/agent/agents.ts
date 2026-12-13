@@ -2,15 +2,15 @@ import { readFileSync } from "node:fs";
 import type { TrueForgeApi } from "@truefoundry/trueforge-sdk";
 import { GATED_TOOLS } from "../mcp/tools.ts";
 
-export const MCP_SERVER_NAME = "kar-nirnay";
+export const MCP_SERVER_NAME = "taxwise";
 
 export const AGENT_NAMES = {
-  desk: "kar-nirnay-desk",
-  batch: "kar-nirnay-batch",
-  watcher: "kar-nirnay-watcher",
+  desk: "taxwise-desk",
+  batch: "taxwise-batch",
+  watcher: "taxwise-watcher",
 } as const;
 
-export const SCHEDULE_NAME = "kar-nirnay-deadline-watch";
+export const SCHEDULE_NAME = "taxwise-deadline-watch";
 
 const READ_TOOLS = [
   "list_cases", "load_case", "reconcile_tds", "reconcile_income", "replay_intimation", "decide_actions",
@@ -41,7 +41,7 @@ export function agentSpecs(model: string): { name: string; description: string; 
   return [
     {
       name: AGENT_NAMES.desk,
-      description: "Kar Nirnay: reads a 143(1) intimation, demand or nudge, decides the remedy and acts on a mock portal with your approval.",
+      description: "Taxwise: reads a 143(1) intimation, demand or nudge, decides the remedy and acts on a mock portal with your approval.",
       manifest: spec(model, instructions("desk"), {
         name: MCP_SERVER_NAME,
         enableTools: ["@all"],
@@ -51,7 +51,7 @@ export function agentSpecs(model: string): { name: string; description: string; 
     },
     {
       name: AGENT_NAMES.batch,
-      description: "Kar Nirnay CA desk: triages every client case with sub-agents. Analysis only; action tools are disabled.",
+      description: "Taxwise CA desk: triages every client case with sub-agents. Analysis only; action tools are disabled.",
       manifest: spec(
         model,
         instructions("batch"),
@@ -61,7 +61,7 @@ export function agentSpecs(model: string): { name: string; description: string; 
     },
     {
       name: AGENT_NAMES.watcher,
-      description: "Kar Nirnay deadline watcher for the daily schedule. Read-only.",
+      description: "Taxwise deadline watcher for the daily schedule. Read-only.",
       manifest: spec(
         model,
         instructions("watcher"),

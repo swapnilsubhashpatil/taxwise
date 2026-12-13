@@ -1,8 +1,8 @@
-# Kar Nirnay · कर निर्णय
+# Taxwise
 
 **From tax notice to the right decision.** An income-tax notice-to-action agent built on [TrueForge](https://github.com/truefoundry/trueforge).
 
-A taxpayer, or the CA who serves them, gets a section 143(1) intimation, a tax demand or a CBDT nudge. Kar Nirnay:
+A taxpayer, or the CA who serves them, gets a section 143(1) intimation, a tax demand or a CBDT nudge. Taxwise:
 
 1. reads the case files: filed ITR JSON, Form 26AS, AIS, Form 16 and the intimation;
 2. recomputes every intimation row with a deterministic engine and gives each difference a reason;
@@ -16,19 +16,19 @@ Every figure is traced to a file and row. The model never computes money.
 Needs Node 22.18 or newer and an Anthropic API key.
 
 ```bash
-git clone <this repo> kar-nirnay
-cd kar-nirnay
+git clone <this repo> taxwise
+cd taxwise
 npm install
-cp .env.example .env          # then set ANTHROPIC_API_KEY and any long random KN_MCP_TOKEN
+cp .env.example .env          # then set ANTHROPIC_API_KEY and any long random TW_MCP_TOKEN
 npm start                     # MCP server + TrueForge 0.189.0 on 127.0.0.1, agents and schedule set up
 npm run preflight             # in a second terminal: every check should say PASS
 ```
 
-Open http://localhost:8790, choose the agent **kar-nirnay-desk** and ask:
+Open http://localhost:8790, choose the agent **taxwise-desk** and ask:
 
 > Case employer-default: what should I do about this intimation?
 
-For a CA desk, choose **kar-nirnay-batch** and ask it to triage all cases.
+For a CA desk, choose **taxwise-batch** and ask it to triage all cases.
 
 ## Sample cases (`cases/samples`)
 
@@ -49,7 +49,7 @@ Make your own case from a short spec: see [docs/input-card.md](docs/input-card.m
 TrueForge (sessions, approvals, question and visual cards, sub-agents, schedule)
    │  MCP over Streamable HTTP, 127.0.0.1, bearer token
    ▼
-Kar Nirnay MCP server: 18 tools (12 read-only, 2 write, 4 destructive)
+Taxwise MCP server: 18 tools (12 read-only, 2 write, 4 destructive)
    ├ parsers   ITR JSON, 26AS, AIS, Form 16, intimation, nudge: every number keeps its ref
    ├ engine    AY 2026-27 rules as data: tax, s.87A, interest 234A/B/C, 244A, 220(2), ITR-U tiers
    │           TDS and income reconciliation, intimation replay, decision table D0-D11
@@ -64,14 +64,14 @@ Kar Nirnay MCP server: 18 tools (12 read-only, 2 write, 4 destructive)
 - A PAN mismatch or a CPC figure the engine cannot reproduce stops the case.
 
 **Agents:**
-- `kar-nirnay-desk` acts with approval.
-- `kar-nirnay-batch` triages with one sub-agent per flagged case, with every action tool disabled.
-- `kar-nirnay-watcher` is read-only and runs from the paused daily 09:00 IST schedule `kar-nirnay-deadline-watch`.
+- `taxwise-desk` acts with approval.
+- `taxwise-batch` triages with one sub-agent per flagged case, with every action tool disabled.
+- `taxwise-watcher` is read-only and runs from the paused daily 09:00 IST schedule `taxwise-deadline-watch`.
 
 ## Benchmarks
 
 See [eval/results](eval/results/README.md).
-- Given the same files with no tools, the same model is fully correct on **7 of 12** cases; Kar Nirnay is correct on **12 of 12**.
+- Given the same files with no tools, the same model is fully correct on **7 of 12** cases; Taxwise is correct on **12 of 12**.
 - The engine agrees with an independent oracle on **1,500 of 1,500** checks.
 - A live case runs end to end in about 25 seconds.
 
@@ -88,7 +88,7 @@ See [eval/results](eval/results/README.md).
 
 ## Models and declarations
 
-- Agent model: `anthropic/claude-sonnet-5-5` through TrueForge (set `KN_MODEL`). The TrueFoundry gateway can be used instead as a custom provider.
+- Agent model: `anthropic/claude-sonnet-5-5` through TrueForge (set `TW_MODEL`). The TrueFoundry gateway can be used instead as a custom provider.
 - Reused from our Round 1 project (Anvil): the pattern of the localhost MCP HTTP server. Everything else is new.
 - AI coding tools were used during development (Claude Code).
 
