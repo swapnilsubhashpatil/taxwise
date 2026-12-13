@@ -25,7 +25,7 @@ await check("Node version", async () => {
 });
 await check(".env keys", async () => {
   must(cfg.anthropicKey, "ANTHROPIC_API_KEY missing");
-  must(cfg.mcpToken.length >= 16, "KN_MCP_TOKEN missing or shorter than 16 characters");
+  must(cfg.mcpToken.length >= 16, "TW_MCP_TOKEN missing or shorter than 16 characters");
   return `model ${cfg.model}`;
 });
 await check("Cases", async () => {

@@ -1,6 +1,6 @@
 # Input card
 
-A case is one folder. Kar Nirnay reads these files from it (text formats only; no scanned PDFs).
+A case is one folder. Taxwise reads these files from it (text formats only; no scanned PDFs).
 
 | File | Required | What it is | Format |
 |---|---|---|---|

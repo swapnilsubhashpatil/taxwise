@@ -24,7 +24,7 @@ export async function startMcpServer(options: McpServerOptions): Promise<{ url: 
   };
 
   const buildServer = () => {
-    const server = new McpServer({ name: "kar-nirnay", version: "0.1.0" });
+    const server = new McpServer({ name: "taxwise", version: "0.1.0" });
     for (const tool of options.tools) {
       server.registerTool(
         tool.name,

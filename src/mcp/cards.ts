@@ -35,7 +35,7 @@ export function decisionCard(analysis: Analysis): string {
   const p = new Program();
   p.set("root", "Stack([card])");
   const parts = ["hdr", "verdict", "kpis"];
-  p.set("hdr", `CardHeader(${q(`Kar Nirnay · ${plan.caseId}`)}, ${q(`AY 2026-27 · as of ${plan.asOf} · rows ${plan.decisionRows.join(", ")}`)})`);
+  p.set("hdr", `CardHeader(${q(`Taxwise · ${plan.caseId}`)}, ${q(`AY 2026-27 · as of ${plan.asOf} · rows ${plan.decisionRows.join(", ")}`)})`);
   p.set("verdict", `Callout(${q(VERDICT_VARIANT[plan.verdict])}, ${q(plan.headline)}, ${q(plan.reasons.map((r) => REASON_TEXT[r]).join(" ") || plan.stopReasons.join(" "))})`);
   p.set("kpis", 'Stack([k1, k2, k3, k4], "row", "m", "stretch", "start", true)');
   p.set("k1", kpi("Demand raised", formatInr(plan.money.demand.value)));
@@ -109,7 +109,7 @@ export function triageCard(rows: TriageRow[]): string {
   const sorted = [...rows].sort((a, b) => (a.nextDeadline ?? "9999").localeCompare(b.nextDeadline ?? "9999"));
   p.set("root", "Stack([card])");
   p.set("card", "Card([hdr, note, tbl])");
-  p.set("hdr", `CardHeader(${q("Kar Nirnay · CA desk triage")}, ${q(`${rows.length} clients, sorted by next deadline`)})`);
+  p.set("hdr", `CardHeader(${q("Taxwise · CA desk triage")}, ${q(`${rows.length} clients, sorted by next deadline`)})`);
   p.set("note", `Callout("info", "No action was taken", "Batch mode only analyses. Open a client to act; every action still needs your approval.")`);
   p.set(
     "tbl",
