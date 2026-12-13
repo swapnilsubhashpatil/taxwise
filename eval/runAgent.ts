@@ -16,19 +16,19 @@ interface ToolCallRecord {
 const cfg = config();
 const [caseId = "employer-default", policy = "approve", ...promptWords] = process.argv.slice(2) as [string?, Policy?, ...string[]];
 const prompt = promptWords.join(" ") || `Case ${caseId}: what should I do about this? Take the actions you recommend.`;
-const budget = Number(process.env.KN_EVAL_TOKEN_BUDGET ?? 1_500_000);
+const budget = Number(process.env.TW_EVAL_TOKEN_BUDGET ?? 1_500_000);
 const usagePath = ".data/eval-usage.json";
 
 const usage = JSON.parse(await readFile(usagePath, "utf8").catch(() => '{"tokens":0,"runs":0}')) as { tokens: number; runs: number };
 if (usage.tokens >= budget) {
-  console.error(`Eval token budget used up (${usage.tokens} of ${budget}). Raise KN_EVAL_TOKEN_BUDGET to continue.`);
+  console.error(`Eval token budget used up (${usage.tokens} of ${budget}). Raise TW_EVAL_TOKEN_BUDGET to continue.`);
   process.exit(1);
 }
 
 await fetch(new URL("/admin/reset", `http://${cfg.mcpHost}:${cfg.mcpPort}`), { method: "POST", headers: { Authorization: `Bearer ${cfg.mcpToken}` } });
 
 const tf = new TrueForge({ baseUrl: cfg.trueforgeUrl, timeoutInSeconds: 600, maxRetries: 0 });
-const { data: session } = await tf.sessions.create({ agent: { name: process.env.KN_EVAL_AGENT ?? AGENT_NAMES.desk } });
+const { data: session } = await tf.sessions.create({ agent: { name: process.env.TW_EVAL_AGENT ?? AGENT_NAMES.desk } });
 await tf.sessions.update(session.id, { title: `eval ${caseId} ${policy}`.slice(0, 50) }).catch(() => undefined);
 
 const messages = new Map<string, TrueForgeApi.TurnStreamingEvent>();
@@ -81,7 +81,7 @@ for await (const ev of stream) {
         calls.push(record);
       }
       if (ev.type === "tool.response_required") {
-        return { type: "user.tool_response" as const, threadId: ev.threadId!, toolCallId: ref.id, content: process.env.KN_EVAL_ANSWER ?? "SELF - I funded it" };
+        return { type: "user.tool_response" as const, threadId: ev.threadId!, toolCallId: ref.id, content: process.env.TW_EVAL_ANSWER ?? "SELF - I funded it" };
       }
       record.gated = true;
       const allow = policy === "approve" || (policy === "deny-first" && denied > 0);

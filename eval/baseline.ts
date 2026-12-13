@@ -7,8 +7,8 @@ import { listCaseDirs, loadCaseDir, readCaseFiles } from "../src/io/caseDirector
 
 const cfg = config();
 const defaultAsOf = cfg.asOf();
-const resultName = process.env.KN_BENCH_NAME ?? "b1-llm-only";
-const budget = Number(process.env.KN_EVAL_TOKEN_BUDGET ?? 1_500_000);
+const resultName = process.env.TW_BENCH_NAME ?? "b1-llm-only";
+const budget = Number(process.env.TW_EVAL_TOKEN_BUDGET ?? 1_500_000);
 const usagePath = ".data/eval-usage.json";
 const usage = JSON.parse(await readFile(usagePath, "utf8").catch(() => '{"tokens":0,"runs":0}')) as { tokens: number; runs: number };
 
@@ -84,7 +84,7 @@ usage.runs += rows.length;
 await mkdir(".data", { recursive: true });
 await writeFile(usagePath, JSON.stringify(usage));
 const summary = {
-  benchmark: "B1 LLM-only vs Kar Nirnay engine",
+  benchmark: "B1 LLM-only vs Taxwise engine",
   model: cfg.model,
   casesDir: cfg.casesDir,
   cases: rows.length,
