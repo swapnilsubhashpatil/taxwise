@@ -1,0 +1,99 @@
+# Kar Nirnay · कर निर्णय
+
+**From tax notice to the right decision.** An income-tax notice-to-action agent built on [TrueForge](https://github.com/truefoundry/trueforge).
+
+A taxpayer, or the CA who serves them, gets a section 143(1) intimation, a tax demand or a CBDT nudge. Kar Nirnay:
+
+1. reads the case files: filed ITR JSON, Form 26AS, AIS, Form 16 and the intimation;
+2. recomputes every intimation row with a deterministic engine and gives each difference a reason;
+3. picks the remedy and the order from a decision table: pay, dispute, rectify, revise, updated return or AIS feedback;
+4. drafts each step and carries it out on a mock portal **only after a human approves it in TrueForge**.
+
+Every figure is traced to a file and row. The model never computes money.
+
+## Quick start
+
+Needs Node 22.18 or newer and an Anthropic API key.
+
+```bash
+git clone <this repo> kar-nirnay
+cd kar-nirnay
+npm install
+cp .env.example .env          # then set ANTHROPIC_API_KEY and any long random KN_MCP_TOKEN
+npm start                     # MCP server + TrueForge 0.189.0 on 127.0.0.1, agents and schedule set up
+npm run preflight             # in a second terminal: every check should say PASS
+```
+
+Open http://localhost:8790, choose the agent **kar-nirnay-desk** and ask:
+
+> Case employer-default: what should I do about this intimation?
+
+For a CA desk, choose **kar-nirnay-batch** and ask it to triage all cases.
+
+## Sample cases (`cases/samples`)
+
+| Case | What happens |
+|---|---|
+| `employer-default` | Q4 TDS is in Form 16 but missing from 26AS. **Don't pay ₹33,060**: email the employer, dispute the demand under s.205, rectify only after 26AS updates |
+| `job-switch` | The standard deduction was claimed twice. The ₹21,810 demand is correct: accept and pay |
+| `fd-interest-missed` | AIS FD interest was left out and one AIS line is a duplicate. AIS feedback, then a free revised return by 31 Dec 2026 (₹47,450) |
+| `joint-fd` | AIS interest from a joint account. The agent asks who funded it before deciding |
+| `cpc-short-credit` | 26AS supports the TDS but CPC allowed less. Dispute ₹24,410 and rectify now |
+| `new-regime-80c` | 80C and 80D claimed under the new regime. The ₹12,540 demand is correct |
+
+Make your own case from a short spec: see [docs/input-card.md](docs/input-card.md).
+
+## How it works
+
+```
+TrueForge (sessions, approvals, question and visual cards, sub-agents, schedule)
+   │  MCP over Streamable HTTP, 127.0.0.1, bearer token
+   ▼
+Kar Nirnay MCP server: 18 tools (12 read-only, 2 write, 4 destructive)
+   ├ parsers   ITR JSON, 26AS, AIS, Form 16, intimation, nudge: every number keeps its ref
+   ├ engine    AY 2026-27 rules as data: tax, s.87A, interest 234A/B/C, 244A, 220(2), ITR-U tiers
+   │           TDS and income reconciliation, intimation replay, decision table D0-D11
+   ├ drafts    step documents and verify_text (no figure without an engine source)
+   └ portal    mock e-filing ledger, hash-chained, with server-side guards
+```
+
+**Safety:**
+- Gated tools are annotated **and** listed by name, so TrueForge always asks.
+- The server also refuses a call when its amount differs from the plan, a case file changed, a prerequisite is missing or a step is out of order.
+- Text inside case files is treated as data.
+- A PAN mismatch or a CPC figure the engine cannot reproduce stops the case.
+
+**Agents:**
+- `kar-nirnay-desk` acts with approval.
+- `kar-nirnay-batch` triages with one sub-agent per flagged case, with every action tool disabled.
+- `kar-nirnay-watcher` is read-only and runs from the paused daily 09:00 IST schedule `kar-nirnay-deadline-watch`.
+
+## Benchmarks
+
+See [eval/results](eval/results/README.md).
+- Given the same files with no tools, the same model is fully correct on **7 of 12** cases; Kar Nirnay is correct on **12 of 12**.
+- The engine agrees with an independent oracle on **1,500 of 1,500** checks.
+- A live case runs end to end in about 25 seconds.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm start` | Start the MCP server and TrueForge, register provider, tools, agents and schedule |
+| `npm run preflight` | Check the whole stack before a live run |
+| `npm run serve` | MCP server only |
+| `npm run make-case -- <spec.json> [dir]` | Generate a case folder from a spec |
+| `npm run analyse -- <case-dir> [YYYY-MM-DD]` | Print the engine's analysis and plan |
+| `npm run eval:agent -- <case> approve\|deny\|deny-first` | Run a case through the live agent over the SDK |
+
+## Models and declarations
+
+- Agent model: `anthropic/claude-sonnet-5-5` through TrueForge (set `KN_MODEL`). The TrueFoundry gateway can be used instead as a custom provider.
+- Reused from our Round 1 project (Anvil): the pattern of the localhost MCP HTTP server. Everything else is new.
+- AI coding tools were used during development (Claude Code).
+
+## Disclaimer
+
+Independent project, not affiliated with the Income Tax Department or any government body. Synthetic data only; nothing real is filed or paid. Not tax advice; a chartered accountant should sign off on disputed points of law.
+
+MIT licence.
