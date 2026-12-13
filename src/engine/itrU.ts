@@ -24,18 +24,20 @@ export function revisionFee(totalIncome: Paise): Paise {
   return rupees(totalIncome <= rupees(fee.lowIncomeLimit) ? fee.low : fee.high);
 }
 
-export function correctionCosts(extraTax: Paise, extraInterest: Paise, totalIncome: Paise, asOf: IsoDate): CorrectionCosts {
+export function correctionCosts(extraTax: Paise, interestAt: (date: IsoDate) => Paise, totalIncome: Paise, asOf: IsoDate): CorrectionCosts {
   const d = RULES.deadlines;
-  const base = extraTax + extraInterest;
+  const baseAt = (from: IsoDate) => extraTax + interestAt(from > asOf ? from : asOf);
   const fee = revisionFee(totalIncome);
   const timeline: CorrectionOption[] = [
-    { route: "REVISED_FREE", from: "2026-04-01", until: d.revisedFree, extraCharge: 0, totalCost: base, label: "Revised return, no fee" },
-    { route: "REVISED_WITH_FEE", from: "2027-01-01", until: d.revisedWithFee, extraCharge: fee, totalCost: base + fee, label: "Revised return with s.234-I fee" },
+    { route: "REVISED_FREE", from: "2026-04-01", until: d.revisedFree, extraCharge: 0, totalCost: baseAt("2026-04-01"), label: "Revised return, no fee" },
+    { route: "REVISED_WITH_FEE", from: "2027-01-01", until: d.revisedWithFee, extraCharge: fee, totalCost: baseAt("2027-01-01") + fee, label: "Revised return with s.234-I fee" },
     ...ITR_U_TIERS.map((tier, i): CorrectionOption => {
+      const from = addYears(d.updatedReturnFrom, i);
+      const base = baseAt(from);
       const extra = roundToNearest(base * tier.rate, 10);
       return {
         route: "UPDATED_RETURN",
-        from: addYears(d.updatedReturnFrom, i),
+        from,
         until: addYears("2028-03-31", i),
         extraCharge: extra,
         totalCost: base + extra,
