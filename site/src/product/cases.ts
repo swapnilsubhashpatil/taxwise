@@ -1,0 +1,58 @@
+export type Verdict = "DISPUTE_DEMAND" | "PAY_DEMAND" | "CORRECT_RETURN" | "ASK_USER";
+
+export const SAMPLE_CASES: { id: string; situation: string; says: string; amount: number | null; verdict: Verdict; deadline: string; detail: string }[] = [
+  {
+    id: "employer-default",
+    situation: "Your employer didn’t deposit your TDS",
+    says: "Don’t pay. Dispute, then fix",
+    amount: 33060,
+    deadline: "25 Dec 2026",
+    verdict: "DISPUTE_DEMAND",
+    detail: "Q4 TDS of ₹29,250 is in Form 16 but missing from 26AS. Email the employer, disagree with the demand under s.205, rectify only after 26AS updates.",
+  },
+  {
+    id: "job-switch",
+    situation: "Standard deduction claimed twice after a job switch",
+    says: "The demand is right. Pay",
+    amount: 21810,
+    deadline: "5 Dec 2026",
+    verdict: "PAY_DEMAND",
+    detail: "₹1,50,000 was claimed and ₹75,000 is allowed once per person. Accept the demand and pay it.",
+  },
+  {
+    id: "fd-interest-missed",
+    situation: "FD interest left out of your return",
+    says: "Correct the AIS, then revise for free by 31 Dec",
+    amount: 47450,
+    deadline: "31 Dec 2026",
+    verdict: "CORRECT_RETURN",
+    detail: "₹40,000 of FD interest was left out and one AIS line is a duplicate. AIS feedback, pay the tax, then a revised return u/s 139(5). Waiting costs more: ₹52,870 from 1 Jan with the late fee, ₹61,400 from 1 Apr as an updated return.",
+  },
+  {
+    id: "joint-fd",
+    situation: "Interest from a joint FD",
+    says: "Asks who funded it first",
+    amount: null,
+    deadline: "None",
+    verdict: "ASK_USER",
+    detail: "AIS shows interest from a joint account. The answer decides whose income it is, so the agent asks before deciding.",
+  },
+  {
+    id: "cpc-short-credit",
+    situation: "The department gave less TDS credit than 26AS shows",
+    says: "Dispute and ask for rectification",
+    amount: 24410,
+    deadline: "31 Dec 2026",
+    verdict: "DISPUTE_DEMAND",
+    detail: "26AS supports ₹2,28,000 of TDS but CPC allowed ₹1,71,000. Disagree and file a rectification now; nothing is blocked.",
+  },
+  {
+    id: "new-regime-80c",
+    situation: "80C claimed under the new regime",
+    says: "The demand is right. Pay",
+    amount: 12540,
+    deadline: "2 Jan 2027",
+    verdict: "PAY_DEMAND",
+    detail: "80C and 80D are not allowed under the new regime. Accept the demand and pay it.",
+  },
+];
