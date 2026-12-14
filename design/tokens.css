@@ -1,0 +1,43 @@
+:root {
+  --text: #0c0a08;
+  --text-hushed: rgb(12 10 8 / 0.6);
+  --text-faint: rgb(12 10 8 / 0.4);
+  --page: #ffffff;
+  --frame: #f4f2f0;
+  --frame-strong: #ebe8e4;
+  --line: rgb(33 33 33 / 0.1);
+  --line-input: #d2cecb;
+  --dark: #1a1919;
+  --dark-raised: #252423;
+  --dark-line: rgb(255 255 255 / 0.12);
+
+  --ink-900: #0b2545;
+  --ink-700: #1d4477;
+  --ink-100: #e3eaf4;
+  --ink-50: #f2f5fa;
+  --accent: #e8871e;
+  --accent-hover: #f39a37;
+  --accent-ink: #1a1206;
+  --accent-soft: #fcebd5;
+
+  --good: #1e7b4f;
+  --good-soft: #d9f0e3;
+  --bad: #b42318;
+  --bad-soft: #fde4e1;
+  --info: #5683d2;
+  --info-soft: #e4ebf6;
+
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-button: 6px;
+  --radius-input: 10px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+  --shadow-float: 0 1px 2px rgb(12 10 8 / 0.06), 0 8px 24px -8px rgb(12 10 8 / 0.16);
+
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --dur-fast: 150ms;
+  --dur: 300ms;
+  --dur-reveal: 500ms;
+}
