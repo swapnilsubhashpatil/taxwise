@@ -18,11 +18,11 @@ export const bench = {
   model: samples.model.replace("anthropic/", ""),
   total: rows.length,
   llmOnlyCorrect: rows.filter(allOk).length,
-  sampleTotal: samples.cases,
-  sampleLlm: samples.llmOnly.allThreeCorrect,
-  hardTotal: hard.cases,
-  hardLlm: hard.llmOnly.allThreeCorrect,
   rows,
   allOk,
-  oracle: { agreement: oracle.agreement, cases: oracle.randomCases, seed: oracle.seed },
+  oracle: { checks: oracle.checks, agreed: oracle.checks - oracle.mismatches.length, cases: oracle.randomCases, seed: oracle.seed },
 };
+
+export const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
+
+export const TRUEFORGE_URL = "https://github.com/truefoundry/trueforge";
