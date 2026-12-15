@@ -410,7 +410,7 @@ export async function startApiServer(o: ApiServerOptions): Promise<{ url: string
         return json(res, 200, { ok: true });
       }
       if (req.method === "GET" && url.pathname === "/api/runs") {
-        return json(res, 200, { model: o.model, pricesAsOf: PRICES_AS_OF, runs: o.hub.runs().map((r) => ({ ...r, costUsd: r.metrics?.costUsd ?? costUsd(o.model, r.metrics), costSource: typeof r.metrics?.costUsd === "number" ? "gateway" : "list price" })) });
+        return json(res, 200, { model: o.model, pricesAsOf: PRICES_AS_OF, runs: o.hub.runs().map((r) => ({ ...r, costUsd: r.metrics?.costUsd ?? (r.model ? costUsd(r.model, r.metrics) : null), costSource: typeof r.metrics?.costUsd === "number" ? "gateway" : r.model ? "list price" : "unknown" })) });
       }
       if (req.method === "GET" && url.pathname === "/api/agents") return json(res, 200, await agentsInfo());
 
@@ -427,7 +427,7 @@ export async function startApiServer(o: ApiServerOptions): Promise<{ url: string
             : key === "batch"
               ? "Triage all my client cases and tell me what needs attention first."
               : `Case ${caseId}: what should I do about this? Take the actions you recommend.`;
-        return json(res, 201, await o.hub.start(AGENT_NAMES[key], prompt, key === "desk" ? caseId : null));
+        return json(res, 201, await o.hub.start(AGENT_NAMES[key], prompt, key === "desk" ? caseId : null, o.model));
       }
       if (parts[1] === "sessions" && parts[2]) {
         const id = parts[2];
