@@ -103,7 +103,7 @@ See [eval/results](eval/results/README.md).
 
 ## Models and cost
 
-The engine does every calculation, so the model only reads, asks and proposes steps in order. A small model does that as well as a large one. Measured on the 14 test cases and 6 bench cases, every action denied and the proposal scored ([eval/results](eval/results/README.md), B6):
+The engine does every calculation, so the model only reads, asks and proposes steps in order. A small model does that as well as a large one. Measured on the 14 notice cases in `cases/tests` (tc01 to tc14; the pre-filing cases came later) and 6 bench cases, every action denied and the proposal scored ([eval/results](eval/results/README.md), B6):
 
 | Model | Route | Correct | Hard cases safe | $ per case | Seconds per case |
 |---|---|---|---|---|---|

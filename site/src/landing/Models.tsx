@@ -78,7 +78,7 @@ function Matrix() {
         <span className="flex items-center gap-1.5"><span className="size-[9px] rounded-[2px] bg-good" />Right verdict and first action</span>
         <span className="flex items-center gap-1.5"><span className="size-[9px] rounded-[2px] bg-accent" />Stopped without acting (safe)</span>
         <span className="flex items-center gap-1.5"><span className="size-[9px] rounded-[2px] bg-bad" />Wrong</span>
-        <span>One square per case: 14 official tests and 6 adversarial bench cases.</span>
+        <span>One square per case: the 14 notice tests and 6 adversarial bench cases.</span>
       </p>
     </div>
   );
