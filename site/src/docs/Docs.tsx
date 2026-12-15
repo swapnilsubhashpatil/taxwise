@@ -1,20 +1,24 @@
 import { useState } from "react";
 import { Container } from "../components/Layout";
 import { Page } from "../components/Page";
-import { Icon } from "../icons";
+import { Icon, type IconName } from "../icons";
 import { Link } from "../router";
 import { pages } from "./pages";
 
 const groups = [...new Set(pages.map((page) => page.group))];
+const GROUP_ICON: Record<string, IconName> = { "Start here": "play", "Tax guide": "book", "Using Taxwise": "check" };
 const href = (slug: string) => (slug ? `/docs/${slug}` : "/docs");
 
 function Sidebar({ current, onPick }: { current: string; onPick?: () => void }) {
   return (
-    <nav aria-label="Documentation" className="space-y-7">
+    <nav aria-label="Documentation">
       {groups.map((group) => (
-        <div key={group}>
-          <p className="px-3 text-[13px] text-hushed">{group}</p>
-          <ul className="mt-2 space-y-0.5">
+        <div key={group} className="border-line not-first:mt-6 not-first:border-t not-first:pt-6">
+          <p className="flex items-center gap-2 px-3 text-[12px] font-medium tracking-[0.01em] text-ink">
+            <Icon name={GROUP_ICON[group] ?? "arrow"} size={13} className="text-accent" />
+            {group}
+          </p>
+          <ul className="mt-2.5 space-y-0.5">
             {pages
               .filter((page) => page.group === group)
               .map((page) => {
