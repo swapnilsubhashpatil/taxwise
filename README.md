@@ -1,6 +1,6 @@
 # Taxwise
 
-**From tax notice to the right decision.** An income-tax notice-to-action agent built on [TrueForge](https://github.com/truefoundry/trueforge).
+**From tax notice to the right decision.** An income-tax notice-to-action agent built on [TrueForge](https://github.com/truefoundry/trueforge), by team CtrlAltWin for the Forge-a-thon finale (the version tagged `finale` is the one submitted).
 
 A taxpayer, or the CA who serves them, gets a section 143(1) intimation, a tax demand or a CBDT nudge. Or they have a draft return and want to know what the department will do with it before they file. Taxwise:
 
@@ -133,6 +133,13 @@ Known limits: gpt-oss-120b returned provider errors on the gateway and sometimes
 | `npm run analyse -- <case-dir> [YYYY-MM-DD]` | Print the engine's analysis and plan |
 | `npm run score [-- <folder>]` | Score every case in `cases/tests` (or a folder) against its `expected.json` |
 | `npm run eval:agent -- <case> approve\|deny\|deny-first` | Run a case through the live agent over the SDK |
+
+## Contribution to TrueForge
+
+While building Taxwise we found that a paused turn fails with `Error: Unreachable` when an `allow_session` approval expires while the turn waits on another tool call. We reported it and sent a fix with a unit test and a reproduction:
+
+- Issue [truefoundry/trueforge#1759](https://github.com/truefoundry/trueforge/issues/1759)
+- Pull request [truefoundry/trueforge#1760](https://github.com/truefoundry/trueforge/pull/1760) (open)
 
 ## Models and declarations
 
