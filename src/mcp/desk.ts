@@ -94,9 +94,13 @@ export class Desk {
 
   async analyse(caseId: string, answers: Record<string, string> = {}): Promise<LoadedCase & { analysis: Analysis }> {
     const loaded = await this.load(caseId, answers);
-    const analysis = analyseCase(loaded.model);
-    this.plans.set(caseId, { analysis, hashes: loaded.model.fileHashes });
-    return { ...loaded, analysis };
+    return { ...loaded, analysis: analyseCase(loaded.model) };
+  }
+
+  async decide(caseId: string, answers: Record<string, string> = {}): Promise<LoadedCase & { analysis: Analysis }> {
+    const result = await this.analyse(caseId, answers);
+    this.plans.set(caseId, { analysis: result.analysis, hashes: result.model.fileHashes });
+    return result;
   }
 
   preview(caseId: string, files: CaseFile[]): LoadedCase & { analysis: Analysis } {

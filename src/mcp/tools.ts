@@ -160,7 +160,7 @@ export function buildTools(desk: Desk): ToolDefinition[] {
       inputSchema: { caseId, answers: z.record(z.string(), z.string()).optional().describe("Human answers to questions from an earlier decide_actions call") },
       annotations: read,
       async run(args) {
-        const { analysis } = await desk.analyse(String(args.caseId), (args.answers as Record<string, string>) ?? {});
+        const { analysis } = await desk.decide(String(args.caseId), (args.answers as Record<string, string>) ?? {});
         return { ...planView(analysis), card: decisionCard(analysis) };
       },
     },
