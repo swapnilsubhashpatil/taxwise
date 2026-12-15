@@ -91,7 +91,7 @@ See [eval/results](eval/results/README.md).
 - Given the same files with no tools, the same model is fully correct on **7 of 12** cases; Taxwise is correct on **12 of 12**.
 - The engine agrees with an independent oracle on **1,500 of 1,500** checks.
 - A live case runs end to end in about 25 seconds.
-- The desk agent was run on 8 models through TrueForge (B6): with one `analyse_case` call instead of six, tokens per case fell by about half and every model held or gained accuracy, with 0 actions taken without approval in 470 runs.
+- The desk agent was run on 8 models through TrueForge (B6): with one `analyse_case` call instead of six, tokens per case fell by about half and accuracy held (Haiku at medium effort lost one case, gpt-oss-120b rose from 7 to 16 of 20), with 0 actions taken without approval in 368 scored runs.
 
 ## Models and cost
 

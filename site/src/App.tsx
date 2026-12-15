@@ -2,6 +2,7 @@ import { MotionConfig } from "motion/react";
 import { useEffect } from "react";
 import { Page } from "./components/Page";
 import { Docs } from "./docs/Docs";
+import { Models } from "./landing/Models";
 import { Agents, Closing, Documents, Figures, Flow, Hero, Proof, Tools } from "./landing/Sections";
 import { usePath } from "./router";
 
@@ -20,6 +21,7 @@ function Landing() {
       <Tools />
       <Agents />
       <Proof />
+      <Models />
       <Closing />
     </Page>
   );
