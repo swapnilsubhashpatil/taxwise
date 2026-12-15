@@ -5,6 +5,7 @@ import { fig, sumFigures, type Figure, type Ref } from "../domain/refs.ts";
 import { interest220, interest234B, interest234C } from "./interest.ts";
 import { correctionCosts, type CorrectionCosts } from "./itrU.ts";
 import { computeLiability } from "./liability.ts";
+import { preFilingCheck, type Fix, type PreFiling } from "./preFiling.ts";
 import { REASON_TEXT, type ReasonCode } from "./reasonCodes.ts";
 import { reconcileIncome, type IncomeReconciliation } from "./reconcileIncome.ts";
 import { reconcileTds, type TdsReconciliation } from "./reconcileTds.ts";
@@ -12,9 +13,9 @@ import { replayIntimation, taxInputFromReturn, type Replay } from "./replayIntim
 import { AY_2026_27 as RULES } from "./rules/ay2026-27.ts";
 import { computeTax, taxForTotalIncome } from "./tax.ts";
 
-export type DecisionRow = "D0" | "D1" | "D2" | "D3" | "D4" | "D5" | "D6" | "D6b" | "D7" | "D8" | "D9" | "D10" | "D11";
+export type DecisionRow = "D0" | "D1" | "D2" | "D3" | "D4" | "D5" | "D6" | "D6b" | "D7" | "D8" | "D9" | "D10" | "D11" | "D12" | "D13" | "D14";
 
-export type Verdict = "STOP" | "ASK_USER" | "NO_ACTION" | "PAY_DEMAND" | "DISPUTE_DEMAND" | "CORRECT_RETURN" | "AIS_FEEDBACK";
+export type Verdict = "STOP" | "ASK_USER" | "NO_ACTION" | "PAY_DEMAND" | "DISPUTE_DEMAND" | "CORRECT_RETURN" | "AIS_FEEDBACK" | "FIX_BEFORE_FILING" | "READY_TO_FILE";
 
 export type ActionTool =
   | "send_employer_email"
@@ -50,12 +51,22 @@ export interface Plan {
   stopReasons: string[];
   money: { demand: Figure; disputed: Figure; agreed: Figure; refund: Figure; interest220ToDate: Figure };
   correction: CorrectionCosts | null;
+  /** Set when the return is a draft that has not been filed yet. */
+  preFiling: {
+    section: "139(1)" | "139(4)";
+    deadline: IsoDate;
+    fixes: Fix[];
+    ifFiledAsIs: { demand: Figure; refund: Figure; refundDrafted: Figure };
+    corrected: { totalIncome: Figure; taxPayable: Figure; tdsClaimed: Figure; toPay: Figure; refund: Figure; incomeAdded: Figure };
+    tdsAtRisk: Figure;
+  } | null;
 }
 
 export interface Analysis {
   tds: TdsReconciliation;
   income: IncomeReconciliation;
   replay: Replay | null;
+  preFiling: PreFiling | null;
   plan: Plan;
 }
 
@@ -64,11 +75,13 @@ const DISPUTE_REASONS: ReasonCode[] = ["TDS_NOT_IN_26AS_DEDUCTOR_DEFAULT", "TDS_
 export function analyseCase(c: CaseModel): Analysis {
   const tds = reconcileTds(c);
   const income = reconcileIncome(c);
-  const replay = c.issues.some((i) => i.severity === "stop") ? null : replayIntimation(c, tds);
-  return { tds, income, replay, plan: decide(c, tds, income, replay) };
+  const stopped = c.issues.some((i) => i.severity === "stop");
+  const preFiling = stopped ? null : preFilingCheck(c, tds, income);
+  const replay = stopped ? null : (preFiling?.replay ?? replayIntimation(c, tds));
+  return { tds, income, replay, preFiling, plan: decide(c, tds, income, replay, preFiling) };
 }
 
-function decide(c: CaseModel, tds: TdsReconciliation, income: IncomeReconciliation, replay: Replay | null): Plan {
+function decide(c: CaseModel, tds: TdsReconciliation, income: IncomeReconciliation, replay: Replay | null, pre: PreFiling | null): Plan {
   const zero = fig(0);
   const plan: Plan = {
     caseId: c.caseId,
@@ -83,6 +96,7 @@ function decide(c: CaseModel, tds: TdsReconciliation, income: IncomeReconciliati
     stopReasons: [],
     money: { demand: zero, disputed: zero, agreed: zero, refund: zero, interest220ToDate: zero },
     correction: null,
+    preFiling: null,
   };
   const addStep = (step: Omit<ActionStep, "id" | "order">) => {
     plan.steps.push({ ...step, id: `S${plan.steps.length + 1}`, order: plan.steps.length + 1 });
@@ -94,6 +108,7 @@ function decide(c: CaseModel, tds: TdsReconciliation, income: IncomeReconciliati
   const stops = c.issues.filter((i) => i.severity === "stop").map((i) => `${i.code}: ${i.message}`);
   if (replay?.unexplainedRows.length) stops.push(`UNEXPLAINED: the intimation differs from the engine on ${replay.unexplainedRows.join(", ")}`);
   if (replay?.tax.outOfScope) stops.push("OUT_OF_SCOPE: total income above ₹50 lakh (surcharge) needs a CA");
+  if (pre?.windowClosed) stops.push(`OUT_OF_SCOPE: the last date for a belated return was ${RULES.deadlines.belatedReturn}; only an updated return is left and that needs a CA`);
   if (stops.length) return finish(plan, "STOP", ["D0"], stops);
 
   const unclear = income.findings.filter((f) => f.reason === "AIS_OWNERSHIP_UNCLEAR");
@@ -106,6 +121,76 @@ function decide(c: CaseModel, tds: TdsReconciliation, income: IncomeReconciliati
   const filed = c.filed!;
   const intimation = c.intimation;
   let verdict: Verdict = "NO_ACTION";
+
+  if (pre) {
+    const k = pre.corrected;
+    plan.preFiling = { section: pre.section, deadline: pre.deadline, fixes: pre.fixes, ifFiledAsIs: pre.ifFiledAsIs, corrected: { totalIncome: k.totalIncome, taxPayable: k.taxPayable, tdsClaimed: k.tdsClaimed, toPay: k.toPay, refund: k.refund, incomeAdded: k.incomeAdded }, tdsAtRisk: pre.tdsAtRisk };
+    plan.money = { demand: pre.ifFiledAsIs.demand, disputed: pre.tdsAtRisk, agreed: k.toPay, refund: k.refund, interest220ToDate: zero };
+    const chase = tds.byTan.filter((t) => t.shortfall.value > 0 && (t.reason === "TDS_NOT_IN_26AS_DEDUCTOR_DEFAULT" || t.reason === "TDS_UNMATCHED_IN_26AS"));
+    plan.reasons.push(...pre.fixes.map((f) => f.code), ...chase.map((t) => t.reason));
+
+    for (const f of income.findings) {
+      if (!f.feedbackOption) continue;
+      addRow("D8");
+      addStep({
+        tool: "submit_ais_feedback",
+        args: { itemRef: f.item.ref, infoCode: f.item.infoCode, option: f.feedbackOption, amount: f.item.amount.value },
+        why: REASON_TEXT[f.reason],
+        decisionRow: "D8",
+        deadline: null,
+        blockedUntil: null,
+        irreversible: false,
+        refs: [f.item.ref],
+      });
+    }
+    for (const t of chase) {
+      addRow("D14");
+      addStep({
+        tool: "send_employer_email",
+        args: { tan: t.tan, deductor: t.name, quarters: t.missingQuarters.map((q) => `Q${q}`).join(","), amount: t.shortfall.value },
+        why: `${REASON_TEXT[t.reason]} Ask ${t.name} to file a TDS correction statement so the credit of ${formatInr(t.shortfall.value)} appears in Form 26AS.`,
+        decisionRow: "D14",
+        deadline: pre.deadline,
+        blockedUntil: null,
+        irreversible: false,
+        refs: [...t.claimed.refs, ...t.creditable26as.refs, ...(t.form16Deducted?.refs ?? [])],
+      });
+    }
+    const row: DecisionRow = pre.fixes.length ? "D12" : "D13";
+    if (pre.fixes.length || !chase.length) addRow(row);
+    const fixRefs = pre.fixes.flatMap((f) => [...f.drafted.refs, ...f.corrected.refs]);
+    if (k.toPay.value > 0) {
+      addStep(payStep(k.toPay.value, "Pay the balance tax, interest and fee as self-assessment tax before filing the return.", pre.deadline, [...k.taxPayable.refs, ...k.tdsClaimed.refs], row, "SELF_ASSESSMENT"));
+    }
+    const fixList = pre.fixes.map((f) => `${f.what}: ${formatInr(f.drafted.value)} becomes ${formatInr(f.corrected.value)}`).join("; ");
+    addStep({
+      tool: "file_return",
+      args: { ay: RULES.ay, section: pre.section, totalIncome: k.totalIncome.value, taxPayable: k.taxPayable.value, tdsClaimed: k.tdsClaimed.value, refund: k.refund.value },
+      why: pre.fixes.length
+        ? `File the return u/s ${pre.section} with the draft corrected (${fixList}). Filing cannot be undone; a later change needs a revised return.`
+        : `The draft agrees with Form 26AS, AIS and the law. File it u/s ${pre.section}. Filing cannot be undone; a later change needs a revised return.`,
+      decisionRow: row,
+      deadline: pre.deadline,
+      blockedUntil: null,
+      irreversible: true,
+      refs: [...new Set([...fixRefs, ...k.totalIncome.refs])],
+    });
+
+    if (pre.section === "139(4)") {
+      plan.notes.push(`The due date u/s 139(1) was ${RULES.dueDate139_1}, so this is a belated return u/s 139(4): interest u/s 234A and the fee u/s 234F apply. The last date is ${pre.deadline}.`);
+    }
+    if (chase.length) {
+      const effects = [
+        ...(pre.tdsAtRisk.value > 0 ? [`expect a demand of about ${formatInr(pre.tdsAtRisk.value)} after filing`] : []),
+        ...(pre.refundHeld.value > 0 ? [`${formatInr(pre.refundHeld.value)} of the refund will be held back`] : []),
+      ];
+      plan.notes.push(
+        `Until ${chase.map((t) => t.name).join(" and ")} corrects the TDS statement, CPC will give credit only for what Form 26AS shows${effects.length ? `, so ${effects.join(" and ")}` : ""}. A demand that comes from this can be disputed u/s 205 because the tax was deducted from your salary. Do not pay it.`,
+      );
+    }
+    plan.reasons = [...new Set(plan.reasons)];
+    return finish(plan, pre.fixes.length || chase.length ? "FIX_BEFORE_FILING" : "READY_TO_FILE", plan.decisionRows, []);
+  }
 
   if (replay && intimation) {
     plan.reasons.push(...replay.primaryReasons);
@@ -314,12 +399,27 @@ function headline(plan: Plan): string {
       return `Correct the return: AIS shows income that was not reported.`;
     case "AIS_FEEDBACK":
       return "Your return is right; the AIS needs a correction.";
+    case "FIX_BEFORE_FILING": {
+      const n = plan.preFiling?.fixes.length ?? 0;
+      if (!n) return `The draft is right, but Form 26AS is short: ask the employer to correct it. If you file before that, expect a demand of about ${formatInr(m.disputed.value)} that you can dispute.`;
+      const things = `${n} ${n === 1 ? "thing" : "things"}`;
+      const asIs = plan.preFiling!.ifFiledAsIs;
+      if (m.demand.value > 0) return `Don't file this draft yet: fix ${things} first. Filed as it is, it would bring a demand of about ${formatInr(m.demand.value)}.`;
+      if (asIs.refund.value < asIs.refundDrafted.value) return `Don't file this draft yet: fix ${things} first. Filed as it is, the refund would be ${formatInr(asIs.refund.value)}, not the ${formatInr(asIs.refundDrafted.value)} it shows.`;
+      return `Don't file this draft yet: fix ${things} first.`;
+    }
+    case "READY_TO_FILE":
+      return m.agreed.value > 0
+        ? `The draft is ready to file. Pay ${formatInr(m.agreed.value)} first, then file.`
+        : m.refund.value > 0
+          ? `The draft is ready to file. Refund due: ${formatInr(m.refund.value)}.`
+          : "The draft is ready to file. Nothing to pay.";
     default:
       return m.refund.value > 0 ? `No action needed. The refund of ${formatInr(m.refund.value)} matches the law.` : "No action needed. The intimation matches the law.";
   }
 }
 
-export const MONEY_ARG_KEYS = new Set(["amount", "disputedAmount", "agreedAmount", "tdsAmount", "additionalIncome", "extraTax", "extraInterest", "extraCharge"]);
+export const MONEY_ARG_KEYS = new Set(["amount", "disputedAmount", "agreedAmount", "tdsAmount", "additionalIncome", "extraTax", "extraInterest", "extraCharge", "totalIncome", "taxPayable", "tdsClaimed", "refund"]);
 
 export function argsInRupees(args: Record<string, string | number>): Record<string, string | number> {
   return Object.fromEntries(Object.entries(args).map(([k, v]) => [k, MONEY_ARG_KEYS.has(k) && typeof v === "number" ? v / 100 : v]));

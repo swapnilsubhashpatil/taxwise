@@ -1,0 +1,88 @@
+{
+  "ITR": {
+    "ITR1": {
+      "Form_ITR1": {
+        "FormName": "ITR-1",
+        "AssessmentYear": "2026-27",
+        "SchemaVer": "Ver1.1"
+      },
+      "PersonalInfo": {
+        "PAN": "AHNPM9034K",
+        "AssesseeName": {
+          "FirstName": "Meera",
+          "SurNameOrOrgName": "Nair"
+        },
+        "DOB": "1992-03-14"
+      },
+      "FilingStatus": {
+        "ReturnFileSec": 12,
+        "ReturnStatus": "DRAFT",
+        "OptOutNewTaxRegime": "N"
+      },
+      "ITR1_IncomeDeductions": {
+        "GrossSalary": 1520000,
+        "DeductionUs16ia": 75000,
+        "IncomeFromSal": 1445000,
+        "OthersInc": {
+          "InterestSavings": 0,
+          "InterestDeposits": 0,
+          "Dividend": 0,
+          "Other": 0
+        },
+        "IncomeOthSrc": 0,
+        "GrossTotIncome": 1445000,
+        "DeductUndChapVIA": {
+          "Section80C": 0,
+          "Section80D": 0,
+          "Section80TTA": 0,
+          "Other": 0,
+          "TotalChapVIADeductions": 0
+        },
+        "TotalIncome": 1445000
+      },
+      "ITR1_TaxComputation": {
+        "TotalTaxPayable": 96750,
+        "Rebate87A": 0,
+        "TaxPayableOnRebate": 96750,
+        "EducationCess": 3870,
+        "GrossTaxLiability": 100620,
+        "NetTaxLiability": 100620,
+        "IntrstPay": {
+          "IntrstPayUs234A": 0,
+          "IntrstPayUs234B": 0,
+          "IntrstPayUs234C": 0,
+          "LateFilingFee234F": 5000
+        },
+        "TotTaxPlusIntrstPay": 105620
+      },
+      "TaxPaid": {
+        "TaxesPaid": {
+          "AdvanceTax": 0,
+          "TDS": 108000,
+          "TCS": 0,
+          "SelfAssessmentTax": 0,
+          "TotalTaxesPaid": 108000
+        },
+        "BalTaxPayable": 0
+      },
+      "Refund": {
+        "RefundDue": 2380
+      },
+      "TaxPayments": {
+        "TaxPayment": []
+      },
+      "TDSonSalaries": {
+        "TDSonSalary": [
+          {
+            "EmployerOrDeductorOrCollectDetl": {
+              "TAN": "MUMA98765E",
+              "EmployerOrDeductorOrCollecterName": "Acme Logistics Pvt Ltd"
+            },
+            "IncChrgSal": 1520000,
+            "TotalTDSSal": 108000
+          }
+        ]
+      }
+    }
+  }
+}

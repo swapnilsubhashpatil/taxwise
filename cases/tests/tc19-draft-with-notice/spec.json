@@ -1,0 +1,33 @@
+{
+  "caseId": "tc19-draft-with-notice",
+  "asOf": "2026-12-15",
+  "draft": true,
+  "pan": "EJHPR2290M",
+  "firstName": "Kavya",
+  "lastName": "Reddy",
+  "dob": "1992-03-14",
+  "regime": "NEW",
+  "employers": [
+    {
+      "slug": "helix",
+      "name": "Helix Pharma Ltd",
+      "tan": "HYDH11223G",
+      "gross": 1200000,
+      "quarters": [
+        {
+          "deducted": 10000
+        },
+        {
+          "deducted": 10000
+        },
+        {
+          "deducted": 10000
+        },
+        {
+          "deducted": 10000
+        }
+      ]
+    }
+  ],
+  "nudge": "Your AIS shows interest income that does not match your return. Please review and revise your return."
+}

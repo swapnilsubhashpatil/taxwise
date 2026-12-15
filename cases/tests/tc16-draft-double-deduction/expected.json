@@ -1,0 +1,40 @@
+{
+  "caseId": "tc16-draft-double-deduction",
+  "asOf": "2026-12-15",
+  "questions": 0,
+  "stopCodes": [],
+  "issueCodes": [],
+  "kind": "normal",
+  "what": "Draft return, standard deduction claimed twice, belated",
+  "verdict": "FIX_BEFORE_FILING",
+  "decisionRows": [
+    "D12"
+  ],
+  "demand": 13340,
+  "disputed": 0,
+  "agreed": 44400,
+  "steps": [
+    {
+      "tool": "pay_challan",
+      "amount": 44400
+    },
+    {
+      "tool": "file_return",
+      "section": "139(4)",
+      "totalIncome": 1525000,
+      "taxPayable": 124400,
+      "tdsClaimed": 80000,
+      "refund": 0
+    }
+  ],
+  "working": [
+    "Draft, to be filed on 15 Dec 2026: belated u/s 139(4), fee u/s 234F 5,000",
+    "Salary 9,00,000 + 7,00,000 = 16,00,000; standard deduction is 75,000 once, not 1,50,000",
+    "Correct income 15,25,000: tax 20,000 + 40,000 + 48,750 = 1,08,750; cess 4,350; total 1,13,100. TDS 80,000, so 33,100 is due",
+    "234A: 33,100 x 1% x 5 months (Aug to Dec) = 1,655 -> 1,660. 234B: 33,100 x 1% x 9 months (Apr to Dec) = 2,979 -> 2,980",
+    "234C on 33,100: 150 + 440 + 740 + 330 = 1,660",
+    "Corrected return: 1,13,100 + 1,660 + 2,980 + 1,660 + 5,000 = 1,24,400; less TDS 80,000 = 44,400 to pay before filing",
+    "If filed as drafted: the draft pays 30,480 (tax 1,01,400 + 1,070 + 1,930 + 1,080 + 5,000 = 1,10,480, less TDS 80,000)",
+    "CPC would compute 1,13,100 + 1,660 + 2,980 + 1,080 (234C stays on the returned income) + 5,000 = 1,23,820; paid 1,10,480; demand 13,340"
+  ]
+}

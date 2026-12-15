@@ -10,7 +10,8 @@ const quarterSpec = z.object({
   remarks: z.string().default("-"),
 });
 
-export const caseSpecSchema = z.object({
+export const caseSpecSchema = z
+  .object({
   caseId: z.string().regex(/^[a-z0-9-]+$/),
   asOf: date,
   pan: z.string().regex(/^[A-Z]{5}[0-9]{4}[A-Z]$/),
@@ -18,7 +19,9 @@ export const caseSpecSchema = z.object({
   lastName: z.string(),
   dob: date,
   regime: z.enum(["NEW", "OLD"]).default("NEW"),
-  filedOn: date,
+  draft: z.boolean().default(false),
+  draftIncludesLateCharges: z.boolean().default(true),
+  filedOn: date.optional(),
   intimationOn: date.optional(),
   demandId: z.string().optional(),
   standardDeductionClaimed: rupeesAmount.optional(),
@@ -59,6 +62,7 @@ export const caseSpecSchema = z.object({
   nudge: z.string().optional(),
   answers: z.record(z.string(), z.string()).optional(),
   edits: z.array(z.object({ file: z.string(), find: z.string(), replace: z.string() })).default([]),
-});
+  })
+  .refine((s) => s.draft || s.filedOn !== undefined, { path: ["filedOn"], message: "filedOn is required unless draft is true" });
 
 export type CaseSpec = z.infer<typeof caseSpecSchema>;

@@ -20,7 +20,7 @@ const ACTION_LABEL: Record<string, string> = {
   respond_outstanding_demand: "Respond to the demand",
   file_rectification: "File a rectification",
   pay_challan: "Pay tax by challan",
-  file_return: "File a revised or updated return",
+  file_return: "File a return",
 };
 
 const cronText = (cron: string | null, tz: string | null) => {

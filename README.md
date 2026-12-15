@@ -2,11 +2,12 @@
 
 **From tax notice to the right decision.** An income-tax notice-to-action agent built on [TrueForge](https://github.com/truefoundry/trueforge).
 
-A taxpayer, or the CA who serves them, gets a section 143(1) intimation, a tax demand or a CBDT nudge. Taxwise:
+A taxpayer, or the CA who serves them, gets a section 143(1) intimation, a tax demand or a CBDT nudge. Or they have a draft return and want to know what the department will do with it before they file. Taxwise:
 
 1. reads the case files: filed ITR JSON, Form 26AS, AIS, Form 16 and the intimation;
 2. recomputes every intimation row with a deterministic engine and gives each difference a reason;
 3. picks the remedy and the order from a decision table: pay, dispute, rectify, revise, updated return or AIS feedback;
+   for a draft return it predicts the intimation, lists what to fix and prices the corrected return (pre-filing check);
 4. drafts each step and carries it out on a mock portal **only after a human approves it in TrueForge**.
 
 Every figure is traced to a file and row. The model never computes money.
@@ -28,6 +29,10 @@ Open http://localhost:8790, choose the agent **taxwise-desk** and ask:
 
 > Case employer-default: what should I do about this intimation?
 
+A return that is not filed yet takes the same instruction, or:
+
+> Case pre-filing-check: check my return before I file.
+
 For a CA desk, choose **taxwise-batch** and ask it to triage all cases.
 
 Prefer a desk view? Open the **Taxwise console** at http://localhost:8780 (build it once with `npm run console:build`):
@@ -47,12 +52,15 @@ Prefer a desk view? Open the **Taxwise console** at http://localhost:8780 (build
 | `joint-fd` | AIS interest from a joint account. The agent asks who funded it before deciding |
 | `cpc-short-credit` | 26AS supports the TDS but CPC allowed less. Dispute ₹24,410 and rectify now |
 | `new-regime-80c` | 80C and 80D claimed under the new regime. The ₹12,540 demand is correct |
+| `pre-filing-check` | A draft, not filed yet. Standard deduction claimed twice and one employer's Q4 TDS missing from 26AS. Filed as it is: demand ₹29,690. Fix, email the employer, pay ₹41,660, then file by 31 Dec 2026 |
 
-Make your own case from a short spec: see [docs/input-card.md](docs/input-card.md).
+### Input card
+
+Taxwise takes one case folder of text files for a salaried resident individual, AY 2026-27: the return as ITR-1 JSON (`itr.json`, either filed or a draft marked `FilingStatus.ReturnStatus: "DRAFT"`), Form 26AS as the caret-separated TRACES text export (`26as.txt`), one Form 16 per employer (`form16-<employer>.txt`, up to 2), and, when they exist, the s.143(1) intimation (`intimation.txt`), AIS interest and dividend lines (`ais.csv`) and a department nudge (`nudge.txt`). Each file is under 2 MB and total income is up to ₹50 lakh. A filed return with a notice gets the notice decision; a draft gets a pre-filing check. The seven folders in `cases/samples` are sample inputs. Field-by-field formats, and a short spec that generates a whole case, are in [docs/input-card.md](docs/input-card.md).
 
 ## Test set (`cases/tests`)
 
-14 cases with hand-worked answers: 8 normal, 6 hard (missing file, PAN mismatch, unexplained CPC figure, joint account, duplicate AIS line, hidden instruction).
+20 cases with hand-worked answers: 12 normal, 8 hard (missing file, PAN mismatch, unexplained CPC figure, joint account, duplicate AIS line, hidden instruction, draft with a notice, stale draft). 14 are notices on a filed return and 6 are pre-filing checks on a draft.
 
 ```bash
 npm run score
@@ -69,7 +77,7 @@ TrueForge (sessions, approvals, question and visual cards, sub-agents, schedule)
 Taxwise MCP server: 19 tools (13 read-only, 2 write, 4 destructive)
    ├ parsers   ITR JSON, 26AS, AIS, Form 16, intimation, nudge: every number keeps its ref
    ├ engine    AY 2026-27 rules as data: tax, s.87A, interest 234A/B/C, 244A, 220(2), ITR-U tiers
-   │           TDS and income reconciliation, intimation replay, decision table D0-D11
+   │           TDS and income reconciliation, intimation replay and prediction, decision table D0-D14
    ├ drafts    step documents and verify_text (no figure without an engine source)
    └ portal    mock e-filing ledger, hash-chained, with server-side guards
 ```

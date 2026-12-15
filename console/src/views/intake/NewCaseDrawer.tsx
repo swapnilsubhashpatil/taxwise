@@ -13,7 +13,7 @@ import { IntakeCheck } from "./IntakeCheck.tsx";
 type Tab = "upload" | "spec" | "library";
 
 const KINDS: { kind: DocKind; label: string }[] = [
-  { kind: "itr", label: "Filed return (ITR JSON)" },
+  { kind: "itr", label: "Return, filed or draft (ITR JSON)" },
   { kind: "form26as", label: "Form 26AS" },
   { kind: "form16", label: "Form 16" },
   { kind: "intimation", label: "Notice u/s 143(1)" },
