@@ -19,10 +19,14 @@ export const GATEWAY_PROVIDER = "tfy-gateway";
 export const ANTHROPIC_MODELS = ["claude-sonnet-5-5", "claude-haiku-5-5", "claude-opus-5-5"];
 
 export const DEFAULT_GATEWAY_MODELS = [
-  "tfy-managed/claude-sonnet-5-5",
+  "tfy-managed/glm-5.3-flash",
   "tfy-managed/claude-haiku-5-5",
-  "tfy-managed/claude-opus-5-5",
+  "tfy-managed/claude-sonnet-5-5",
+  "tfy-managed/gpt-6-luna",
+  "tfy-managed/deepseek-v4.1-flash",
 ];
+
+export const DEFAULT_MODEL = { gateway: `${GATEWAY_PROVIDER}/glm-5-3-flash`, anthropic: "anthropic/claude-haiku-5-5" };
 
 export const modelName = (id: string) => id.split("/").pop()!.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64);
 
@@ -33,7 +37,7 @@ const list = (value: string | undefined, fallback: string[] = []) => {
 
 export function providersFromEnv(env: NodeJS.ProcessEnv): Providers {
   const custom: CustomProvider[] = [];
-  if (env.TFY_API_KEY && env.TFY_BASE_URL) custom.push({ name: GATEWAY_PROVIDER, baseUrl: env.TFY_BASE_URL.replace(/\/+$/, ""), apiKey: env.TFY_API_KEY, models: list(env.TFY_MODELS, DEFAULT_GATEWAY_MODELS) });
+  if (env.TFY_API_KEY && env.TFY_BASE_URL) custom.push({ name: GATEWAY_PROVIDER, baseUrl: env.TFY_BASE_URL.replace(/\/+$/, ""), apiKey: env.TFY_API_KEY, models: [...new Set([...DEFAULT_GATEWAY_MODELS, ...list(env.TFY_MODELS)])] });
   if (env.OPENROUTER_API_KEY && list(env.OPENROUTER_MODELS).length)
     custom.push({ name: "openrouter", baseUrl: (env.OPENROUTER_BASE_URL ?? "https://openrouter.ai/api/v1").replace(/\/+$/, ""), apiKey: env.OPENROUTER_API_KEY, models: list(env.OPENROUTER_MODELS) });
   if (env.TW_MODAL_BASE_URL && list(env.TW_MODAL_MODELS).length)
