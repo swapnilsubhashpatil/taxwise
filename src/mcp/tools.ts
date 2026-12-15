@@ -39,6 +39,14 @@ function planView(analysis: Analysis) {
     questions: p.questions,
     stopReasons: p.stopReasons,
     notes: p.notes,
+    preFiling: p.preFiling && {
+      section: p.preFiling.section,
+      deadline: p.preFiling.deadline,
+      fixes: p.preFiling.fixes.map((f) => ({ code: f.code, text: REASON_TEXT[f.code], what: f.what, drafted: money(f.drafted), corrected: money(f.corrected) })),
+      ifFiledAsIs: { demand: money(p.preFiling.ifFiledAsIs.demand), refund: money(p.preFiling.ifFiledAsIs.refund), refundDrafted: money(p.preFiling.ifFiledAsIs.refundDrafted) },
+      corrected: Object.fromEntries(Object.entries(p.preFiling.corrected).map(([k, v]) => [k, money(v)])),
+      demandAfterFilingUntil26asFixed: money(p.preFiling.tdsAtRisk),
+    },
     correction: p.correction && {
       route: p.correction.route,
       current: p.correction.current && { ...p.correction.current, totalCost: p.correction.current.totalCost / 100, extraCharge: p.correction.current.extraCharge / 100 },
@@ -84,7 +92,7 @@ export function buildTools(desk: Desk): ToolDefinition[] {
     {
       name: "load_case",
       title: "Load a case",
-      description: "Read every file in a case (filed ITR JSON, Form 26AS, AIS, Form 16, 143(1) intimation, nudge). Returns a summary and any issues. A 'stop' issue means no decision can be made.",
+      description: "Read every file in a case (ITR JSON, Form 26AS, AIS, Form 16, 143(1) intimation, nudge). Returns a summary and any issues. `stage` is DRAFT when the return has not been filed yet (pre-filing check) and FILED otherwise. A 'stop' issue means no decision can be made.",
       inputSchema: { caseId },
       annotations: read,
       async run(args) {
@@ -92,6 +100,7 @@ export function buildTools(desk: Desk): ToolDefinition[] {
         return {
           caseId: model.caseId,
           asOf: model.asOf,
+          stage: model.filed?.stage ?? null,
           files: files.map((f) => f.name),
           taxpayer: model.filed && { pan: maskPan(model.filed.pan), name: model.filed.name, regime: model.filed.regime, section: model.filed.section, employers: model.filed.employers.map((e) => ({ tan: e.tan, name: e.name, gross: money(e.grossSalary), tdsClaimed: money(e.tdsClaimed) })) },
           intimation: model.intimation && { filedOn: model.intimation.filedOn, issuedOn: model.intimation.issuedOn, demandId: model.intimation.demandId, amountPayable: model.intimation.rows.amountPayable && money(model.intimation.rows.amountPayable.cpc), refund: model.intimation.rows.refund && money(model.intimation.rows.refund.cpc) },
@@ -139,14 +148,21 @@ export function buildTools(desk: Desk): ToolDefinition[] {
     },
     {
       name: "replay_intimation",
-      title: "Replay the 143(1) intimation",
-      description: "Recompute every row of the intimation with the deterministic engine and explain each difference between the taxpayer column and CPC's column. Rows the engine cannot reproduce are UNEXPLAINED.",
+      title: "Replay or predict the 143(1) intimation",
+      description: "Filed return: recompute every row of the intimation with the deterministic engine and explain each difference between the taxpayer column and CPC's column. Rows the engine cannot reproduce are UNEXPLAINED. Draft return: predict the intimation CPC would issue if the draft were filed today, row by row (`predicted: true`).",
       inputSchema: { caseId },
       annotations: read,
       async run(args) {
         const { analysis } = await desk.analyse(String(args.caseId));
         const r = analysis.replay;
         if (!r) return { replay: null, note: "No intimation in this case, or the case has a stop issue." };
+        if (analysis.preFiling) {
+          return {
+            predicted: true,
+            note: "The return is a draft. These rows are what CPC would compute u/s 143(1) if it were filed as it is today. No rows means the draft would be processed without change.",
+            variances: r.variances.map((v) => ({ row: v.label, asDrafted: money(v.taxpayer), cpcWouldCompute: money(v.cpc), reasons: v.reasons.map((c) => ({ code: c, text: REASON_TEXT[c] })) })),
+          };
+        }
         return {
           variances: r.variances.map((v) => ({ row: v.label, asFiled: money(v.taxpayer), cpc: money(v.cpc), engine: money(v.engine), reasons: v.reasons.map((c) => ({ code: c, text: REASON_TEXT[c] })) })),
           unexplainedRows: r.unexplainedRows,
@@ -217,7 +233,7 @@ export function buildTools(desk: Desk): ToolDefinition[] {
             caseId: id,
             verdict: p.verdict,
             headline: p.headline,
-            atStake: Math.max(p.money.demand.value, p.correction?.current?.totalCost ?? 0),
+            atStake: Math.max(p.money.demand.value, p.preFiling ? Math.max(p.money.disputed.value, p.money.agreed.value) : 0, p.correction?.current?.totalCost ?? 0),
             nextDeadline: p.steps.map((s) => s.deadline).filter((d): d is string => Boolean(d)).sort()[0] ?? null,
           });
         }
@@ -227,7 +243,7 @@ export function buildTools(desk: Desk): ToolDefinition[] {
     {
       name: "get_playbook",
       title: "Notice playbook",
-      description: "The desk's playbook: decision rows D0-D11, what each remedy means, and the 2025-Act section numbers.",
+      description: "The desk's playbook: decision rows D0-D14, what each remedy means, and the 2025-Act section numbers.",
       inputSchema: {},
       annotations: read,
       run: async () => ({ playbook: PLAYBOOK, sectionMap2025: SECTION_MAP_2025 }),
@@ -258,8 +274,10 @@ export function buildTools(desk: Desk): ToolDefinition[] {
     actionTool(desk, "pay_challan", "Pay tax by challan (mock)", "Pay tax by challan: minor head 400 for a demand, 300 for self-assessment tax.", {
       ay: z.string(), minorHead: z.string(), amount: rupeesArg("Amount to pay"),
     }, true),
-    actionTool(desk, "file_return", "File a revised or updated return (mock)", "File a revised return u/s 139(5) or an updated return u/s 139(8A).", {
-      ay: z.string(), section: z.string(), additionalIncome: rupeesArg("Income added"), extraTax: rupeesArg("Extra tax"), extraInterest: rupeesArg("Extra interest"), extraCharge: rupeesArg("Fee or s.140B additional tax"),
+    actionTool(desk, "file_return", "File a return (mock)", "File a return: the original return u/s 139(1) or belated u/s 139(4) after a pre-filing check (pass totalIncome, taxPayable, tdsClaimed, refund), or a revised return u/s 139(5) or updated return u/s 139(8A) (pass additionalIncome, extraTax, extraInterest, extraCharge). Pass exactly the args of the plan step, no others.", {
+      ay: z.string(), section: z.string(),
+      totalIncome: rupeesArg("Total income of the return").optional(), taxPayable: rupeesArg("Total tax, interest and fee").optional(), tdsClaimed: rupeesArg("TDS claimed").optional(), refund: rupeesArg("Refund claimed").optional(),
+      additionalIncome: rupeesArg("Income added").optional(), extraTax: rupeesArg("Extra tax").optional(), extraInterest: rupeesArg("Extra interest").optional(), extraCharge: rupeesArg("Fee or s.140B additional tax").optional(),
     }, true),
   ];
 }
