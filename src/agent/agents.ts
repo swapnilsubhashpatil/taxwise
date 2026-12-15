@@ -13,9 +13,12 @@ export const AGENT_NAMES = {
 export const SCHEDULE_NAME = "taxwise-deadline-watch";
 
 const READ_TOOLS = [
+  "analyse_case",
   "list_cases", "load_case", "reconcile_tds", "reconcile_income", "replay_intimation", "decide_actions",
   "draft_document", "get_source_rows", "verify_text", "batch_triage", "get_playbook", "audit_log",
 ];
+
+const DESK_TOOLS = ["analyse_case", "decide_actions", "draft_document", "get_source_rows", "verify_text"];
 
 const instructions = (name: string) => readFileSync(new URL(`./instructions/${name}.md`, import.meta.url), "utf8");
 
@@ -60,7 +63,7 @@ export function agentSpecs(model: string, o: ModelOptions = {}): { name: string;
       manifest: spec(model, instructions("desk"), {
         name: MCP_SERVER_NAME,
         enableTools: ["@all"],
-        preloadTools: [...READ_TOOLS, ...GATED_TOOLS],
+        preloadTools: [...DESK_TOOLS, ...GATED_TOOLS],
         requireApprovalForTools: [...GATED_TOOLS, "@write", "@destructive"],
       }, {}, o),
     },
