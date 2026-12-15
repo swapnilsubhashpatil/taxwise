@@ -14,7 +14,7 @@ const timeFormat = new Intl.DateTimeFormat("en-IN", { hour: "2-digit", minute: "
 
 export const formatTime = (iso: string) => timeFormat.format(new Date(iso));
 
-export const todayIso = () => new Date().toISOString().slice(0, 10);
+export const todayIso = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
 
 export const daysUntil = (iso: string) => Math.round((Date.parse(iso.slice(0, 10)) - Date.parse(todayIso())) / 86_400_000);
 

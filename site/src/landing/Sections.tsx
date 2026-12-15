@@ -197,7 +197,7 @@ export function Documents() {
 const FLOW = [
   { name: "You", detail: "Ask in TrueForge chat or the Taxwise console" },
   { name: "TrueForge session", detail: "Runs the agent loop and shows every turn and tool call" },
-  { name: "taxwise-desk", detail: "Claude Sonnet plans the next step. It never does the maths" },
+  { name: "taxwise-desk", detail: "The model (GLM 5.3 Flash by default) plans the next step. It never does the maths" },
   { name: "MCP server", detail: "19 tools over Streamable HTTP on 127.0.0.1, with a bearer token" },
   { name: "Engine", detail: "AY 2026-27 rules as data: tax, interest and the decision table" },
   { name: "Approval", detail: "TrueForge pauses each action until you approve or deny it" },
@@ -432,7 +432,7 @@ export function Proof() {
           {[
             { num: `${TEST_SET.length}/${TEST_SET.length}`, what: "Official test set", how: "npm run score checks 138 values: verdict, rows, amounts, step order and arguments", limit: "Engine answers. The live agent is checked separately" },
             { num: `${fmt(bench.oracle.agreed)}/${fmt(bench.oracle.checks)}`, what: "Engine against an oracle", how: `Tax in both regimes, s.87A relief, cess and s.234B on ${bench.oracle.cases} random incomes`, limit: "Covers the core formulas, not every section" },
-            { num: "25 s", what: "One live case", how: "employer-default through TrueForge with two approvals", limit: "Live runs took 24 to 34 s" },
+            { num: "19 s", what: "One live case", how: "employer-default on GLM 5.3 Flash through TrueForge with two approvals, $0.003", limit: "Live runs took 15 to 22 s on the default model" },
           ].map((p) => (
             <Reveal key={p.what} className="h-full bg-dark p-6 lg:p-8">
               <p className="num text-[36px] leading-none tracking-[-0.02em]">{p.num}</p>

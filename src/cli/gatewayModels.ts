@@ -22,4 +22,4 @@ const ids = (body.data ?? []).map((m) => m.id).sort();
 console.log(`${ids.length} models on the gateway:`);
 for (const id of ids) console.log(`  ${id}`);
 const claude = ids.filter((id) => /claude/i.test(id));
-if (claude.length) console.log(`\nFor .env:\nTFY_MODELS=${claude.join(",")}\nTW_MODEL=tfy-gateway/${claude.find((id) => /sonnet/i.test(id))?.split("/").pop()?.toLowerCase() ?? claude[0]!.split("/").pop()!.toLowerCase()}`);
+console.log(`\nGLM 5.3 Flash (the default), Claude Haiku and Sonnet, GPT-6 Luna and DeepSeek V4.1 Flash are registered automatically. To add others, list their ids in TFY_MODELS (comma separated) and set TW_MODEL=tfy-gateway/<name>, for example TW_MODEL=tfy-gateway/${claude[0]?.split("/").pop()?.toLowerCase().replace(/[^a-z0-9]+/g, "-") ?? "claude-sonnet-5-5"}.`);

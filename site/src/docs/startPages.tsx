@@ -56,13 +56,13 @@ export const startPages = [
     "Install, add an API key and run your first sample case.",
     <>
       <H2>What you need</H2>
-      <List items={["Node.js 22.18 or newer", "An Anthropic API key"]} />
+      <List items={["Node.js 22.18 or newer", "One model key: a TrueFoundry AI Gateway key (default model GLM 5.3 Flash) or an Anthropic API key (Claude Haiku 5.5)"]} />
       <H2>Install and start</H2>
       <Pre label="From the repository root">{`npm install
 cp .env.example .env
 npm start`}</Pre>
       <P>
-        Before <Code>npm start</Code>, open <Code>.env</Code> and set <Code>ANTHROPIC_API_KEY</Code> and <Code>TW_MCP_TOKEN</Code> (any long random string).
+        Before <Code>npm start</Code>, open <Code>.env</Code> and set <Code>TFY_BASE_URL</Code> and <Code>TFY_API_KEY</Code> (or <Code>ANTHROPIC_API_KEY</Code>) and <Code>TW_MCP_TOKEN</Code> (any long random string).
         Wait until the terminal says Taxwise is ready.
       </P>
       <Steps
