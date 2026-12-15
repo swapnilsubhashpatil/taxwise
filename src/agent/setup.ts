@@ -6,11 +6,16 @@ export interface SetupOptions {
   mcpUrl: string;
   mcpToken: string;
   anthropicKey: string;
+  gateway?: { baseUrl: string; apiKey: string; models: string[] } | null;
   model: string;
   log: (line: string) => void;
 }
 
 const ANTHROPIC_MODELS = ["claude-sonnet-5-5", "claude-haiku-5-5"];
+
+export const GATEWAY_PROVIDER = "tfy-gateway";
+
+export const gatewayModelName = (id: string) => id.split("/").pop()!.toLowerCase().replace(/[^a-z0-9.-]+/g, "-");
 
 export function harnessError(error: unknown): string {
   const body = (error as { body?: { error?: { message?: unknown } } } | undefined)?.body;
@@ -31,6 +36,14 @@ export async function setupTrueForge(o: SetupOptions): Promise<void> {
       manifest: { type: "anthropic", auth: { apiKey: o.anthropicKey }, models } as TrueForgeApi.ModelProviderManifest,
     });
     o.log(`provider anthropic: ${models.map((m) => m.modelId).join(", ")}`);
+  }
+
+  if (o.gateway) {
+    const models = o.gateway.models.map((modelId) => ({ modelId, name: gatewayModelName(modelId), properties: { contextLength: 200000, maxOutputTokens: 16384 } }));
+    await tf.settings.modelProviders.createOrUpdate({
+      manifest: { type: "custom", name: GATEWAY_PROVIDER, baseUrl: o.gateway.baseUrl, auth: { apiKey: o.gateway.apiKey }, models } as TrueForgeApi.ModelProviderManifest,
+    });
+    o.log(`provider ${GATEWAY_PROVIDER}: ${models.map((m) => `${GATEWAY_PROVIDER}/${m.name}`).join(", ")}`);
   }
 
   await tf.settings.mcpServers.createOrUpdate({

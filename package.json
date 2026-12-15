@@ -18,6 +18,7 @@
     "start": "node src/cli/start.ts",
     "eval:agent": "node eval/runAgent.ts",
     "preflight": "node src/cli/preflight.ts",
+    "gateway:models": "node src/cli/gatewayModels.ts",
     "console:build": "npm --prefix console run build",
     "console:dev": "npm --prefix console run dev"
   },
