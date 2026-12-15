@@ -1,3 +1,4 @@
+import { providersFromEnv } from "./agent/providers.ts";
 import { readFileSync } from "node:fs";
 
 export function loadEnv(path = ".env"): void {
@@ -29,10 +30,8 @@ export function config() {
     asOf: () => env.TW_AS_OF ?? new Date().toISOString().slice(0, 10),
     trueforgeUrl: env.TRUEFORGE_BASE_URL ?? "http://127.0.0.1:8790",
     anthropicKey: env.ANTHROPIC_API_KEY ?? env.CLAUDE_KEY ?? "",
-    gateway:
-      env.TFY_API_KEY && env.TFY_BASE_URL && env.TFY_MODELS
-        ? { baseUrl: env.TFY_BASE_URL.replace(/\/+$/, ""), apiKey: env.TFY_API_KEY, models: env.TFY_MODELS.split(",").map((m) => m.trim()).filter(Boolean) }
-        : null,
+    providers: providersFromEnv(env),
+    effort: env.TW_EFFORT || null,
     model: env.TW_MODEL ?? "anthropic/claude-sonnet-5-5",
   };
 }

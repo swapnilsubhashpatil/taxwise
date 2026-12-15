@@ -3,6 +3,7 @@ import { mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import { harnessError, setupTrueForge } from "../agent/setup.ts";
+import { hasModelKey } from "../agent/providers.ts";
 import { config } from "../config.ts";
 import { Desk } from "../mcp/desk.ts";
 import { startMcpServer } from "../mcp/httpServer.ts";
@@ -12,7 +13,7 @@ import { SessionHub } from "../web/sessionHub.ts";
 
 const cfg = config();
 const log = (scope: string) => (line: string) => console.log(`[${scope}] ${line}`);
-const missing = [!cfg.mcpToken && "TW_MCP_TOKEN", !cfg.anthropicKey && !cfg.gateway && "ANTHROPIC_API_KEY or TFY_API_KEY + TFY_BASE_URL + TFY_MODELS"].filter(Boolean);
+const missing = [!cfg.mcpToken && "TW_MCP_TOKEN", !hasModelKey(cfg.providers) && "a model key (ANTHROPIC_API_KEY, OPENAI_API_KEY, TFY_API_KEY + TFY_BASE_URL, ...)"].filter(Boolean);
 if (missing.length) {
   console.error(`Missing in .env: ${missing.join(", ")}. Copy .env.example to .env and fill it in.`);
   process.exit(1);
@@ -58,7 +59,7 @@ while (Date.now() < deadline) {
 }
 
 try {
-  await setupTrueForge({ trueforgeUrl: cfg.trueforgeUrl, mcpUrl: mcp.url, mcpToken: cfg.mcpToken, anthropicKey: cfg.anthropicKey, gateway: cfg.gateway, model: cfg.model, log: log("setup") });
+  await setupTrueForge({ trueforgeUrl: cfg.trueforgeUrl, mcpUrl: mcp.url, mcpToken: cfg.mcpToken, providers: cfg.providers, model: cfg.model, effort: cfg.effort, log: log("setup") });
   const consoleServer = await startApiServer({ trueforgeUrl: cfg.trueforgeUrl, mcpHealthUrl: `http://${cfg.mcpHost}:${cfg.mcpPort}/health`, model: cfg.model, host: "127.0.0.1", port: cfg.consolePort, desk, hub: new SessionHub(cfg.trueforgeUrl, cfg.runsPath), staticDir: "console/dist", log: log("console") });
   console.log(`\nTaxwise console: ${consoleServer.url}`);
   console.log(`\nTaxwise is ready. Open ${cfg.trueforgeUrl.replace("127.0.0.1", "localhost")} and pick the agent taxwise-desk.`);

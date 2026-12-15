@@ -1,5 +1,6 @@
 import { TrueForge } from "@truefoundry/trueforge-sdk";
 import { AGENT_NAMES, MCP_SERVER_NAME, SCHEDULE_NAME } from "../agent/agents.ts";
+import { hasModelKey } from "../agent/providers.ts";
 import { config } from "../config.ts";
 import { analyseCase } from "../engine/decide.ts";
 import { listCaseDirs, loadCaseDir } from "../io/caseDirectory.ts";
@@ -24,17 +25,16 @@ await check("Node version", async () => {
   return process.versions.node;
 });
 await check(".env keys", async () => {
-  must(cfg.anthropicKey || cfg.gateway, "No model key: set ANTHROPIC_API_KEY, or TFY_API_KEY with TFY_BASE_URL and TFY_MODELS");
+  must(hasModelKey(cfg.providers), "No model key: set ANTHROPIC_API_KEY, OPENAI_API_KEY, or TFY_API_KEY with TFY_BASE_URL");
   must(cfg.mcpToken.length >= 16, "TW_MCP_TOKEN missing or shorter than 16 characters");
   return `model ${cfg.model}`;
 });
-if (cfg.gateway) {
-  const gw = cfg.gateway;
-  await check("Model gateway", async () => {
+for (const gw of cfg.providers.custom) {
+  await check(`Provider ${gw.name}`, async () => {
     const r = await fetch(`${gw.baseUrl}/models`, { headers: { Authorization: `Bearer ${gw.apiKey}` }, signal: AbortSignal.timeout(15000) });
     must(r.ok, `${gw.baseUrl}/models returned ${r.status}`);
     const ids = new Set(((await r.json()) as { data?: { id: string }[] }).data?.map((m) => m.id) ?? []);
-    const missing = gw.models.filter((m) => !ids.has(m));
+    const missing = ids.size ? gw.models.filter((m) => !ids.has(m)) : [];
     must(!missing.length, `Not on the gateway: ${missing.join(", ")}`);
     return `${gw.models.length} models reachable at ${new URL(gw.baseUrl).host}`;
   });
