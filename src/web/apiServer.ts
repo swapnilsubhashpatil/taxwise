@@ -399,7 +399,7 @@ export async function startApiServer(o: ApiServerOptions): Promise<{ url: string
         return json(res, 200, { ok: true });
       }
       if (req.method === "GET" && url.pathname === "/api/runs") {
-        return json(res, 200, { model: o.model, pricesAsOf: PRICES_AS_OF, runs: o.hub.runs().map((r) => ({ ...r, costUsd: costUsd(o.model, r.metrics) })) });
+        return json(res, 200, { model: o.model, pricesAsOf: PRICES_AS_OF, runs: o.hub.runs().map((r) => ({ ...r, costUsd: r.metrics?.costUsd ?? costUsd(o.model, r.metrics), costSource: typeof r.metrics?.costUsd === "number" ? "gateway" : "list price" })) });
       }
       if (req.method === "GET" && url.pathname === "/api/agents") return json(res, 200, await agentsInfo());
 

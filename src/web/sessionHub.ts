@@ -40,7 +40,7 @@ export interface UiSession {
   toolCalls: UiToolCall[];
   pending: UiPending[];
   subAgents: { threadId: string; title: string }[];
-  metrics: { inputTokens: number; outputTokens: number; cacheReadTokens: number; seconds: number } | null;
+  metrics: { inputTokens: number; outputTokens: number; cacheReadTokens: number; seconds: number; costUsd?: number | null } | null;
   startedAt: number;
   endedAt: number | null;
   trueforgeUrl: string;
@@ -313,6 +313,7 @@ export class SessionHub {
         outputTokens: m.totalOutputTokens ?? 0,
         cacheReadTokens: m.totalCacheReadTokens ?? 0,
         seconds: Math.round((Date.now() - live.ui.startedAt) / 1000),
+        costUsd: typeof m.totalCostInUsd === "number" ? m.totalCostInUsd : null,
       };
     }
   }
