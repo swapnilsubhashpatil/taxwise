@@ -17,7 +17,7 @@ export interface Phase {
 const PHASES: { id: PhaseId; title: string; working: string; tools: string[] }[] = [
   { id: "read", title: "Reading documents", working: "Reading the notice and your documents", tools: ["load_case", "list_cases"] },
   { id: "check", title: "Checking the numbers", working: "Recomputing every figure", tools: ["reconcile_tds", "reconcile_income", "replay_intimation", "get_source_rows"] },
-  { id: "decide", title: "Deciding", working: "Choosing what to do", tools: ["decide_actions", "get_playbook", "ask_user_question"] },
+  { id: "decide", title: "Deciding", working: "Choosing what to do", tools: ["analyse_case", "decide_actions", "get_playbook", "ask_user_question"] },
   { id: "act", title: "Acting", working: "Preparing the next action", tools: ["draft_document", "verify_text", "audit_log", ...ACTION_TOOLS] },
 ];
 
@@ -35,7 +35,7 @@ export const parseJson = <T>(text: string | undefined): T | null => {
 };
 
 export function decidedHeadline(session: UiSession): string | null {
-  const last = session.toolCalls.filter((c) => toolBase(c.name) === "decide_actions" && c.result).at(-1);
+  const last = session.toolCalls.filter((c) => (toolBase(c.name) === "decide_actions" || toolBase(c.name) === "analyse_case") && c.result).at(-1);
   const raw = field(last?.result, "headline");
   return raw ? (JSON.parse(`"${raw}"`) as string) : null;
 }
@@ -70,7 +70,7 @@ export function buildPhases(session: UiSession, detail: CaseDetail | null, threa
   const calls = session.toolCalls.filter((c) => !threadId || c.threadId === threadId);
   const finished = session.status === "done" || session.status === "error";
   return PHASES.map((p, index) => {
-    const own = calls.filter((c) => phaseOf(c) === p.id);
+    const own = calls.filter((c) => phaseOf(c) === p.id || (toolBase(c.name) === "analyse_case" && p.id !== "act"));
     const later = calls.some((c) => PHASES.findIndex((q) => q.id === phaseOf(c)) > index);
     let state: PhaseState;
     if (own.some((c) => c.status === "awaiting_approval" || c.status === "awaiting_answer")) state = "needs_you";
