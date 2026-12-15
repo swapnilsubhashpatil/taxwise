@@ -1,13 +1,13 @@
 import type { KeyboardEvent } from "react";
 import type { CaseDetail } from "../../lib/api.ts";
 import { cx } from "../../lib/format.ts";
-import { resolveRef } from "../../lib/refs.ts";
+import { CaseRunsTab } from "./CaseRunsTab.tsx";
 import { DifferencesTab } from "./DifferencesTab.tsx";
 import { PlanTab } from "./PlanTab.tsx";
-import { SourceViewer } from "./SourceViewer.tsx";
+import { DocumentsTab } from "./DocumentsTab.tsx";
 import { SummaryTab } from "./SummaryTab.tsx";
 
-export type TabId = "summary" | "differences" | "plan" | "documents";
+export type TabId = "summary" | "differences" | "plan" | "documents" | "runs";
 
 interface Props {
   detail: CaseDetail;
@@ -15,14 +15,17 @@ interface Props {
   onTab: (tab: TabId) => void;
   focusRef: string | null;
   onOpenRef: (ref: string) => void;
+  onChanged: () => void;
+  refresh: number;
 }
 
-export function CaseTabs({ detail, tab, onTab, focusRef, onOpenRef }: Props) {
+export function CaseTabs({ detail, tab, onTab, focusRef, onOpenRef, onChanged, refresh }: Props) {
   const tabs: { id: TabId; label: string; count?: number }[] = [
     { id: "summary", label: "Summary" },
     { id: "differences", label: "Differences", count: detail.variances.filter((v) => v.reasons.some((r) => r.code !== "CONSEQUENTIAL")).length || undefined },
     { id: "plan", label: "Plan", count: detail.steps.length || undefined },
     { id: "documents", label: "Documents", count: detail.files.length },
+    { id: "runs", label: "Runs" },
   ];
 
   const onKey = (e: KeyboardEvent) => {
@@ -35,7 +38,7 @@ export function CaseTabs({ detail, tab, onTab, focusRef, onOpenRef }: Props) {
 
   return (
     <div>
-      <div role="tablist" aria-label="Case details" onKeyDown={onKey} className="flex gap-6 overflow-x-auto border-b border-line">
+      <div role="tablist" aria-label="Case details" onKeyDown={onKey} className="flex gap-6 overflow-x-auto overflow-y-hidden border-b border-line">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -57,7 +60,8 @@ export function CaseTabs({ detail, tab, onTab, focusRef, onOpenRef }: Props) {
         {tab === "summary" && <SummaryTab detail={detail} />}
         {tab === "differences" && <DifferencesTab detail={detail} />}
         {tab === "plan" && <PlanTab detail={detail} />}
-        {tab === "documents" && <SourceViewer files={detail.files} focus={focusRef ? resolveRef(focusRef, detail.files) : null} onPick={onOpenRef} />}
+        {tab === "documents" && <DocumentsTab detail={detail} focusRef={focusRef} onOpenRef={onOpenRef} onChanged={onChanged} />}
+        {tab === "runs" && <CaseRunsTab caseId={detail.caseId} refresh={refresh} />}
       </div>
     </div>
   );

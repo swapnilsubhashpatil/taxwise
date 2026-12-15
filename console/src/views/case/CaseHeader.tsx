@@ -10,7 +10,7 @@ export function CaseHeader({ detail, action }: { detail: CaseDetail; action: Rea
   const notice = detail.demand.rupees > 0 ? `Tax demand of ${detail.demand.inr}` : "Message about income in AIS";
   return (
     <header className="space-y-6">
-      <a href="#/" className="link inline-flex items-center gap-1 text-sm">
+      <a href="#/cases" className="btn min-h-8 px-3 text-sm">
         <Icon name="back" size={14} />
         All cases
       </a>
