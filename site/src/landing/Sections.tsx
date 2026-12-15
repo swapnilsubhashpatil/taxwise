@@ -99,44 +99,95 @@ export function Figures() {
   );
 }
 
-export function Documents() {
+const ROW = 64;
+const CARD = { pad: 20, head: 40, row: 60 };
+const CASE_ROWS = [
+  { label: "TDS claimed", value: "₹1,17,000", ref: "itr.json#TotalTDSSal", from: "itr.json" },
+  { label: "TDS deducted", value: "₹1,17,000", ref: "form16-acme.txt#L9-12", from: "form16-*.txt" },
+  { label: "TDS credited", value: "₹87,750", ref: "26as.txt#L10-12", from: "26as.txt" },
+  { label: "Demand", value: "₹33,060", ref: "intimation.txt#amountPayable", from: "intimation.txt" },
+];
+
+const rank = (file: string) => {
+  const i = CASE_ROWS.findIndex((r) => r.from === file);
+  return i < 0 ? CASE_ROWS.length : i;
+};
+
+function useCycle(count: number, ms: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  const visible = useInView(ref, { amount: 0.3 });
   const still = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (!visible || paused || still) return;
+    const id = window.setInterval(() => setActive((v) => (v + 1) % count), ms);
+    return () => window.clearInterval(id);
+  }, [visible, paused, still, count, ms]);
+  return { ref, active, pick: (i: number) => (setPaused(true), setActive(i)), resume: () => setPaused(false) };
+}
+
+export function Documents() {
+  const docs = [...DOCUMENTS].sort((a, b) => rank(a.file) - rank(b.file));
+  const { ref, active, pick, resume } = useCycle(CASE_ROWS.length, 2400);
+  const activeFile = CASE_ROWS[active]!.from;
+  const height = docs.length * ROW;
+  const cardHeight = CARD.pad * 2 + CARD.head + CASE_ROWS.length * CARD.row;
+  const target = (i: number) => (height - cardHeight) / 2 + CARD.pad + CARD.head + i * CARD.row + CARD.row / 2;
   return (
     <Band id="documents" title="Five files that disagree. One case that adds up." lede="Taxwise reads the plain text the portal gives you. Each figure keeps the file and the line it came from, so any number can be traced back." link={<TextLink to="/docs/reading-your-notice">What each file holds</TextLink>}>
-      <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_200px_1fr] lg:gap-0">
-        <ol className="divide-y divide-line border-y border-line">
-          {DOCUMENTS.map((d, i) => (
-            <motion.li key={d.file} className="grid grid-cols-[1fr_auto] items-baseline gap-4 py-4" initial={still ? false : { opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={ONCE} transition={{ duration: 0.6, delay: i * 0.06, ease: EASE }}>
-              <span>
-                <span className="block text-ink">{d.name}</span>
-                <span className="text-sm text-hushed">{d.gives}</span>
-              </span>
-              <span className="num text-[13px] text-hushed">{d.file}</span>
-            </motion.li>
-          ))}
+      <div ref={ref} onMouseLeave={resume} className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_180px_minmax(0,1fr)] lg:gap-0">
+        <ol className="border-t border-line" style={{ height }}>
+          {docs.map((d) => {
+            const row = CASE_ROWS.findIndex((r) => r.from === d.file);
+            const on = row === active;
+            return (
+              <li key={d.file} className="border-b border-line" style={{ height: ROW }}>
+                <button type="button" disabled={row < 0} onMouseEnter={() => row >= 0 && pick(row)} onFocus={() => row >= 0 && pick(row)} className="grid h-full w-full grid-cols-[1fr_auto] items-center gap-4 text-left transition-colors duration-300 enabled:cursor-default">
+                  <span>
+                    <span className={`block transition-colors duration-300 ${on ? "text-ink" : "text-ink/70"}`}>{d.name}</span>
+                    <span className="text-sm text-hushed">{d.gives}</span>
+                  </span>
+                  <span className={`num text-[13px] transition-colors duration-300 ${on ? "text-accent" : "text-hushed"}`}>{d.file}</span>
+                </button>
+              </li>
+            );
+          })}
         </ol>
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden className="hidden h-[380px] w-full fill-none stroke-ink/25 lg:block" strokeWidth="0.6" vectorEffect="non-scaling-stroke">
-          {DOCUMENTS.map((d, i) => {
-            const y = ((i + 0.5) / DOCUMENTS.length) * 100;
-            return <motion.path key={d.file} d={`M0 ${y} C55 ${y} 45 50 100 50`} vectorEffect="non-scaling-stroke" {...draw(0.3 + i * 0.07)} />;
+        <svg width="180" height={height} viewBox={`0 0 180 ${height}`} aria-hidden className="hidden lg:block">
+          {docs.map((d, i) => {
+            const row = CASE_ROWS.findIndex((r) => r.from === d.file);
+            if (row < 0) return null;
+            const y1 = i * ROW + ROW / 2;
+            const y2 = target(row);
+            const on = row === active;
+            return (
+              <motion.path
+                key={d.file}
+                d={`M0 ${y1} C 90 ${y1}, 90 ${y2}, 180 ${y2}`}
+                fill="none"
+                strokeWidth={on ? 1.6 : 1}
+                className={`transition-colors duration-300 ${on ? "stroke-accent" : "stroke-ink/20"}`}
+                {...draw(0.2 + i * 0.08)}
+              />
+            );
           })}
         </svg>
-        <Reveal delay={0.4} className="rounded-[16px] bg-frame p-6 lg:p-8">
-          <p className="text-sm text-hushed">One case model</p>
-          <dl className="num mt-5 divide-y divide-line text-[14px]">
-            {[
-              ["TDS claimed", "₹1,17,000", "itr.json#TotalTDSSal"],
-              ["TDS deducted", "₹1,17,000", "form16-acme.txt#L9-12"],
-              ["TDS credited", "₹87,750", "26as.txt#L10-12"],
-              ["Demand", "₹33,060", "intimation.txt#amountPayable"],
-            ].map(([k, v, ref]) => (
-              <div key={k} className="grid grid-cols-[1fr_auto] gap-x-4 py-3">
-                <dt className="font-sans text-ink">{k}</dt>
-                <dd className="text-right text-ink">{v}</dd>
-                <dd className="col-span-2 mt-0.5 text-[12px] text-hushed">{ref}</dd>
-              </div>
-            ))}
-          </dl>
+        <Reveal delay={0.3}>
+          <div className="rounded-[16px] bg-frame px-5" style={{ height: cardHeight, paddingTop: CARD.pad, paddingBottom: CARD.pad }}>
+            <p className="flex items-start text-sm text-hushed" style={{ height: CARD.head }}>One case model, sample employer-default</p>
+            <dl className="num text-[14px]">
+              {CASE_ROWS.map((r, i) => (
+                <div key={r.label} className={`-mx-2 flex flex-col justify-center rounded-[10px] px-2 transition-colors duration-300 ${i === active ? "bg-page" : ""}`} style={{ height: CARD.row }}>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="font-sans text-ink">{r.label}</dt>
+                    <dd className="text-ink">{r.value}</dd>
+                  </div>
+                  <dd className={`mt-0.5 text-[12px] transition-colors duration-300 ${i === active ? "text-accent" : "text-hushed"}`}>{r.ref}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </Reveal>
       </div>
     </Band>
@@ -145,37 +196,45 @@ export function Documents() {
 
 const FLOW = [
   { name: "You", detail: "Ask in TrueForge chat or the Taxwise console" },
-  { name: "TrueForge session", detail: "Runs the agent loop, shows every turn and tool call" },
-  { name: "taxwise-desk", detail: "Claude Sonnet plans the steps. It never does the maths" },
-  { name: "MCP server", detail: "18 tools over Streamable HTTP on 127.0.0.1, bearer token" },
-  { name: "Engine", detail: "AY 2026-27 rules as data. Tax, interest, decision table" },
-  { name: "Approval", detail: "TrueForge pauses each action until you approve or deny" },
-  { name: "Mock portal", detail: "Records the action in a hash-chained ledger" },
+  { name: "TrueForge session", detail: "Runs the agent loop and shows every turn and tool call" },
+  { name: "taxwise-desk", detail: "Claude Sonnet plans the next step. It never does the maths" },
+  { name: "MCP server", detail: "18 tools over Streamable HTTP on 127.0.0.1, with a bearer token" },
+  { name: "Engine", detail: "AY 2026-27 rules as data: tax, interest and the decision table" },
+  { name: "Approval", detail: "TrueForge pauses each action until you approve or deny it" },
+  { name: "Mock portal", detail: "Server checks the call again, then records it in a hash-chained ledger" },
 ];
 
 export function Flow() {
-  const still = useReducedMotion();
+  const { ref, active, pick, resume } = useCycle(FLOW.length, 2200);
   return (
     <Band id="flow" title="From a question to an approved action." lede="The model chooses what to look at next. Every figure comes from the engine, and every action passes through a TrueForge approval and a server-side check.">
-      <ol className="relative grid gap-0 lg:grid-cols-7">
-        <svg aria-hidden className="pointer-events-none absolute top-[19px] right-[calc(100%/7)] left-0 hidden h-[2px] lg:block" preserveAspectRatio="none" viewBox="0 0 100 2">
-          <motion.path d="M0 1H100" className="stroke-ink/20" strokeWidth="2" vectorEffect="non-scaling-stroke" {...draw(0.1)} />
-        </svg>
-        {FLOW.map((step, i) => {
-          const gate = step.name === "Approval";
-          return (
-            <motion.li key={step.name} className="relative flex gap-4 border-l border-line pb-8 pl-5 lg:block lg:border-l-0 lg:pr-4 lg:pb-0 lg:pl-0" initial={still ? false : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={ONCE} transition={{ duration: 0.6, delay: 0.15 + i * 0.09, ease: EASE }}>
-              <span className={`num relative z-10 inline-flex size-10 shrink-0 items-center justify-center rounded-full border text-sm ${gate ? "border-accent bg-accent text-accent-ink" : "border-line bg-page text-ink"}`}>
-                {gate ? <Icon name="lock" size={16} /> : i + 1}
-              </span>
-              <span className="block lg:mt-5">
-                <span className="block text-ink">{step.name}</span>
-                <span className="mt-1 block text-sm leading-5 text-hushed">{step.detail}</span>
-              </span>
-            </motion.li>
-          );
-        })}
-      </ol>
+      <div ref={ref} onMouseLeave={resume} className="rounded-[20px] border border-line p-3 md:p-4">
+        <ol className="grid gap-1 lg:grid-cols-7">
+          {FLOW.map((step, i) => {
+            const on = i === active;
+            const done = i < active;
+            const gate = step.name === "Approval";
+            return (
+              <li key={step.name} className="relative">
+                {i < FLOW.length - 1 && (
+                  <span aria-hidden className="absolute top-[38px] right-[-14px] left-[60px] hidden h-px overflow-hidden bg-line lg:block">
+                    <span className={`block h-full origin-left bg-ink transition-transform duration-700 ease-expo ${done ? "scale-x-100" : "scale-x-0"}`} />
+                  </span>
+                )}
+                <button type="button" onMouseEnter={() => pick(i)} onFocus={() => pick(i)} onClick={() => pick(i)} className={`flex h-full w-full gap-4 rounded-[14px] p-3 text-left transition-colors duration-300 lg:flex-col lg:gap-4 lg:p-4 ${on ? "bg-frame" : "hover:bg-frame/60"}`}>
+                  <span className={`num relative z-10 inline-flex size-10 shrink-0 items-center justify-center rounded-full border text-sm transition-colors duration-300 ${on ? (gate ? "border-accent bg-accent text-accent-ink" : "border-ink bg-ink text-white") : done ? "border-ink text-ink bg-page" : "border-line bg-page text-hushed"}`}>
+                    {gate ? <Icon name="lock" size={16} /> : i + 1}
+                  </span>
+                  <span>
+                    <span className={`block transition-colors duration-300 ${on ? "text-ink" : "text-ink/80"}`}>{step.name}</span>
+                    <span className="mt-1 block text-sm leading-5 text-hushed">{step.detail}</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
     </Band>
   );
 }
