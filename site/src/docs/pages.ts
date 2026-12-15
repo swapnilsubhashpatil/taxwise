@@ -1,5 +1,8 @@
 import { referencePages } from "./referencePages";
 import { startPages } from "./startPages";
+import { taxPages } from "./taxPages";
 import { usingPages } from "./usingPages";
 
-export const pages = [...startPages, ...usingPages, ...referencePages];
+const [what, start, reading] = startPages;
+
+export const pages = [what, start, reading, ...taxPages, ...referencePages, ...usingPages];

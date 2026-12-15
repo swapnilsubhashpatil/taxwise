@@ -10,39 +10,6 @@ const GROUP = "Using Taxwise";
 
 export const usingPages = [
   doc(
-    "remedies",
-    GROUP,
-    "The six remedies",
-    "When to pay, dispute, rectify, revise, file an updated return or give AIS feedback.",
-    <>
-      <Table
-        head={["Remedy", "When", "Tool"]}
-        rows={[
-          ["Pay", "CPC is right. Accept the demand, then pay it.", <Code>respond_outstanding_demand, pay_challan</Code>],
-          ["Dispute", "The demand comes from TDS credit that should be yours. Disagree for that part.", <Code>respond_outstanding_demand</Code>],
-          ["Rectify", "Ask CPC to correct a mistake under s.154. Only one can be pending per year.", <Code>file_rectification</Code>],
-          ["Revise", "You left out income. Revised return u/s 139(5), free by 31 Dec 2026, with a fee after.", <Code>file_return</Code>],
-          ["Updated return", "From 1 Apr 2027. ITR-U u/s 139(8A) with extra tax u/s 140B of 25% to 70%.", <Code>file_return</Code>],
-          ["AIS feedback", "An AIS line is a duplicate or another person’s income. No return change.", <Code>submit_ais_feedback</Code>],
-        ]}
-      />
-      <H2>The cost of waiting</H2>
-      <P>In the fd-interest-missed case, ₹40,000 of FD interest was left out. The same fix costs more each quarter you wait.</P>
-      <Table
-        head={["Corrected", "Route", "Total cost"]}
-        numeric={[2]}
-        rows={[
-          ["By 31 Dec 2026", "Revised return, no fee", "₹47,450"],
-          ["From 1 Jan 2027", "Revised return with fee u/s 234-I", "₹52,870"],
-          ["From 1 Apr 2027", "Updated return with s.140B charge", "₹61,400"],
-        ]}
-      />
-      <P>
-        The full rules behind each choice are in <A to="/docs/tax-rules">Tax rules covered</A>.
-      </P>
-    </>,
-  ),
-  doc(
     "approvals",
     GROUP,
     "Approvals and safety",
@@ -169,6 +136,14 @@ npm run analyse -- cases/samples/my-case 2026-12-15`}</Pre>
         The engine writes the CPC column. Use <Code>edits</Code> to change any line by hand, for example to inject text into 26AS or change a PAN and check
         that the agent stops. The full field list is in <Code>docs/input-card.md</Code>.
       </P>
+      <H2>Score it</H2>
+      <P>
+        Write the answer you worked out by hand into <Code>expected.json</Code> next to the case files, then run the scorer. The official 14 cases in{" "}
+        <Code>cases/tests</Code> are scored the same way. How to work out each answer is in the <A to="/docs/decision-table">decision table</A> and the{" "}
+        <A to="/docs/tax-rules">tax rules</A>.
+      </P>
+      <Pre>{`npm run score
+npm run score -- cases/judge`}</Pre>
     </>,
   ),
 ];
