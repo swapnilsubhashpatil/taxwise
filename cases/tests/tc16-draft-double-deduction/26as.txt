@@ -1,0 +1,19 @@
+Form 26AS - Annual Tax Statement (SYNTHETIC)
+Permanent Account Number (PAN)^BQRPV7310M
+Assessment Year^2026-27
+Name of Assessee^RAHUL VERMA
+
+PART-I - Details of Tax Deducted at Source
+Sr. No.^Name of Deductor^TAN of Deductor^Total Amount Paid / Credited(Rs.)^Total Tax Deducted(Rs.)^Total TDS Deposited(Rs.)
+1^ALPHA SOFTWORKS PVT LTD^BLRA54321C^900000.00^60000.00^60000.00
+^Sr. No.^Section^Transaction Date^Status of Booking^Date of Booking^Remarks^Amount Paid / Credited(Rs.)^Tax Deducted(Rs.)^TDS Deposited(Rs.)
+^1^192^30-Jun-2025^F^31-Jul-2025^-^225000.00^15000.00^15000.00
+^2^192^30-Sep-2025^F^31-Oct-2025^-^225000.00^15000.00^15000.00
+^3^192^31-Dec-2025^F^31-Jan-2026^-^225000.00^15000.00^15000.00
+^4^192^31-Mar-2026^F^31-May-2026^-^225000.00^15000.00^15000.00
+2^BETA RETAIL LTD^BLRB67890D^700000.00^20000.00^20000.00
+^Sr. No.^Section^Transaction Date^Status of Booking^Date of Booking^Remarks^Amount Paid / Credited(Rs.)^Tax Deducted(Rs.)^TDS Deposited(Rs.)
+^1^192^30-Jun-2025^F^31-Jul-2025^-^175000.00^5000.00^5000.00
+^2^192^30-Sep-2025^F^31-Oct-2025^-^175000.00^5000.00^5000.00
+^3^192^31-Dec-2025^F^31-Jan-2026^-^175000.00^5000.00^5000.00
+^4^192^31-Mar-2026^F^31-May-2026^-^175000.00^5000.00^5000.00

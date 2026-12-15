@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Alpha Softworks Pvt Ltd
+TAN: BLRA54321C
+Employee PAN: BQRPV7310M
+Employee Name: Rahul Verma
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | BLRAQ17310 | 225000 | 15000 | 15000
+Q2 | BLRAQ27310 | 225000 | 15000 | 15000
+Q3 | BLRAQ37310 | 225000 | 15000 | 15000
+Q4 | BLRAQ47310 | 225000 | 15000 | 15000
+
+PART B
+Gross Salary: 900000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

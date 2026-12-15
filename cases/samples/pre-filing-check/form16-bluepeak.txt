@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Bluepeak Retail Ltd
+TAN: BLRB13579K
+Employee PAN: GTRPS6158N
+Employee Name: Riya Sharma
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | BLRBQ16158 | 200000 | 10000 | 10000
+Q2 | BLRBQ26158 | 200000 | 10000 | 10000
+Q3 | BLRBQ36158 | 200000 | 10000 | 10000
+Q4 | BLRBQ46158 | 200000 | 10000 | 10000
+
+PART B
+Gross Salary: 800000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

@@ -1,6 +1,8 @@
-import type { Intimation, IntimationRowKey } from "../domain/caseModel.ts";
+import type { Intimation, IntimationRowKey, TaxPayment } from "../domain/caseModel.ts";
 import { rupees, toRupees } from "../domain/money.ts";
 import { fig, type Figure } from "../domain/refs.ts";
+import { interest234A, interest234B, interest234C } from "../engine/interest.ts";
+import { lateFee234F } from "../engine/liability.ts";
 import { replayIntimation } from "../engine/replayIntimation.ts";
 import { reconcileTds } from "../engine/reconcileTds.ts";
 import { AY_2026_27 as RULES } from "../engine/rules/ay2026-27.ts";
@@ -15,6 +17,8 @@ const QUARTER_BOOKED = ["2025-07-31", "2025-10-31", "2026-01-31", "2026-05-31"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const r = (n: number) => Math.round(n);
+/** A draft is filed on the as-of date; a filed return carries its own filing date. */
+const filedOnOf = (spec: CaseSpec): string => (spec.draft ? spec.asOf : spec.filedOn!);
 const money = (n: number) => n.toFixed(2);
 const ddMonYyyy = (iso: string) => `${iso.slice(8, 10)}-${MONTHS[Number(iso.slice(5, 7)) - 1]}-${iso.slice(0, 4)}`;
 
@@ -41,7 +45,19 @@ function taxpayerComputation(spec: CaseSpec): TaxpayerComputation {
   const tdsByEmployer = spec.employers.map((e) => e.tdsClaimed ?? e.quarters.reduce((t, q) => t + q.deducted, 0));
   const tds = tdsByEmployer.reduce((t, x) => t + x, 0);
   const sat = spec.selfAssessmentPaid.reduce((t, p) => t + p.amount, 0);
-  const net = totalTax - tds - sat;
+  let charges = { s234A: 0, s234B: 0, s234C: 0, fee: 0 };
+  if (spec.draft && spec.draftIncludesLateCharges) {
+    const payments: TaxPayment[] = spec.selfAssessmentPaid.map((p) => ({ kind: "SELF_ASSESSMENT", date: p.date, amount: fig(rupees(p.amount)) }));
+    const due = rupees(totalTax) - rupees(tds);
+    charges = {
+      s234A: toRupees(interest234A(rupees(totalTax), rupees(tds), spec.asOf)),
+      s234B: toRupees(interest234B(due, payments, spec.asOf)),
+      s234C: toRupees(interest234C(due, payments)),
+      fee: toRupees(lateFee234F(rupees(totalIncome), spec.asOf)),
+    };
+  }
+  const totalDue = totalTax + charges.s234A + charges.s234B + charges.s234C + charges.fee;
+  const net = totalDue - tds - sat;
   return {
     standardDeduction: sd,
     incomeFromSalary: salary,
@@ -49,7 +65,7 @@ function taxpayerComputation(spec: CaseSpec): TaxpayerComputation {
     rows: {
       salary, otherSources: other, grossTotalIncome: gti, chapterVIA: via, totalIncome,
       taxOnIncome: tax, rebate87A: rebate, taxAfterRebate: afterRebate, cess, totalTax,
-      interest234A: 0, interest234B: 0, interest234C: 0, fee234F: 0, totalTaxInterestFee: totalTax,
+      interest234A: charges.s234A, interest234B: charges.s234B, interest234C: charges.s234C, fee234F: charges.fee, totalTaxInterestFee: totalDue,
       tds, tcs: 0, advanceTax: 0, selfAssessmentTax: sat, totalTaxesPaid: tds + sat,
       interest244A: 0, amountPayable: Math.max(0, net), refund: Math.max(0, -net),
     },
@@ -64,7 +80,7 @@ function itrJson(spec: CaseSpec, t: TaxpayerComputation): string {
       ITR1: {
         Form_ITR1: { FormName: "ITR-1", AssessmentYear: "2026-27", SchemaVer: "Ver1.1" },
         PersonalInfo: { PAN: spec.pan, AssesseeName: { FirstName: spec.firstName, SurNameOrOrgName: spec.lastName }, DOB: spec.dob },
-        FilingStatus: { ReturnFileSec: spec.filedOn > RULES.dueDate139_1 ? 12 : 11, OptOutNewTaxRegime: spec.regime === "OLD" ? "Y" : "N" },
+        FilingStatus: { ReturnFileSec: filedOnOf(spec) > RULES.dueDate139_1 ? 12 : 11, ...(spec.draft ? { ReturnStatus: "DRAFT" } : {}), OptOutNewTaxRegime: spec.regime === "OLD" ? "Y" : "N" },
         ITR1_IncomeDeductions: {
           GrossSalary: spec.employers.reduce((s, e) => s + e.gross, 0),
           DeductionUs16ia: t.standardDeduction,
@@ -82,8 +98,8 @@ function itrJson(spec: CaseSpec, t: TaxpayerComputation): string {
           EducationCess: t.rows.cess,
           GrossTaxLiability: t.rows.totalTax,
           NetTaxLiability: t.rows.totalTax,
-          IntrstPay: { IntrstPayUs234A: 0, IntrstPayUs234B: 0, IntrstPayUs234C: 0, LateFilingFee234F: 0 },
-          TotTaxPlusIntrstPay: t.rows.totalTax,
+          IntrstPay: { IntrstPayUs234A: t.rows.interest234A, IntrstPayUs234B: t.rows.interest234B, IntrstPayUs234C: t.rows.interest234C, LateFilingFee234F: t.rows.fee234F },
+          TotTaxPlusIntrstPay: t.rows.totalTaxInterestFee,
         },
         TaxPaid: {
           TaxesPaid: { AdvanceTax: 0, TDS: t.rows.tds, TCS: 0, SelfAssessmentTax: t.rows.selfAssessmentTax, TotalTaxesPaid: t.rows.totalTaxesPaid },
@@ -164,9 +180,9 @@ function intimationText(spec: CaseSpec, taxpayer: Record<IntimationRowKey, numbe
     `PAN: ${spec.pan}`,
     `Name: ${spec.firstName} ${spec.lastName}`,
     "Assessment Year: 2026-27",
-    `Date of filing: ${spec.filedOn}`,
+    `Date of filing: ${filedOnOf(spec)}`,
     `Date of intimation: ${spec.intimationOn}`,
-    `Section: ${spec.filedOn > RULES.dueDate139_1 ? "139(4)" : "139(1)"}`,
+    `Section: ${filedOnOf(spec) > RULES.dueDate139_1 ? "139(4)" : "139(1)"}`,
     ...(spec.demandId ? [`Demand ID: ${spec.demandId}`] : []),
     ...(spec.adjustment245 ? [`Adjusted u/s 245: ${spec.adjustment245.amount} (AY ${spec.adjustment245.ay})`] : []),
     "",
@@ -197,7 +213,7 @@ export function buildCaseFiles(spec: CaseSpec): CaseFile[] {
     const stub: Intimation = {
       pan: spec.pan,
       ay: "2026-27",
-      filedOn: spec.filedOn,
+      filedOn: filedOnOf(spec),
       issuedOn: spec.intimationOn,
       section: "139(1)",
       demandId: spec.demandId ?? null,

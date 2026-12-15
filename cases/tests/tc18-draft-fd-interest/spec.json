@@ -1,0 +1,42 @@
+{
+  "caseId": "tc18-draft-fd-interest",
+  "asOf": "2026-07-20",
+  "draft": true,
+  "pan": "DWLPK5567Q",
+  "firstName": "Arjun",
+  "lastName": "Khanna",
+  "dob": "1992-03-14",
+  "regime": "NEW",
+  "employers": [
+    {
+      "slug": "delta",
+      "name": "Delta Systems Ltd",
+      "tan": "DELD45678F",
+      "gross": 1375000,
+      "quarters": [
+        {
+          "deducted": 19500
+        },
+        {
+          "deducted": 19500
+        },
+        {
+          "deducted": 19500
+        },
+        {
+          "deducted": 19500
+        }
+      ]
+    }
+  ],
+  "ais": [
+    {
+      "infoCode": "SFT-016(TD)",
+      "description": "Interest from deposit",
+      "sourceName": "State Bank of India",
+      "sourceId": "SBIN0001234",
+      "amount": 60000,
+      "remarks": ""
+    }
+  ]
+}

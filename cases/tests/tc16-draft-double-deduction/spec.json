@@ -1,0 +1,53 @@
+{
+  "caseId": "tc16-draft-double-deduction",
+  "asOf": "2026-12-15",
+  "draft": true,
+  "pan": "BQRPV7310M",
+  "firstName": "Rahul",
+  "lastName": "Verma",
+  "dob": "1992-03-14",
+  "regime": "NEW",
+  "standardDeductionClaimed": 150000,
+  "employers": [
+    {
+      "slug": "alpha",
+      "name": "Alpha Softworks Pvt Ltd",
+      "tan": "BLRA54321C",
+      "gross": 900000,
+      "quarters": [
+        {
+          "deducted": 15000
+        },
+        {
+          "deducted": 15000
+        },
+        {
+          "deducted": 15000
+        },
+        {
+          "deducted": 15000
+        }
+      ]
+    },
+    {
+      "slug": "beta",
+      "name": "Beta Retail Ltd",
+      "tan": "BLRB67890D",
+      "gross": 700000,
+      "quarters": [
+        {
+          "deducted": 5000
+        },
+        {
+          "deducted": 5000
+        },
+        {
+          "deducted": 5000
+        },
+        {
+          "deducted": 5000
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Helix Pharma Ltd
+TAN: HYDH11223G
+Employee PAN: EJHPR2290M
+Employee Name: Kavya Reddy
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | HYDHQ12290 | 300000 | 10000 | 10000
+Q2 | HYDHQ22290 | 300000 | 10000 | 10000
+Q3 | HYDHQ32290 | 300000 | 10000 | 10000
+Q4 | HYDHQ42290 | 300000 | 10000 | 10000
+
+PART B
+Gross Salary: 1200000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)
