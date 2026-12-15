@@ -19,9 +19,24 @@ const READ_TOOLS = [
 
 const instructions = (name: string) => readFileSync(new URL(`./instructions/${name}.md`, import.meta.url), "utf8");
 
-function spec(model: string, prompt: string, mcp: TrueForgeApi.McpServer, extra: TrueForgeApi.RuntimeConfig = {}): TrueForgeApi.AgentSpec {
+export interface ModelOptions {
+  effort?: string | null;
+  parallelReads?: boolean;
+}
+
+const NO_SAMPLING = /claude-(sonnet|haiku|opus)-5-5|claude-fable|gpt-6|\bo\d/i;
+
+export function modelParams(model: string, o: ModelOptions = {}): TrueForgeApi.ModelParams {
   return {
-    model: { type: "fixed", name: model, params: { temperature: 0, parallelToolCalls: false } },
+    parallelToolCalls: o.parallelReads ?? false,
+    ...(NO_SAMPLING.test(model) ? {} : { temperature: 0 }),
+    ...(o.effort ? { reasoningEffort: o.effort } : {}),
+  };
+}
+
+function spec(model: string, prompt: string, mcp: TrueForgeApi.McpServer, extra: TrueForgeApi.RuntimeConfig = {}, o: ModelOptions = {}): TrueForgeApi.AgentSpec {
+  return {
+    model: { type: "fixed", name: model, params: modelParams(model, o) },
     instructions: prompt,
     mcpServers: [mcp],
     config: {
@@ -37,7 +52,7 @@ function spec(model: string, prompt: string, mcp: TrueForgeApi.McpServer, extra:
   };
 }
 
-export function agentSpecs(model: string): { name: string; description: string; manifest: TrueForgeApi.AgentSpec }[] {
+export function agentSpecs(model: string, o: ModelOptions = {}): { name: string; description: string; manifest: TrueForgeApi.AgentSpec }[] {
   return [
     {
       name: AGENT_NAMES.desk,
@@ -47,7 +62,7 @@ export function agentSpecs(model: string): { name: string; description: string; 
         enableTools: ["@all"],
         preloadTools: [...READ_TOOLS, ...GATED_TOOLS],
         requireApprovalForTools: [...GATED_TOOLS, "@write", "@destructive"],
-      }),
+      }, {}, o),
     },
     {
       name: AGENT_NAMES.batch,
@@ -57,6 +72,7 @@ export function agentSpecs(model: string): { name: string; description: string; 
         instructions("batch"),
         { name: MCP_SERVER_NAME, enableTools: ["@all"], disableTools: [...GATED_TOOLS], preloadTools: READ_TOOLS, requireApprovalForTools: ["@write", "@destructive"] },
         { dynamicSubAgents: { enabled: true }, iterationLimit: 80 },
+        o,
       ),
     },
     {
@@ -67,6 +83,7 @@ export function agentSpecs(model: string): { name: string; description: string; 
         instructions("watcher"),
         { name: MCP_SERVER_NAME, enableTools: ["batch_triage", "decide_actions", "get_playbook"], preloadTools: ["batch_triage"], requireApprovalForTools: ["@write", "@destructive"] },
         { askUserQuestions: { enabled: false } },
+        o,
       ),
     },
   ];

@@ -1,21 +1,16 @@
 import { TrueForge, type TrueForgeApi } from "@truefoundry/trueforge-sdk";
 import { agentSpecs, AGENT_NAMES, MCP_SERVER_NAME, SCHEDULE_NAME } from "./agents.ts";
+import { registerProviders, type Providers } from "./providers.ts";
 
 export interface SetupOptions {
   trueforgeUrl: string;
   mcpUrl: string;
   mcpToken: string;
-  anthropicKey: string;
-  gateway?: { baseUrl: string; apiKey: string; models: string[] } | null;
+  providers: Providers;
   model: string;
+  effort?: string | null;
   log: (line: string) => void;
 }
-
-const ANTHROPIC_MODELS = ["claude-sonnet-5-5", "claude-haiku-5-5"];
-
-export const GATEWAY_PROVIDER = "tfy-gateway";
-
-export const gatewayModelName = (id: string) => id.split("/").pop()!.toLowerCase().replace(/[^a-z0-9.-]+/g, "-");
 
 export function harnessError(error: unknown): string {
   const body = (error as { body?: { error?: { message?: unknown } } } | undefined)?.body;
@@ -26,25 +21,7 @@ export function harnessError(error: unknown): string {
 export async function setupTrueForge(o: SetupOptions): Promise<void> {
   const tf = new TrueForge({ baseUrl: o.trueforgeUrl, timeoutInSeconds: 60 });
 
-  if (o.anthropicKey) {
-    const catalog = (await tf.catalogs.modelProviders.list()).data.find((p) => p.type === "anthropic");
-    const models = (catalog && "models" in catalog ? catalog.models : [])
-      .filter((m) => ANTHROPIC_MODELS.includes(m.modelId))
-      .map(({ modelId, name, properties }) => ({ modelId, name, properties }));
-    if (!models.length) throw new Error("Anthropic models not found in the TrueForge catalog");
-    await tf.settings.modelProviders.createOrUpdate({
-      manifest: { type: "anthropic", auth: { apiKey: o.anthropicKey }, models } as TrueForgeApi.ModelProviderManifest,
-    });
-    o.log(`provider anthropic: ${models.map((m) => m.modelId).join(", ")}`);
-  }
-
-  if (o.gateway) {
-    const models = o.gateway.models.map((modelId) => ({ modelId, name: gatewayModelName(modelId), properties: { contextLength: 200000, maxOutputTokens: 16384 } }));
-    await tf.settings.modelProviders.createOrUpdate({
-      manifest: { type: "custom", name: GATEWAY_PROVIDER, baseUrl: o.gateway.baseUrl, auth: { apiKey: o.gateway.apiKey }, models } as TrueForgeApi.ModelProviderManifest,
-    });
-    o.log(`provider ${GATEWAY_PROVIDER}: ${models.map((m) => `${GATEWAY_PROVIDER}/${m.name}`).join(", ")}`);
-  }
+  await registerProviders(tf, o.providers, o.log);
 
   await tf.settings.mcpServers.createOrUpdate({
     manifest: {
@@ -60,7 +37,7 @@ export async function setupTrueForge(o: SetupOptions): Promise<void> {
 
   const existing = new Map<string, string>();
   for await (const agent of await tf.agents.list()) existing.set(agent.name, agent.id);
-  for (const agent of agentSpecs(o.model)) {
+  for (const agent of agentSpecs(o.model, { effort: o.effort ?? null })) {
     const id = existing.get(agent.name);
     if (id) await tf.agents.update(id, { description: agent.description, manifest: agent.manifest });
     else await tf.agents.create(agent);
