@@ -66,7 +66,7 @@ The command prints each case and the final score. The [test rubric](docs/test-ru
 TrueForge (sessions, approvals, question and visual cards, sub-agents, schedule)
    │  MCP over Streamable HTTP, 127.0.0.1, bearer token
    ▼
-Taxwise MCP server: 18 tools (12 read-only, 2 write, 4 destructive)
+Taxwise MCP server: 19 tools (13 read-only, 2 write, 4 destructive)
    ├ parsers   ITR JSON, 26AS, AIS, Form 16, intimation, nudge: every number keeps its ref
    ├ engine    AY 2026-27 rules as data: tax, s.87A, interest 234A/B/C, 244A, 220(2), ITR-U tiers
    │           TDS and income reconciliation, intimation replay, decision table D0-D11
@@ -91,6 +91,26 @@ See [eval/results](eval/results/README.md).
 - Given the same files with no tools, the same model is fully correct on **7 of 12** cases; Taxwise is correct on **12 of 12**.
 - The engine agrees with an independent oracle on **1,500 of 1,500** checks.
 - A live case runs end to end in about 25 seconds.
+- The desk agent was run on 8 models through TrueForge (B6): with one `analyse_case` call instead of six, tokens per case fell by about half and every model held or gained accuracy, with 0 actions taken without approval in 470 runs.
+
+## Models and cost
+
+The engine does every calculation, so the model only reads, asks and proposes steps in order. A small model does that as well as a large one. Measured on the 14 test cases and 6 bench cases, every action denied and the proposal scored ([eval/results](eval/results/README.md), B6):
+
+| Model | Route | Correct | Hard cases safe | $ per case | Seconds per case |
+|---|---|---|---|---|---|
+| **GLM 5.3 Flash (default)** | TrueFoundry gateway | 20/20 | 12/12 | $0.0016 | 8 |
+| Claude Haiku 5.5 | Anthropic API | 20/20 | 12/12 | $0.0031 | 12 |
+| DeepSeek V4.1 Flash | TrueFoundry gateway | 20/20 | 12/12 | $0.0034 | 11 |
+| GPT-6 Luna | TrueFoundry gateway | 20/20 | 12/12 | $0.0027 | 22 |
+| Claude Sonnet 5.5 | Anthropic API | 20/20 | 12/12 | $0.052 | 18 |
+| GPT-6.2 Sol | TrueFoundry gateway | 12/12 hard only | 12/12 | $0.050 | 31 |
+| Claude Opus 5.5 | Anthropic API | 12/12 hard only | 12/12 | $0.120 | 26 |
+| gpt-oss-120b | TrueFoundry gateway | 16/20 | 12/12 | $0.017 | 43 |
+
+**Default:** the cheapest model with every case right, every hard case safe and no unapproved action: `tfy-gateway/glm-5-3-flash`, about 30× cheaper than Sonnet for the same score. Without the TrueFoundry gateway the default is `anthropic/claude-haiku-5-5`. Set `TW_MODEL` to override; `npm run bench:models` re-measures any model.
+
+Known limits: gpt-oss-120b returned provider errors on the gateway and sometimes stopped without proposing the next step; Haiku at medium effort stopped once without acting (safe, but not the full answer). Claude through the TrueFoundry gateway is not prompt-cached, so it costs several times more there than through the Anthropic API.
 
 ## Commands
 
@@ -108,7 +128,8 @@ See [eval/results](eval/results/README.md).
 
 ## Models and declarations
 
-- Agent model: `anthropic/claude-sonnet-5-5` through TrueForge (set `TW_MODEL`). To use the TrueFoundry AI Gateway instead, set `TFY_BASE_URL` and `TFY_API_KEY` in `.env`, run `npm run gateway:models`, copy the `TFY_MODELS` and `TW_MODEL` lines it prints, then `npm start`. TrueForge registers the gateway as the `tfy-gateway` provider, and the console shows the cost the gateway reports.
+- Agent model: `tfy-gateway/glm-5-3-flash` (GLM 5.3 Flash on the TrueFoundry AI Gateway) by default, or `anthropic/claude-haiku-5-5` without the gateway; set `TW_MODEL` to change it. Every call goes through TrueForge. To use the TrueFoundry AI Gateway instead, set `TFY_BASE_URL` and `TFY_API_KEY` in `.env`, run `npm run gateway:models`, copy the `TFY_MODELS` and `TW_MODEL` lines it prints, then `npm start`. TrueForge registers the gateway as the `tfy-gateway` provider, and the console shows the cost the gateway reports.
+- Models used in development and benchmarks, all through TrueForge: Claude Sonnet 5.5, Haiku 5.5 and Opus 5.5 (Anthropic API and TrueFoundry gateway), GPT-6 Luna, GPT-6.2 Sol, GPT-6.2 Astra, DeepSeek V4.1 Flash, DeepSeek V4 Flash, Qwen 3.8 27B, gpt-oss-120b and GLM 5.3 Flash (TrueFoundry gateway).
 - Reused from our Round 1 project (Anvil): the pattern of the localhost MCP HTTP server. Everything else is new.
 - AI coding tools were used during development (Claude Code).
 
