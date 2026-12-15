@@ -30,6 +30,8 @@ Open http://localhost:8790, choose the agent **taxwise-desk** and ask:
 
 For a CA desk, choose **taxwise-batch** and ask it to triage all cases.
 
+Prefer a guided screen? Open the **Taxwise console** at http://localhost:8780: pick a notice, run Taxwise, and approve or deny each action in plain words. Build it once with `npm run console:build`.
+
 ## Sample cases (`cases/samples`)
 
 | Case | What happens |
@@ -81,6 +83,7 @@ See [eval/results](eval/results/README.md).
 |---|---|
 | `npm start` | Start the MCP server and TrueForge, register provider, tools, agents and schedule |
 | `npm run preflight` | Check the whole stack before a live run |
+| `npm run console:build` | Build the Taxwise console served at http://localhost:8780 |
 | `npm run serve` | MCP server only |
 | `npm run make-case -- <spec.json> [dir]` | Generate a case folder from a spec |
 | `npm run analyse -- <case-dir> [YYYY-MM-DD]` | Print the engine's analysis and plan |
