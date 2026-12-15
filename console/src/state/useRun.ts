@@ -70,6 +70,23 @@ function useDemoRun(caseId: string | null, initial: DemoStage | null): Run {
   };
 }
 
+export function useSessionRun(id: string): Run {
+  const { session, lost } = useSessionStream(id);
+  return {
+    session,
+    connecting: session === null,
+    lost,
+    start: async () => undefined,
+    approve: (toolCallId, allow, reason) => api.approve(id, toolCallId, allow, reason).then(() => undefined),
+    answer: (toolCallId, content) => api.answer(id, toolCallId, content).then(() => undefined),
+    cancel: () => api.cancel(id).then(() => undefined),
+    restart: async () => {
+      await api.reset();
+      if (session?.caseId) location.hash = `#/case/${encodeURIComponent(session.caseId)}`;
+    },
+  };
+}
+
 export function useRun(caseId: string | null): Run {
   const stage = demoStage();
   const live = useLiveRun(caseId, stage === null);

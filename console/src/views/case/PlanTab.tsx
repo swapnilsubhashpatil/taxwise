@@ -45,7 +45,7 @@ export function PlanTab({ detail }: { detail: CaseDetail }) {
               </div>
               {step.refs.length > 0 && (
                 <details className="group text-sm">
-                  <summary className="link cursor-pointer list-none">
+                  <summary className="btn min-h-8 w-fit cursor-pointer list-none px-3 text-sm">
                     <span className="inline-flex items-center gap-1">Evidence ({step.refs.length}) <Icon name="chevron" size={14} className="group-open:rotate-180" /></span>
                   </summary>
                   <div className="mt-2 flex flex-wrap gap-1">{step.refs.map((r) => <RefChip key={r} value={r} />)}</div>

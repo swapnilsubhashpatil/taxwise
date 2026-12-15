@@ -72,6 +72,7 @@ const base = (caseId: string | null, agent: string): UiSession => ({
   subAgents: [],
   metrics: null,
   startedAt: Date.now() - 14_000,
+  endedAt: null,
   trueforgeUrl: "http://localhost:8790",
 });
 

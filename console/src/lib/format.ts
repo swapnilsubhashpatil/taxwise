@@ -39,6 +39,41 @@ export const VERDICT: Record<Verdict, { label: string; tone: Tone }> = {
   STOP: { label: "Stopped", tone: "bad" },
 };
 
+export const usd = (n: number | null | undefined) => (n === null || n === undefined ? "Not priced" : n < 0.01 ? "under $0.01" : `$${n.toFixed(2)}`);
+
+export const tokens = (m: { inputTokens: number; outputTokens: number; cacheReadTokens: number } | null) => (m ? m.inputTokens + m.outputTokens + m.cacheReadTokens : 0);
+
+export const duration = (start: number, end: number | null) => {
+  const s = Math.max(0, Math.round(((end ?? Date.now()) - start) / 1000));
+  return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`;
+};
+
+const dayTime = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+export const when = (ms: number) => {
+  const mins = Math.round((Date.now() - ms) / 60_000);
+  if (mins < 1) return "Just now";
+  if (mins < 60) return `${mins} min ago`;
+  if (new Date(ms).toDateString() === new Date().toDateString()) return `Today, ${formatTime(new Date(ms).toISOString())}`;
+  return dayTime.format(new Date(ms));
+};
+
+export const isToday = (ms: number) => new Date(ms).toDateString() === new Date().toDateString();
+
+export const AGENT_LABEL: Record<string, string> = {
+  "taxwise-desk": "Desk",
+  "taxwise-batch": "CA triage",
+  "taxwise-watcher": "Deadline watcher",
+};
+
+export const RUN_STATUS: Record<string, { label: string; tone: Tone }> = {
+  starting: { label: "Starting", tone: "info" },
+  running: { label: "Running", tone: "info" },
+  paused: { label: "Needs you", tone: "accent" },
+  done: { label: "Finished", tone: "good" },
+  error: { label: "Stopped", tone: "bad" },
+};
+
 export const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(" ");

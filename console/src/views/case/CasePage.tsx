@@ -30,12 +30,12 @@ export function CasePage({ caseId }: { caseId: string }) {
   };
 
   const d = detail.data;
-  if (!d && detail.loading) return <main className="pt-14"><Message icon="running">Running the engine on this case.</Message></main>;
+  if (!d && detail.loading) return <main><Message icon="running">Running the engine on this case.</Message></main>;
   if (!d)
     return (
-      <main className="space-y-4 pt-14">
+      <main className="space-y-4">
         <Message icon="alert" tone="text-bad">Could not load this case: {detail.error}</Message>
-        <a href="#/" className="btn">Back to all cases</a>
+        <a href="#/cases" className="btn">Back to all cases</a>
       </main>
     );
 
@@ -43,10 +43,10 @@ export function CasePage({ caseId }: { caseId: string }) {
 
   return (
     <RefContext.Provider value={openRef}>
-      <main className={cx("grid gap-x-10 gap-y-12 pt-10 pb-24", running && "lg:grid-cols-[minmax(0,1fr)_440px]")}>
+      <main className={cx("grid gap-x-10 gap-y-12 pb-24", running && "lg:grid-cols-[minmax(0,1fr)_440px]")}>
         <div className="min-w-0 space-y-12">
           <CaseHeader detail={d} action={running ? null : <RunCallout onRun={run.start} />} />
-          <CaseTabs detail={d} tab={tab} onTab={setTab} focusRef={focusRef} onOpenRef={openRef} />
+          <CaseTabs detail={d} tab={tab} onTab={setTab} focusRef={focusRef} onOpenRef={openRef} onChanged={() => setTick((t) => t + 1)} refresh={tick} />
         </div>
         {running && (
           <aside aria-label="Taxwise run" className="max-lg:row-start-1 lg:sticky lg:top-[72px] lg:max-h-[calc(100vh-88px)] lg:self-start lg:overflow-y-auto lg:pb-4">
