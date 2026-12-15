@@ -126,7 +126,7 @@ export function replayIntimation(c: CaseModel, tds: TdsReconciliation): Replay |
   return { engineRows, variances, primaryReasons, unexplainedRows, tdsCreditUsed, tax, liability };
 }
 
-function reasonsForRow(
+export function reasonsForRow(
   row: IntimationRowKey,
   claimReasons: ReasonCode[],
   tdsReasons: ReasonCode[],

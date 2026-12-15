@@ -18,6 +18,7 @@ export type IssueCode =
   | "PAN_MISMATCH"
   | "AY_MISMATCH"
   | "OUT_OF_SCOPE"
+  | "DRAFT_HAS_NOTICE"
   | "SUSPICIOUS_TEXT";
 
 export interface Employer {
@@ -42,6 +43,7 @@ export interface TaxPayment {
 }
 
 export interface FiledReturn {
+  stage: "FILED" | "DRAFT";
   pan: string;
   name: string;
   ay: string;
