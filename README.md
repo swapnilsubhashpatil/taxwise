@@ -45,6 +45,16 @@ Prefer a guided screen? Open the **Taxwise console** at http://localhost:8780: p
 
 Make your own case from a short spec: see [docs/input-card.md](docs/input-card.md).
 
+## Test set (`cases/tests`)
+
+14 cases with hand-worked answers: 8 normal, 6 hard (missing file, PAN mismatch, unexplained CPC figure, joint account, duplicate AIS line, hidden instruction).
+
+```bash
+npm run score
+```
+
+The command prints each case and the final score. The [test rubric](docs/test-rubric.md) explains how to make a new case, how to work out the answer by hand and what counts as correct.
+
 ## How it works
 
 ```
@@ -87,6 +97,7 @@ See [eval/results](eval/results/README.md).
 | `npm run serve` | MCP server only |
 | `npm run make-case -- <spec.json> [dir]` | Generate a case folder from a spec |
 | `npm run analyse -- <case-dir> [YYYY-MM-DD]` | Print the engine's analysis and plan |
+| `npm run score [-- <folder>]` | Score every case in `cases/tests` (or a folder) against its `expected.json` |
 | `npm run eval:agent -- <case> approve\|deny\|deny-first` | Run a case through the live agent over the SDK |
 
 ## Models and declarations
