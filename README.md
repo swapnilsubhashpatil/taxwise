@@ -98,6 +98,7 @@ See [eval/results](eval/results/README.md).
 |---|---|
 | `npm start` | Start the MCP server and TrueForge, register provider, tools, agents and schedule |
 | `npm run preflight` | Check the whole stack before a live run |
+| `npm run gateway:models` | List the models on the TrueFoundry AI Gateway and print the `.env` lines to use them |
 | `npm run console:build` | Build the Taxwise console served at http://localhost:8780 |
 | `npm run serve` | MCP server only |
 | `npm run make-case -- <spec.json> [dir]` | Generate a case folder from a spec |
@@ -107,7 +108,7 @@ See [eval/results](eval/results/README.md).
 
 ## Models and declarations
 
-- Agent model: `anthropic/claude-sonnet-5-5` through TrueForge (set `TW_MODEL`). The TrueFoundry gateway can be used instead as a custom provider.
+- Agent model: `anthropic/claude-sonnet-5-5` through TrueForge (set `TW_MODEL`). To use the TrueFoundry AI Gateway instead, set `TFY_BASE_URL` and `TFY_API_KEY` in `.env`, run `npm run gateway:models`, copy the `TFY_MODELS` and `TW_MODEL` lines it prints, then `npm start`. TrueForge registers the gateway as the `tfy-gateway` provider, and the console shows the cost the gateway reports.
 - Reused from our Round 1 project (Anvil): the pattern of the localhost MCP HTTP server. Everything else is new.
 - AI coding tools were used during development (Claude Code).
 
