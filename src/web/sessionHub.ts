@@ -1,4 +1,7 @@
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 import { TrueForge, isEventDelta, mergeEventDelta, type TrueForgeApi } from "@truefoundry/trueforge-sdk";
+import { GATED_TOOLS } from "../mcp/tools.ts";
 
 type StreamEvent = TrueForgeApi.TurnStreamingEvent;
 
@@ -39,7 +42,50 @@ export interface UiSession {
   subAgents: { threadId: string; title: string }[];
   metrics: { inputTokens: number; outputTokens: number; cacheReadTokens: number; seconds: number } | null;
   startedAt: number;
+  endedAt: number | null;
   trueforgeUrl: string;
+}
+
+export interface RunSummary {
+  id: string;
+  agent: string;
+  caseId: string | null;
+  title: string;
+  status: UiSession["status"];
+  error: string | null;
+  startedAt: number;
+  endedAt: number | null;
+  metrics: UiSession["metrics"];
+  toolCalls: number;
+  actions: { done: number; denied: number; refused: number };
+  pending: UiPending[];
+  subAgents: number;
+  trueforgeUrl: string;
+}
+
+const MAX_STORED_RUNS = 200;
+const GATED = new Set<string>(GATED_TOOLS);
+const base = (name: string) => name.split("__").pop() ?? name;
+
+export function summarise(s: UiSession): RunSummary {
+  const actions = s.toolCalls.filter((c) => GATED.has(base(c.name)));
+  const refused = actions.filter((c) => /"status"\s*:\s*"REFUSED"/.test(c.result ?? "")).length;
+  return {
+    id: s.id,
+    agent: s.agent,
+    caseId: s.caseId,
+    title: s.title,
+    status: s.status,
+    error: s.error,
+    startedAt: s.startedAt,
+    endedAt: s.endedAt,
+    metrics: s.metrics,
+    toolCalls: s.toolCalls.length,
+    actions: { done: actions.filter((c) => c.status === "done").length - refused, denied: actions.filter((c) => c.status === "denied").length, refused },
+    pending: s.pending,
+    subAgents: s.subAgents.length,
+    trueforgeUrl: s.trueforgeUrl,
+  };
 }
 
 interface Live {
@@ -71,23 +117,43 @@ export class SessionHub {
   private readonly tf: TrueForge;
   private readonly sessions = new Map<string, Live>();
   private readonly baseUrl: string;
+  private readonly runsPath: string | null;
+  private readonly stored = new Map<string, UiSession>();
 
-  constructor(baseUrl: string) {
+  constructor(baseUrl: string, runsPath: string | null = null) {
     this.baseUrl = baseUrl;
+    this.runsPath = runsPath;
     this.tf = new TrueForge({ baseUrl, timeoutInSeconds: 900, maxRetries: 0 });
+    if (runsPath) {
+      try {
+        for (const s of JSON.parse(readFileSync(runsPath, "utf8")) as UiSession[]) this.stored.set(s.id, { ...s, endedAt: s.endedAt ?? null });
+      } catch {
+        this.stored.clear();
+      }
+    }
   }
 
   list(): UiSession[] {
     return [...this.sessions.values()].map((l) => l.ui).sort((a, b) => b.startedAt - a.startedAt);
   }
 
+  runs(): RunSummary[] {
+    const all = new Map(this.stored);
+    for (const l of this.sessions.values()) all.set(l.ui.id, l.ui);
+    return [...all.values()].sort((a, b) => b.startedAt - a.startedAt).map(summarise);
+  }
+
   get(id: string): UiSession | undefined {
-    return this.sessions.get(id)?.ui;
+    return this.sessions.get(id)?.ui ?? this.stored.get(id);
   }
 
   subscribe(id: string, listener: (s: UiSession) => void): () => void {
     const live = this.sessions.get(id);
-    if (!live) return () => undefined;
+    if (!live) {
+      const done = this.stored.get(id);
+      if (done) listener(done);
+      return () => undefined;
+    }
     live.listeners.add(listener);
     listener(live.ui);
     return () => live.listeners.delete(listener);
@@ -112,6 +178,7 @@ export class SessionHub {
         subAgents: [],
         metrics: null,
         startedAt: Date.now(),
+        endedAt: null,
         trueforgeUrl: `${this.baseUrl.replace("127.0.0.1", "localhost")}/sessions/${data.id}`,
       },
       turnId: "",
@@ -185,10 +252,25 @@ export class SessionHub {
         this.rebuild(live);
         if (!isEventDelta(ev) && ev.type === "turn.done") break;
       }
+      this.finish(live);
     } catch (error) {
       live.ui.status = "error";
       live.ui.error = error instanceof Error ? error.message : String(error);
+      this.finish(live);
       this.emit(live);
+    }
+  }
+
+  private finish(live: Live): void {
+    live.ui.endedAt ??= Date.now();
+    if (!this.runsPath) return;
+    this.stored.set(live.ui.id, live.ui);
+    const keep = [...this.stored.values()].sort((a, b) => b.startedAt - a.startedAt).slice(0, MAX_STORED_RUNS);
+    try {
+      mkdirSync(dirname(this.runsPath), { recursive: true });
+      writeFileSync(this.runsPath, JSON.stringify(keep));
+    } catch {
+      return;
     }
   }
 
