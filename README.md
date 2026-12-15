@@ -30,7 +30,12 @@ Open http://localhost:8790, choose the agent **taxwise-desk** and ask:
 
 For a CA desk, choose **taxwise-batch** and ask it to triage all cases.
 
-Prefer a guided screen? Open the **Taxwise console** at http://localhost:8780: pick a notice, run Taxwise, and approve or deny each action in plain words. Build it once with `npm run console:build`.
+Prefer a desk view? Open the **Taxwise console** at http://localhost:8780 (build it once with `npm run console:build`):
+
+- **New case**: drop a taxpayer's files under any names (Taxwise recognises each document by its content), paste a case spec, or copy a test case from the library. Missing files and PAN mismatches show before any model call. Cases you add are kept in `.data/cases`.
+- **Dashboard**: what needs you now, deadlines, money at stake, recent runs and portal actions.
+- **Run any agent**: the desk on one case with approvals, CA triage on every case, or the deadline watcher once.
+- **Runs** and **Audit**: every run with tokens and estimated cost, every portal action in the hash chain, and every action the portal refused.
 
 ## Sample cases (`cases/samples`)
 
