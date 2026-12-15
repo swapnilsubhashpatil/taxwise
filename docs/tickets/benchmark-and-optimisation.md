@@ -1,3 +1,5 @@
+> Status: done on 16 Dec 2026. Results in [eval/results](../../eval/results/README.md) (B6), default model and costs in the README. Modal (model 7) and the hand-made rehearsal were not run.
+
 # Ticket: multi-model benchmark, optimisation and re-benchmark
 
 **Goal:** show judges that Taxwise is as accurate on a cheap model as on Sonnet, at a fraction of the cost, and prove it with one reproducible results table.

@@ -10,7 +10,8 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "node --test \"test/**/*.test.ts\"",
+    "test": "npm run typecheck && npm run score",
+    "test:unit": "node --test \"test/**/*.test.ts\"",
     "make-case": "node src/cli/makeCase.ts",
     "analyse": "node src/cli/analyse.ts",
     "score": "node src/cli/score.ts",
@@ -20,7 +21,7 @@
     "bench:models": "node eval/benchModels.ts",
     "preflight": "node src/cli/preflight.ts",
     "gateway:models": "node src/cli/gatewayModels.ts",
-    "console:build": "npm --prefix console run build",
+    "console:build": "npm --prefix console install --no-audit --no-fund && npm --prefix console run build",
     "console:dev": "npm --prefix console run dev"
   },
   "dependencies": {
