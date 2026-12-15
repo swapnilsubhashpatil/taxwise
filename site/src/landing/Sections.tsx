@@ -198,7 +198,7 @@ const FLOW = [
   { name: "You", detail: "Ask in TrueForge chat or the Taxwise console" },
   { name: "TrueForge session", detail: "Runs the agent loop and shows every turn and tool call" },
   { name: "taxwise-desk", detail: "Claude Sonnet plans the next step. It never does the maths" },
-  { name: "MCP server", detail: "18 tools over Streamable HTTP on 127.0.0.1, with a bearer token" },
+  { name: "MCP server", detail: "19 tools over Streamable HTTP on 127.0.0.1, with a bearer token" },
   { name: "Engine", detail: "AY 2026-27 rules as data: tax, interest and the decision table" },
   { name: "Approval", detail: "TrueForge pauses each action until you approve or deny it" },
   { name: "Mock portal", detail: "Server checks the call again, then records it in a hash-chained ledger" },
@@ -295,7 +295,7 @@ function ToolStream() {
 export function Tools() {
   const groups: Risk[] = ["read", "write", "destructive"];
   return (
-    <Band id="tools" title="Eighteen MCP tools. Six of them ask first." lede="Read tools do the work. Write and destructive tools are annotated and listed by name, so TrueForge always pauses them. The server then checks the call against the plan before it records anything." link={<TextLink to="/docs/approvals">How approvals are enforced</TextLink>}>
+    <Band id="tools" title="Nineteen MCP tools. Six of them ask first." lede="Read tools do the work. Write and destructive tools are annotated and listed by name, so TrueForge always pauses them. The server then checks the call against the plan before it records anything." link={<TextLink to="/docs/approvals">How approvals are enforced</TextLink>}>
       <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         <ToolStream />
         <div className="space-y-10">

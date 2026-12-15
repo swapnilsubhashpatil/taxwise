@@ -41,7 +41,7 @@ export const usingPages = [
           [<Code>BLOCKED_PREREQ</Code>, "The step must wait, for example until 26AS shows the TDS"],
           [<Code>ALREADY_DONE</Code>, "The same step runs twice"],
           [<Code>STALE_CASE</Code>, "A case file changed after the plan was made"],
-          [<Code>NO_PLAN</Code>, "decide_actions was not run first"],
+          [<Code>NO_PLAN</Code>, "the case was not analysed first (analyse_case or decide_actions)"],
         ]}
       />
       <H2>It stops instead of guessing</H2>
