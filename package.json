@@ -1,5 +1,5 @@
 {
-  "name": "kar-nirnay",
+  "name": "taxwise",
   "version": "0.1.0",
   "description": "From tax notice to the right decision: an income-tax notice-to-action agent on TrueForge.",
   "license": "MIT",
@@ -16,7 +16,9 @@
     "serve": "node src/cli/serve.ts",
     "start": "node src/cli/start.ts",
     "eval:agent": "node eval/runAgent.ts",
-    "preflight": "node src/cli/preflight.ts"
+    "preflight": "node src/cli/preflight.ts",
+    "console:build": "npm --prefix console run build",
+    "console:dev": "npm --prefix console run dev"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
