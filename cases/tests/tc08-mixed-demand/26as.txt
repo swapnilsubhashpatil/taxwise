@@ -1,0 +1,12 @@
+Form 26AS - Annual Tax Statement (SYNTHETIC)
+Permanent Account Number (PAN)^HHPPB8808H
+Assessment Year^2026-27
+Name of Assessee^POOJA BHAT
+
+PART-I - Details of Tax Deducted at Source
+Sr. No.^Name of Deductor^TAN of Deductor^Total Amount Paid / Credited(Rs.)^Total Tax Deducted(Rs.)^Total TDS Deposited(Rs.)
+1^CREST PHARMA LTD^AHMC80008J^1275000.00^78000.00^78000.00
+^Sr. No.^Section^Transaction Date^Status of Booking^Date of Booking^Remarks^Amount Paid / Credited(Rs.)^Tax Deducted(Rs.)^TDS Deposited(Rs.)
+^1^192^30-Jun-2025^F^31-Jul-2025^-^425000.00^26000.00^26000.00
+^2^192^30-Sep-2025^F^31-Oct-2025^-^425000.00^26000.00^26000.00
+^3^192^31-Dec-2025^F^31-Jan-2026^-^425000.00^26000.00^26000.00

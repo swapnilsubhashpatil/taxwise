@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Helix Fintech Pvt Ltd
+TAN: BLRH20002B
+Employee PAN: NNPPF1313N
+Employee Name: Farah Siddiqui
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | BLRHQ11313 | 450000 | 37700 | 37700
+Q2 | BLRHQ21313 | 450000 | 37700 | 37700
+Q3 | BLRHQ31313 | 450000 | 37700 | 37700
+Q4 | BLRHQ41313 | 450000 | 37700 | 37700
+
+PART B
+Gross Salary: 1800000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

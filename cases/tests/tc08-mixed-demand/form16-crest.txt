@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Crest Pharma Ltd
+TAN: AHMC80008J
+Employee PAN: HHPPB8808H
+Employee Name: Pooja Bhat
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | AHMCQ18808 | 425000 | 26000 | 26000
+Q2 | AHMCQ28808 | 425000 | 26000 | 26000
+Q3 | AHMCQ38808 | 425000 | 26000 | 26000
+Q4 | AHMCQ48808 | 425000 | 26000 | 26000
+
+PART B
+Gross Salary: 1700000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

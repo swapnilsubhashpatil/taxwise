@@ -1,0 +1,40 @@
+{
+  "caseId": "tc02-deductor-default",
+  "asOf": "2026-12-15",
+  "questions": 0,
+  "stopCodes": [],
+  "issueCodes": [],
+  "kind": "normal",
+  "what": "Employer deducted Q2 TDS but did not deposit it",
+  "verdict": "DISPUTE_DEMAND",
+  "decisionRows": [
+    "D3"
+  ],
+  "demand": 42630,
+  "disputed": 42630,
+  "agreed": 0,
+  "steps": [
+    {
+      "tool": "send_employer_email",
+      "amount": 37700,
+      "quarters": "Q2"
+    },
+    {
+      "tool": "respond_outstanding_demand",
+      "choice": "DISAGREE",
+      "disputedAmount": 42630,
+      "agreedAmount": 0
+    },
+    {
+      "tool": "file_rectification"
+    }
+  ],
+  "working": [
+    "Income 18,00,000 - 75,000 = 17,25,000; tax 20,000 + 40,000 + 60,000 + 25,000 = 1,45,000; cess 4% = 5,800; total 1,50,800",
+    "Form 16 TDS 4 x 37,700 = 1,50,800; 26AS shows only 3 quarters = 1,13,100; short 37,700 (Q2)",
+    "234B: 37,700 x 1% x 8 months (Apr to Nov) = 3,016, rounded 3,020",
+    "234C: 15/45/75/100% of 37,700 rounded down to 100: 5,600, 16,900, 28,200, 37,700; interest 168, 507, 846, 377; each rounded to 10: 170 + 510 + 850 + 380 = 1,910",
+    "Demand 37,700 + 3,020 + 1,910 = 42,630",
+    "If Q2 is credited the tax is fully paid, so the whole demand is disputed: email employer, disagree, rectify after 26AS is corrected"
+  ]
+}

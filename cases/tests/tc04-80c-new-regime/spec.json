@@ -1,0 +1,38 @@
+{
+  "caseId": "tc04-80c-new-regime",
+  "asOf": "2026-12-15",
+  "pan": "DDPPR4404D",
+  "firstName": "Ritu",
+  "lastName": "Das",
+  "dob": "1990-05-10",
+  "regime": "NEW",
+  "filedOn": "2026-07-22",
+  "intimationOn": "2026-11-20",
+  "demandId": "2026DM004404",
+  "employers": [
+    {
+      "slug": "lotus",
+      "name": "Lotus Media Pvt Ltd",
+      "tan": "KOLL40004E",
+      "gross": 1475000,
+      "quarters": [
+        {
+          "deducted": 6500
+        },
+        {
+          "deducted": 6500
+        },
+        {
+          "deducted": 6500
+        },
+        {
+          "deducted": 6500
+        }
+      ]
+    }
+  ],
+  "chapterVIA": {
+    "section80C": 150000,
+    "section80D": 25000
+  }
+}

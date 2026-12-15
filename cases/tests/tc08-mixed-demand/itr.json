@@ -1,0 +1,87 @@
+{
+  "ITR": {
+    "ITR1": {
+      "Form_ITR1": {
+        "FormName": "ITR-1",
+        "AssessmentYear": "2026-27",
+        "SchemaVer": "Ver1.1"
+      },
+      "PersonalInfo": {
+        "PAN": "HHPPB8808H",
+        "AssesseeName": {
+          "FirstName": "Pooja",
+          "SurNameOrOrgName": "Bhat"
+        },
+        "DOB": "1990-05-10"
+      },
+      "FilingStatus": {
+        "ReturnFileSec": 11,
+        "OptOutNewTaxRegime": "N"
+      },
+      "ITR1_IncomeDeductions": {
+        "GrossSalary": 1700000,
+        "DeductionUs16ia": 150000,
+        "IncomeFromSal": 1550000,
+        "OthersInc": {
+          "InterestSavings": 0,
+          "InterestDeposits": 25000,
+          "Dividend": 0,
+          "Other": 0
+        },
+        "IncomeOthSrc": 25000,
+        "GrossTotIncome": 1575000,
+        "DeductUndChapVIA": {
+          "Section80C": 0,
+          "Section80D": 0,
+          "Section80TTA": 0,
+          "Other": 0,
+          "TotalChapVIADeductions": 0
+        },
+        "TotalIncome": 1575000
+      },
+      "ITR1_TaxComputation": {
+        "TotalTaxPayable": 116250,
+        "Rebate87A": 0,
+        "TaxPayableOnRebate": 116250,
+        "EducationCess": 4650,
+        "GrossTaxLiability": 120900,
+        "NetTaxLiability": 120900,
+        "IntrstPay": {
+          "IntrstPayUs234A": 0,
+          "IntrstPayUs234B": 0,
+          "IntrstPayUs234C": 0,
+          "LateFilingFee234F": 0
+        },
+        "TotTaxPlusIntrstPay": 120900
+      },
+      "TaxPaid": {
+        "TaxesPaid": {
+          "AdvanceTax": 0,
+          "TDS": 104000,
+          "TCS": 0,
+          "SelfAssessmentTax": 0,
+          "TotalTaxesPaid": 104000
+        },
+        "BalTaxPayable": 16900
+      },
+      "Refund": {
+        "RefundDue": 0
+      },
+      "TaxPayments": {
+        "TaxPayment": []
+      },
+      "TDSonSalaries": {
+        "TDSonSalary": [
+          {
+            "EmployerOrDeductorOrCollectDetl": {
+              "TAN": "AHMC80008J",
+              "EmployerOrDeductorOrCollecterName": "Crest Pharma Ltd"
+            },
+            "IncChrgSal": 1700000,
+            "TotalTDSSal": 104000
+          }
+        ]
+      }
+    }
+  }
+}

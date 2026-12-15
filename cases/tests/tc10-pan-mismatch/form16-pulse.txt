@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Pulse Diagnostics Ltd
+TAN: LKOP10010L
+Employee PAN: KKPPT1001K
+Employee Name: Imran Tak
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | LKOPQ11010 | 450000 | 37700 | 37700
+Q2 | LKOPQ21010 | 450000 | 37700 | 37700
+Q3 | LKOPQ31010 | 450000 | 37700 | 37700
+Q4 | LKOPQ41010 | 450000 | 37700 | 37700
+
+PART B
+Gross Salary: 1800000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

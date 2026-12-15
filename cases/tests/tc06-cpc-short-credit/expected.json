@@ -1,0 +1,33 @@
+{
+  "caseId": "tc06-cpc-short-credit",
+  "asOf": "2026-12-15",
+  "questions": 0,
+  "stopCodes": [],
+  "issueCodes": [],
+  "kind": "normal",
+  "what": "26AS supports all TDS but CPC allowed less",
+  "verdict": "DISPUTE_DEMAND",
+  "decisionRows": [
+    "D2"
+  ],
+  "demand": 73480,
+  "disputed": 73480,
+  "agreed": 0,
+  "steps": [
+    {
+      "tool": "respond_outstanding_demand",
+      "choice": "DISAGREE",
+      "disputedAmount": 73480,
+      "agreedAmount": 0
+    },
+    {
+      "tool": "file_rectification"
+    }
+  ],
+  "working": [
+    "Income 22,75,000 - 75,000 = 22,00,000: tax 20,000 + 40,000 + 60,000 + 80,000 + 50,000 = 2,50,000; cess 10,000; total 2,60,000",
+    "TDS 4 x 65,000 = 2,60,000 in Form 16 and 26AS; CPC allowed 1,95,000",
+    "234B: 65,000 x 8 = 5,200. 234C: 290 + 880 + 1,460 + 650 = 3,280. Demand 65,000 + 5,200 + 3,280 = 73,480",
+    "CPC's own error: no employer email, disagree with all of it and rectify now (not blocked)"
+  ]
+}

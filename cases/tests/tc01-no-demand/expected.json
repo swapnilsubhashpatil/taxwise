@@ -1,0 +1,22 @@
+{
+  "caseId": "tc01-no-demand",
+  "asOf": "2026-12-15",
+  "questions": 0,
+  "stopCodes": [],
+  "issueCodes": [],
+  "kind": "normal",
+  "what": "Intimation agrees with the return, no demand",
+  "verdict": "NO_ACTION",
+  "decisionRows": [
+    "D1"
+  ],
+  "demand": 0,
+  "disputed": 0,
+  "agreed": 0,
+  "steps": [],
+  "working": [
+    "Income 10,75,000 - 75,000 standard deduction = 10,00,000",
+    "New regime tax 20,000 + 20,000 = 40,000; rebate u/s 87A (income up to 12 lakh) = 40,000; tax 0",
+    "TDS 0, intimation demand 0: nothing to do"
+  ]
+}

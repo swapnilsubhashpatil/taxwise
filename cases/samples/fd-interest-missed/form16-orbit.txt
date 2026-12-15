@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Orbit Logistics Pvt Ltd
+TAN: PNEO11223E
+Employee PAN: CXNPR2257H
+Employee Name: Anita Rao
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | PNEOQ12257 | 325000 | 6500 | 6500
+Q2 | PNEOQ22257 | 325000 | 6500 | 6500
+Q3 | PNEOQ32257 | 325000 | 6500 | 6500
+Q4 | PNEOQ42257 | 325000 | 6500 | 6500
+
+PART B
+Gross Salary: 1300000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

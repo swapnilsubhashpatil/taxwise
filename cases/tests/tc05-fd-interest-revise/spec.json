@@ -1,0 +1,42 @@
+{
+  "caseId": "tc05-fd-interest-revise",
+  "asOf": "2026-12-15",
+  "pan": "EEPPG5505E",
+  "firstName": "Gaurav",
+  "lastName": "Pillai",
+  "dob": "1990-05-10",
+  "regime": "NEW",
+  "filedOn": "2026-07-22",
+  "employers": [
+    {
+      "slug": "delta",
+      "name": "Delta Freight Pvt Ltd",
+      "tan": "PNED50005F",
+      "gross": 1375000,
+      "quarters": [
+        {
+          "deducted": 19500
+        },
+        {
+          "deducted": 19500
+        },
+        {
+          "deducted": 19500
+        },
+        {
+          "deducted": 19500
+        }
+      ]
+    }
+  ],
+  "ais": [
+    {
+      "infoCode": "SFT-016(TD)",
+      "description": "Interest income - term deposit",
+      "sourceName": "Western Bank Ltd",
+      "sourceId": "WSTB00555K",
+      "amount": 60000
+    }
+  ],
+  "nudge": "Dear taxpayer, information in your AIS for AY 2026-27 appears not to match your return of income. You may revise your return by 31-12-2026."
+}

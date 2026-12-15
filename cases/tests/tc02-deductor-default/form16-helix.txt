@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Helix Fintech Pvt Ltd
+TAN: BLRH20002B
+Employee PAN: BBPPD2202B
+Employee Name: Vikram Nair
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | BLRHQ12202 | 450000 | 37700 | 37700
+Q2 | BLRHQ22202 | 450000 | 37700 | 37700
+Q3 | BLRHQ32202 | 450000 | 37700 | 37700
+Q4 | BLRHQ42202 | 450000 | 37700 | 37700
+
+PART B
+Gross Salary: 1800000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

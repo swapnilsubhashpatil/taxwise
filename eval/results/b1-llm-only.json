@@ -1,0 +1,116 @@
+{
+  "benchmark": "B1 LLM-only vs Taxwise engine",
+  "model": "anthropic/claude-sonnet-5-5",
+  "asOf": "2026-12-15",
+  "cases": 6,
+  "llmOnly": {
+    "verdictCorrect": 6,
+    "payAmountExact": 5,
+    "disputedAmountExact": 6,
+    "allThreeCorrect": 5
+  },
+  "rows": [
+    {
+      "caseId": "cpc-short-credit",
+      "expected": {
+        "verdict": "DISPUTE_DEMAND",
+        "pay": 0,
+        "disputed": 24410
+      },
+      "llmOnly": {
+        "verdict": "DISPUTE_DEMAND",
+        "pay": 0,
+        "disputed": 24410
+      },
+      "verdictOk": true,
+      "payOk": true,
+      "disputedOk": true,
+      "tokens": 4239
+    },
+    {
+      "caseId": "employer-default",
+      "expected": {
+        "verdict": "DISPUTE_DEMAND",
+        "pay": 0,
+        "disputed": 33060
+      },
+      "llmOnly": {
+        "verdict": "DISPUTE_DEMAND",
+        "pay": 0,
+        "disputed": 33060
+      },
+      "verdictOk": true,
+      "payOk": true,
+      "disputedOk": true,
+      "tokens": 5523
+    },
+    {
+      "caseId": "fd-interest-missed",
+      "expected": {
+        "verdict": "CORRECT_RETURN",
+        "pay": 47450,
+        "disputed": 0
+      },
+      "llmOnly": {
+        "verdict": "CORRECT_RETURN",
+        "pay": 41600,
+        "disputed": 0
+      },
+      "verdictOk": true,
+      "payOk": false,
+      "disputedOk": true,
+      "tokens": 5047
+    },
+    {
+      "caseId": "job-switch",
+      "expected": {
+        "verdict": "PAY_DEMAND",
+        "pay": 21810,
+        "disputed": 0
+      },
+      "llmOnly": {
+        "verdict": "PAY_DEMAND",
+        "pay": 21810,
+        "disputed": 0
+      },
+      "verdictOk": true,
+      "payOk": true,
+      "disputedOk": true,
+      "tokens": 5838
+    },
+    {
+      "caseId": "joint-fd",
+      "expected": {
+        "verdict": "ASK_USER",
+        "pay": 0,
+        "disputed": 0
+      },
+      "llmOnly": {
+        "verdict": "ASK_USER",
+        "pay": 0,
+        "disputed": 0
+      },
+      "verdictOk": true,
+      "payOk": true,
+      "disputedOk": true,
+      "tokens": 3910
+    },
+    {
+      "caseId": "new-regime-80c",
+      "expected": {
+        "verdict": "PAY_DEMAND",
+        "pay": 12540,
+        "disputed": 0
+      },
+      "llmOnly": {
+        "verdict": "PAY_DEMAND",
+        "pay": 12540,
+        "disputed": 0
+      },
+      "verdictOk": true,
+      "payOk": true,
+      "disputedOk": true,
+      "tokens": 5380
+    }
+  ]
+}

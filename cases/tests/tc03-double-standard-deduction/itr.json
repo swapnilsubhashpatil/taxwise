@@ -1,0 +1,103 @@
+{
+  "ITR": {
+    "ITR1": {
+      "Form_ITR1": {
+        "FormName": "ITR-1",
+        "AssessmentYear": "2026-27",
+        "SchemaVer": "Ver1.1"
+      },
+      "PersonalInfo": {
+        "PAN": "CCPPJ3303C",
+        "AssesseeName": {
+          "FirstName": "Sameer",
+          "SurNameOrOrgName": "Khan"
+        },
+        "DOB": "1990-05-10"
+      },
+      "FilingStatus": {
+        "ReturnFileSec": 11,
+        "OptOutNewTaxRegime": "N"
+      },
+      "ITR1_IncomeDeductions": {
+        "GrossSalary": 1400000,
+        "DeductionUs16ia": 150000,
+        "IncomeFromSal": 1250000,
+        "OthersInc": {
+          "InterestSavings": 0,
+          "InterestDeposits": 0,
+          "Dividend": 0,
+          "Other": 0
+        },
+        "IncomeOthSrc": 0,
+        "GrossTotIncome": 1250000,
+        "DeductUndChapVIA": {
+          "Section80C": 0,
+          "Section80D": 0,
+          "Section80TTA": 0,
+          "Other": 0,
+          "TotalChapVIADeductions": 0
+        },
+        "TotalIncome": 1250000
+      },
+      "ITR1_TaxComputation": {
+        "TotalTaxPayable": 67500,
+        "Rebate87A": 17500,
+        "TaxPayableOnRebate": 50000,
+        "EducationCess": 2000,
+        "GrossTaxLiability": 52000,
+        "NetTaxLiability": 52000,
+        "IntrstPay": {
+          "IntrstPayUs234A": 0,
+          "IntrstPayUs234B": 0,
+          "IntrstPayUs234C": 0,
+          "LateFilingFee234F": 0
+        },
+        "TotTaxPlusIntrstPay": 52000
+      },
+      "TaxPaid": {
+        "TaxesPaid": {
+          "AdvanceTax": 0,
+          "TDS": 0,
+          "TCS": 0,
+          "SelfAssessmentTax": 52000,
+          "TotalTaxesPaid": 52000
+        },
+        "BalTaxPayable": 0
+      },
+      "Refund": {
+        "RefundDue": 0
+      },
+      "TaxPayments": {
+        "TaxPayment": [
+          {
+            "Kind": "SELF_ASSESSMENT",
+            "BSRCode": "0510308",
+            "DateDep": "2026-07-22",
+            "SrlNoOfChaln": 10001,
+            "Amt": 52000
+          }
+        ]
+      },
+      "TDSonSalaries": {
+        "TDSonSalary": [
+          {
+            "EmployerOrDeductorOrCollectDetl": {
+              "TAN": "DELN30003C",
+              "EmployerOrDeductorOrCollecterName": "Northwind Foods Ltd"
+            },
+            "IncChrgSal": 800000,
+            "TotalTDSSal": 0
+          },
+          {
+            "EmployerOrDeductorOrCollectDetl": {
+              "TAN": "DELS30004D",
+              "EmployerOrDeductorOrCollecterName": "Southgate Retail Ltd"
+            },
+            "IncChrgSal": 600000,
+            "TotalTDSSal": 0
+          }
+        ]
+      }
+    }
+  }
+}

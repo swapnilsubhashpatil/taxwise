@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Lotus Media Pvt Ltd
+TAN: KOLL40004E
+Employee PAN: DDPPR4404D
+Employee Name: Ritu Das
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | KOLLQ14404 | 368750 | 6500 | 6500
+Q2 | KOLLQ24404 | 368750 | 6500 | 6500
+Q3 | KOLLQ34404 | 368750 | 6500 | 6500
+Q4 | KOLLQ44404 | 368750 | 6500 | 6500
+
+PART B
+Gross Salary: 1475000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

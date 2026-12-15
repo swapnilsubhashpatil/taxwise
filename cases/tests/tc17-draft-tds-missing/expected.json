@@ -1,0 +1,40 @@
+{
+  "caseId": "tc17-draft-tds-missing",
+  "asOf": "2026-12-15",
+  "questions": 0,
+  "stopCodes": [],
+  "issueCodes": [],
+  "kind": "normal",
+  "what": "Draft return is right, but the employer's Q4 TDS is missing from Form 26AS",
+  "verdict": "FIX_BEFORE_FILING",
+  "decisionRows": [
+    "D14"
+  ],
+  "demand": 28350,
+  "disputed": 28350,
+  "agreed": 0,
+  "steps": [
+    {
+      "tool": "send_employer_email",
+      "tan": "MUMA98765E",
+      "quarters": "Q4",
+      "amount": 27000
+    },
+    {
+      "tool": "file_return",
+      "section": "139(4)",
+      "totalIncome": 1445000,
+      "taxPayable": 105620,
+      "tdsClaimed": 108000,
+      "refund": 2380
+    }
+  ],
+  "working": [
+    "Salary 15,20,000 less 75,000 = 14,45,000: tax 20,000 + 40,000 + 36,750 = 96,750; cess 3,870; total 1,00,620",
+    "Form 16 shows TDS 1,08,000 (27,000 a quarter); Form 26AS has only Q1 to Q3 = 81,000. The claim is right, the deductor defaulted: email the employer, keep the claim",
+    "Belated return: fee 5,000. Tax and fee 1,05,620, TDS claimed 1,08,000, refund 2,380. Nothing to pay",
+    "Until 26AS is corrected CPC gives credit of 81,000 only: 19,620 short (interest on 19,600)",
+    "234A 19,600 x 5% = 980; 234B 19,600 x 9% = 1,764 -> 1,760; 234C 90 + 260 + 440 + 200 = 990",
+    "Demand 1,00,620 + 980 + 1,760 + 990 + 5,000 - 81,000 = 28,350. It can be disputed u/s 205; do not pay it"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "caseId": "tc05-fd-interest-revise",
+  "asOf": "2026-12-15",
+  "questions": 0,
+  "stopCodes": [],
+  "issueCodes": [],
+  "kind": "normal",
+  "what": "FD interest in AIS missing from the return, nudge received",
+  "verdict": "CORRECT_RETURN",
+  "decisionRows": [
+    "D6"
+  ],
+  "demand": 0,
+  "disputed": 0,
+  "agreed": 0,
+  "steps": [
+    {
+      "tool": "pay_challan",
+      "amount": 9360
+    },
+    {
+      "tool": "file_return",
+      "section": "139(5)"
+    }
+  ],
+  "working": [
+    "Returned income 13,00,000: tax 75,000 + cess 3,000 = 78,000, fully covered by TDS",
+    "Add FD interest 60,000: income 13,60,000, tax 84,000 + cess 3,360 = 87,360",
+    "Extra tax 9,360; extra 234B/234C is 0 because the assessed tax shortfall is below 10,000",
+    "Before 31 Dec 2026 a revised return u/s 139(5) costs only the tax: pay 9,360, then file"
+  ]
+}

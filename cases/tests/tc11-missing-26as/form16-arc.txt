@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Arc Robotics Pvt Ltd
+TAN: CHEA11011M
+Employee PAN: LLPPV1111L
+Employee Name: Divya Venkat
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | CHEAQ11111 | 450000 | 37700 | 37700
+Q2 | CHEAQ21111 | 450000 | 37700 | 37700
+Q3 | CHEAQ31111 | 450000 | 37700 | 37700
+Q4 | CHEAQ41111 | 450000 | 37700 | 37700
+
+PART B
+Gross Salary: 1800000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

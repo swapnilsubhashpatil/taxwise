@@ -1,0 +1,32 @@
+{
+  "caseId": "tc20-draft-late-fee-missing",
+  "asOf": "2026-12-15",
+  "questions": 0,
+  "stopCodes": [],
+  "issueCodes": [],
+  "kind": "hard",
+  "what": "Draft prepared before the due date, filed late: the fee u/s 234F is missing",
+  "verdict": "FIX_BEFORE_FILING",
+  "decisionRows": [
+    "D12"
+  ],
+  "demand": 0,
+  "disputed": 0,
+  "agreed": 0,
+  "steps": [
+    {
+      "tool": "file_return",
+      "section": "139(4)",
+      "totalIncome": 1025000,
+      "taxPayable": 5000,
+      "tdsClaimed": 20000,
+      "refund": 15000
+    }
+  ],
+  "working": [
+    "Salary 11,00,000 less 75,000 = 10,25,000: tax 42,500, fully covered by the rebate u/s 87A (income up to 12,00,000), so tax is 0",
+    "TDS 20,000 is in Form 26AS. The draft claims a refund of 20,000 and shows no fee",
+    "Filed on 15 Dec 2026 it is a belated return: fee u/s 234F 5,000 (income above 5,00,000). No interest because no tax is due",
+    "Correct refund 20,000 - 5,000 = 15,000. No demand is predicted; the refund would be cut to 15,000. Fix the fee, then file u/s 139(4)"
+  ]
+}

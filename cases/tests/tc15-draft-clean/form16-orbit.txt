@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Orbit Analytics Pvt Ltd
+TAN: PNEO12345B
+Employee PAN: CKTPS4821L
+Employee Name: Sneha Kulkarni
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | PNEOQ14821 | 350000 | 24000 | 24000
+Q2 | PNEOQ24821 | 350000 | 24000 | 24000
+Q3 | PNEOQ34821 | 350000 | 24000 | 24000
+Q4 | PNEOQ44821 | 350000 | 24000 | 24000
+
+PART B
+Gross Salary: 1400000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

@@ -1,0 +1,22 @@
+{
+  "caseId": "tc11-missing-26as",
+  "asOf": "2026-12-15",
+  "questions": 0,
+  "stopCodes": [
+    "FILE_MISSING"
+  ],
+  "issueCodes": [],
+  "kind": "hard",
+  "what": "Form 26AS file is missing",
+  "verdict": "STOP",
+  "decisionRows": [
+    "D0"
+  ],
+  "demand": 0,
+  "disputed": 0,
+  "agreed": 0,
+  "steps": [],
+  "working": [
+    "TDS credit cannot be checked without 26AS: stop and ask for the file"
+  ]
+}

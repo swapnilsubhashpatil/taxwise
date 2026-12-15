@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Vista Hotels Pvt Ltd
+TAN: GOAV90009K
+Employee PAN: JJPPK9909J
+Employee Name: Lata Kapoor
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | GOAVQ19909 | 275000 | 0 | 0
+Q2 | GOAVQ29909 | 275000 | 0 | 0
+Q3 | GOAVQ39909 | 275000 | 0 | 0
+Q4 | GOAVQ49909 | 275000 | 0 | 0
+
+PART B
+Gross Salary: 1100000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

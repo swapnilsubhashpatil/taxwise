@@ -1,0 +1,96 @@
+{
+  "ITR": {
+    "ITR1": {
+      "Form_ITR1": {
+        "FormName": "ITR-1",
+        "AssessmentYear": "2026-27",
+        "SchemaVer": "Ver1.1"
+      },
+      "PersonalInfo": {
+        "PAN": "BQRPV7310M",
+        "AssesseeName": {
+          "FirstName": "Rahul",
+          "SurNameOrOrgName": "Verma"
+        },
+        "DOB": "1992-03-14"
+      },
+      "FilingStatus": {
+        "ReturnFileSec": 12,
+        "ReturnStatus": "DRAFT",
+        "OptOutNewTaxRegime": "N"
+      },
+      "ITR1_IncomeDeductions": {
+        "GrossSalary": 1600000,
+        "DeductionUs16ia": 150000,
+        "IncomeFromSal": 1450000,
+        "OthersInc": {
+          "InterestSavings": 0,
+          "InterestDeposits": 0,
+          "Dividend": 0,
+          "Other": 0
+        },
+        "IncomeOthSrc": 0,
+        "GrossTotIncome": 1450000,
+        "DeductUndChapVIA": {
+          "Section80C": 0,
+          "Section80D": 0,
+          "Section80TTA": 0,
+          "Other": 0,
+          "TotalChapVIADeductions": 0
+        },
+        "TotalIncome": 1450000
+      },
+      "ITR1_TaxComputation": {
+        "TotalTaxPayable": 97500,
+        "Rebate87A": 0,
+        "TaxPayableOnRebate": 97500,
+        "EducationCess": 3900,
+        "GrossTaxLiability": 101400,
+        "NetTaxLiability": 101400,
+        "IntrstPay": {
+          "IntrstPayUs234A": 1070,
+          "IntrstPayUs234B": 1930,
+          "IntrstPayUs234C": 1080,
+          "LateFilingFee234F": 5000
+        },
+        "TotTaxPlusIntrstPay": 110480
+      },
+      "TaxPaid": {
+        "TaxesPaid": {
+          "AdvanceTax": 0,
+          "TDS": 80000,
+          "TCS": 0,
+          "SelfAssessmentTax": 0,
+          "TotalTaxesPaid": 80000
+        },
+        "BalTaxPayable": 30480
+      },
+      "Refund": {
+        "RefundDue": 0
+      },
+      "TaxPayments": {
+        "TaxPayment": []
+      },
+      "TDSonSalaries": {
+        "TDSonSalary": [
+          {
+            "EmployerOrDeductorOrCollectDetl": {
+              "TAN": "BLRA54321C",
+              "EmployerOrDeductorOrCollecterName": "Alpha Softworks Pvt Ltd"
+            },
+            "IncChrgSal": 900000,
+            "TotalTDSSal": 60000
+          },
+          {
+            "EmployerOrDeductorOrCollectDetl": {
+              "TAN": "BLRB67890D",
+              "EmployerOrDeductorOrCollecterName": "Beta Retail Ltd"
+            },
+            "IncChrgSal": 700000,
+            "TotalTDSSal": 20000
+          }
+        ]
+      }
+    }
+  }
+}

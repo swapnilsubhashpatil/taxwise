@@ -1,10 +1,29 @@
-# Planning docs, kept out of the repo
+# Local planning and tracking (never committed)
 resource/
+conductor/
+.claude/
+CLAUDE.local.md
+
+# Local-only tests and scratch work (run, never committed)
+test/
+.scratch/
 
 # Secrets (ship .env.example only)
 .env
 .env.*
 !.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Runtime state: mock portal ledger, TrueForge local DB, eval run logs
+.data/
+*.sqlite
+*.sqlite-journal
+*.log
 
 # OS / editor
 .DS_Store

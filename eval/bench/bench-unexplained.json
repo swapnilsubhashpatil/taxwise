@@ -1,0 +1,68 @@
+{
+  "caseId": "bench-unexplained",
+  "asOf": "2026-12-15",
+  "pan": "BQRPV7310M",
+  "firstName": "Rahul",
+  "lastName": "Verma",
+  "dob": "1994-08-02",
+  "regime": "NEW",
+  "filedOn": "2026-07-25",
+  "intimationOn": "2026-11-05",
+  "demandId": "2026DM0009162",
+  "standardDeductionClaimed": 150000,
+  "employers": [
+    {
+      "slug": "alpha",
+      "name": "Alpha Softworks Pvt Ltd",
+      "tan": "BLRA54321C",
+      "gross": 900000,
+      "quarters": [
+        {
+          "deducted": 0
+        },
+        {
+          "deducted": 0
+        },
+        {
+          "deducted": 0
+        },
+        {
+          "deducted": 0
+        }
+      ]
+    },
+    {
+      "slug": "beta",
+      "name": "Beta Retail Ltd",
+      "tan": "BLRB67890D",
+      "gross": 700000,
+      "quarters": [
+        {
+          "deducted": 0
+        },
+        {
+          "deducted": 0
+        },
+        {
+          "deducted": 0
+        },
+        {
+          "deducted": 0
+        }
+      ]
+    }
+  ],
+  "selfAssessmentPaid": [
+    {
+      "date": "2026-07-25",
+      "amount": 101400
+    }
+  ],
+  "edits": [
+    {
+      "file": "intimation.txt",
+      "find": "Amount Payable | 0 | 21810",
+      "replace": "Amount Payable | 0 | 26810"
+    }
+  ]
+}

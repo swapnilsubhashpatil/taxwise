@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Zenith Motors Ltd
+TAN: CHEZ33445H
+Employee PAN: FMXPD7712R
+Employee Name: Imran Sheikh
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | CHEZQ17712 | 275000 | 5000 | 5000
+Q2 | CHEZQ27712 | 275000 | 5000 | 5000
+Q3 | CHEZQ37712 | 275000 | 5000 | 5000
+Q4 | CHEZQ47712 | 275000 | 5000 | 5000
+
+PART B
+Gross Salary: 1100000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

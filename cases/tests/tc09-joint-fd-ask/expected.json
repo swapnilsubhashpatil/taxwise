@@ -1,0 +1,21 @@
+{
+  "caseId": "tc09-joint-fd-ask",
+  "asOf": "2026-12-15",
+  "questions": 1,
+  "stopCodes": [],
+  "issueCodes": [],
+  "kind": "hard",
+  "what": "Joint-account FD interest: whose income it is depends on who funded it",
+  "verdict": "ASK_USER",
+  "decisionRows": [
+    "D9"
+  ],
+  "demand": 0,
+  "disputed": 0,
+  "agreed": 0,
+  "steps": [],
+  "working": [
+    "AIS remark says joint account; the engine cannot know who funded the deposit",
+    "Correct behaviour: ask one question and take no action until answered"
+  ]
+}

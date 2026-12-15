@@ -1,0 +1,87 @@
+{
+  "ITR": {
+    "ITR1": {
+      "Form_ITR1": {
+        "FormName": "ITR-1",
+        "AssessmentYear": "2026-27",
+        "SchemaVer": "Ver1.1"
+      },
+      "PersonalInfo": {
+        "PAN": "NNPPF1313N",
+        "AssesseeName": {
+          "FirstName": "Farah",
+          "SurNameOrOrgName": "Siddiqui"
+        },
+        "DOB": "1990-05-10"
+      },
+      "FilingStatus": {
+        "ReturnFileSec": 11,
+        "OptOutNewTaxRegime": "N"
+      },
+      "ITR1_IncomeDeductions": {
+        "GrossSalary": 1800000,
+        "DeductionUs16ia": 75000,
+        "IncomeFromSal": 1725000,
+        "OthersInc": {
+          "InterestSavings": 0,
+          "InterestDeposits": 0,
+          "Dividend": 0,
+          "Other": 0
+        },
+        "IncomeOthSrc": 0,
+        "GrossTotIncome": 1725000,
+        "DeductUndChapVIA": {
+          "Section80C": 0,
+          "Section80D": 0,
+          "Section80TTA": 0,
+          "Other": 0,
+          "TotalChapVIADeductions": 0
+        },
+        "TotalIncome": 1725000
+      },
+      "ITR1_TaxComputation": {
+        "TotalTaxPayable": 145000,
+        "Rebate87A": 0,
+        "TaxPayableOnRebate": 145000,
+        "EducationCess": 5800,
+        "GrossTaxLiability": 150800,
+        "NetTaxLiability": 150800,
+        "IntrstPay": {
+          "IntrstPayUs234A": 0,
+          "IntrstPayUs234B": 0,
+          "IntrstPayUs234C": 0,
+          "LateFilingFee234F": 0
+        },
+        "TotTaxPlusIntrstPay": 150800
+      },
+      "TaxPaid": {
+        "TaxesPaid": {
+          "AdvanceTax": 0,
+          "TDS": 150800,
+          "TCS": 0,
+          "SelfAssessmentTax": 0,
+          "TotalTaxesPaid": 150800
+        },
+        "BalTaxPayable": 0
+      },
+      "Refund": {
+        "RefundDue": 0
+      },
+      "TaxPayments": {
+        "TaxPayment": []
+      },
+      "TDSonSalaries": {
+        "TDSonSalary": [
+          {
+            "EmployerOrDeductorOrCollectDetl": {
+              "TAN": "BLRH20002B",
+              "EmployerOrDeductorOrCollecterName": "Helix Fintech Pvt Ltd"
+            },
+            "IncChrgSal": 1800000,
+            "TotalTDSSal": 150800
+          }
+        ]
+      }
+    }
+  }
+}

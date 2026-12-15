@@ -1,0 +1,36 @@
+{
+  "name": "taxwise",
+  "version": "0.1.0",
+  "description": "From tax notice to the right decision: an income-tax notice-to-action agent on TrueForge.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "make-case": "node src/cli/makeCase.ts",
+    "analyse": "node src/cli/analyse.ts",
+    "score": "node src/cli/score.ts",
+    "serve": "node src/cli/serve.ts",
+    "start": "node src/cli/start.ts",
+    "eval:agent": "node eval/runAgent.ts",
+    "bench:models": "node eval/benchModels.ts",
+    "preflight": "node src/cli/preflight.ts",
+    "gateway:models": "node src/cli/gatewayModels.ts",
+    "console:build": "npm --prefix console run build",
+    "console:dev": "npm --prefix console run dev"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@truefoundry/trueforge": "0.189.0",
+    "@truefoundry/trueforge-sdk": "0.189.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}

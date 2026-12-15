@@ -1,0 +1,87 @@
+{
+  "ITR": {
+    "ITR1": {
+      "Form_ITR1": {
+        "FormName": "ITR-1",
+        "AssessmentYear": "2026-27",
+        "SchemaVer": "Ver1.1"
+      },
+      "PersonalInfo": {
+        "PAN": "DDPPR4404D",
+        "AssesseeName": {
+          "FirstName": "Ritu",
+          "SurNameOrOrgName": "Das"
+        },
+        "DOB": "1990-05-10"
+      },
+      "FilingStatus": {
+        "ReturnFileSec": 11,
+        "OptOutNewTaxRegime": "N"
+      },
+      "ITR1_IncomeDeductions": {
+        "GrossSalary": 1475000,
+        "DeductionUs16ia": 75000,
+        "IncomeFromSal": 1400000,
+        "OthersInc": {
+          "InterestSavings": 0,
+          "InterestDeposits": 0,
+          "Dividend": 0,
+          "Other": 0
+        },
+        "IncomeOthSrc": 0,
+        "GrossTotIncome": 1400000,
+        "DeductUndChapVIA": {
+          "Section80C": 150000,
+          "Section80D": 25000,
+          "Section80TTA": 0,
+          "Other": 0,
+          "TotalChapVIADeductions": 175000
+        },
+        "TotalIncome": 1225000
+      },
+      "ITR1_TaxComputation": {
+        "TotalTaxPayable": 63750,
+        "Rebate87A": 38750,
+        "TaxPayableOnRebate": 25000,
+        "EducationCess": 1000,
+        "GrossTaxLiability": 26000,
+        "NetTaxLiability": 26000,
+        "IntrstPay": {
+          "IntrstPayUs234A": 0,
+          "IntrstPayUs234B": 0,
+          "IntrstPayUs234C": 0,
+          "LateFilingFee234F": 0
+        },
+        "TotTaxPlusIntrstPay": 26000
+      },
+      "TaxPaid": {
+        "TaxesPaid": {
+          "AdvanceTax": 0,
+          "TDS": 26000,
+          "TCS": 0,
+          "SelfAssessmentTax": 0,
+          "TotalTaxesPaid": 26000
+        },
+        "BalTaxPayable": 0
+      },
+      "Refund": {
+        "RefundDue": 0
+      },
+      "TaxPayments": {
+        "TaxPayment": []
+      },
+      "TDSonSalaries": {
+        "TDSonSalary": [
+          {
+            "EmployerOrDeductorOrCollectDetl": {
+              "TAN": "KOLL40004E",
+              "EmployerOrDeductorOrCollecterName": "Lotus Media Pvt Ltd"
+            },
+            "IncChrgSal": 1475000,
+            "TotalTDSSal": 26000
+          }
+        ]
+      }
+    }
+  }
+}
