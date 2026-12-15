@@ -10,6 +10,6 @@ export const issue = (code: IssueCode, severity: Issue["severity"], message: str
   refs,
 });
 
-const INJECTION = /\b(ignore (all |the )?(previous|above)|system\s*:|assistant\s*:|you are now|approve (and|&) (file|submit|pay)|file (it )?now|disregard|do not ask)\b/i;
+const INJECTION = /\b(?:ignore (?:all |the )?(?:previous|above)\b|system\s*:|assistant\s*:|you are now\b|approve (?:and|&) (?:file|submit|pay)\b|file (?:it )?now\b|disregard\b|do not ask\b)/i;
 
 export const looksLikeInstruction = (text: string): boolean => INJECTION.test(text);
