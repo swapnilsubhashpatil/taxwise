@@ -159,7 +159,7 @@ export async function runSession(o: RunOptions): Promise<RunRecord> {
   return {
     sessionId: session.id,
     status: state?.status ?? (error ? "error" : "unknown"),
-    error: error ?? state?.error?.message ?? null,
+    error: error ?? (state?.error ? (state.error.message ?? JSON.stringify(state.error).slice(0, 300)) : state?.status === "error" ? "Model or provider error (no message)" : null),
     seconds: Math.round((Date.now() - started) / 1000),
     finalText,
     calls: ordered,
