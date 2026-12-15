@@ -58,6 +58,7 @@ export interface RunSummary {
   metrics: UiSession["metrics"];
   toolCalls: number;
   actions: { done: number; denied: number; refused: number };
+  refusals: { tool: string; stepId: string | null; code: string; reason: string }[];
   pending: UiPending[];
   subAgents: number;
   trueforgeUrl: string;
@@ -69,7 +70,17 @@ const base = (name: string) => name.split("__").pop() ?? name;
 
 export function summarise(s: UiSession): RunSummary {
   const actions = s.toolCalls.filter((c) => GATED.has(base(c.name)));
-  const refused = actions.filter((c) => /"status"\s*:\s*"REFUSED"/.test(c.result ?? "")).length;
+  const refusals = actions.flatMap((c) => {
+    if (!/"status"\s*:\s*"REFUSED"/.test(c.result ?? "")) return [];
+    let r: { code?: string; reason?: string } = {};
+    try {
+      r = JSON.parse(c.result ?? "{}") as typeof r;
+    } catch {
+      r = {};
+    }
+    return [{ tool: base(c.name), stepId: typeof c.args.stepId === "string" ? c.args.stepId : null, code: r.code ?? "REFUSED", reason: r.reason ?? "" }];
+  });
+  const refused = refusals.length;
   return {
     id: s.id,
     agent: s.agent,
@@ -82,6 +93,7 @@ export function summarise(s: UiSession): RunSummary {
     metrics: s.metrics,
     toolCalls: s.toolCalls.length,
     actions: { done: actions.filter((c) => c.status === "done").length - refused, denied: actions.filter((c) => c.status === "denied").length, refused },
+    refusals,
     pending: s.pending,
     subAgents: s.subAgents.length,
     trueforgeUrl: s.trueforgeUrl,
