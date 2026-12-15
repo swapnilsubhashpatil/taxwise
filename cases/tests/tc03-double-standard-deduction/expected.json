@@ -1,0 +1,36 @@
+{
+  "caseId": "tc03-double-standard-deduction",
+  "asOf": "2026-12-15",
+  "questions": 0,
+  "stopCodes": [],
+  "issueCodes": [],
+  "kind": "normal",
+  "what": "Two employers, standard deduction claimed twice",
+  "verdict": "PAY_DEMAND",
+  "decisionRows": [
+    "D5"
+  ],
+  "demand": 37000,
+  "disputed": 0,
+  "agreed": 37000,
+  "steps": [
+    {
+      "tool": "respond_outstanding_demand",
+      "choice": "CORRECT",
+      "disputedAmount": 0,
+      "agreedAmount": 37000
+    },
+    {
+      "tool": "pay_challan",
+      "amount": 37000
+    }
+  ],
+  "working": [
+    "Salary 8,00,000 + 6,00,000 = 14,00,000; standard deduction is 75,000 once, not 1,50,000",
+    "Correct income 13,25,000: tax 20,000 + 40,000 + 18,750 = 78,750; cess 3,150; total 81,900",
+    "Returned income 12,50,000: tax 67,500, marginal relief caps it at 50,000; cess 2,000; total 52,000 (paid as self-assessment on 22 Jul)",
+    "Extra tax 29,900. 234B: 81,900 x 4 months = 3,276 -> 3,280, then 29,900 x 4 months (Aug to Nov) = 1,196 -> 1,200; total 4,480",
+    "234C on returned tax 52,000: 230 + 700 + 1,170 + 520 = 2,620",
+    "Demand 29,900 + 4,480 + 2,620 = 37,000; CPC is right, so agree and pay"
+  ]
+}

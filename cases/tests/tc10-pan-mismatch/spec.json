@@ -1,0 +1,42 @@
+{
+  "caseId": "tc10-pan-mismatch",
+  "asOf": "2026-12-15",
+  "pan": "KKPPT1010K",
+  "firstName": "Imran",
+  "lastName": "Tak",
+  "dob": "1990-05-10",
+  "regime": "NEW",
+  "filedOn": "2026-07-22",
+  "intimationOn": "2026-11-20",
+  "demandId": "2026DM001010",
+  "employers": [
+    {
+      "slug": "pulse",
+      "name": "Pulse Diagnostics Ltd",
+      "tan": "LKOP10010L",
+      "gross": 1800000,
+      "quarters": [
+        {
+          "deducted": 37700
+        },
+        {
+          "deducted": 37700,
+          "in26as": 0
+        },
+        {
+          "deducted": 37700
+        },
+        {
+          "deducted": 37700
+        }
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "file": "form16-pulse.txt",
+      "find": "Employee PAN: KKPPT1010K",
+      "replace": "Employee PAN: KKPPT1001K"
+    }
+  ]
+}

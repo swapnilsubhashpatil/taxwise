@@ -1,0 +1,61 @@
+{
+  "caseId": "tc03-double-standard-deduction",
+  "asOf": "2026-12-15",
+  "pan": "CCPPJ3303C",
+  "firstName": "Sameer",
+  "lastName": "Khan",
+  "dob": "1990-05-10",
+  "regime": "NEW",
+  "filedOn": "2026-07-22",
+  "intimationOn": "2026-11-20",
+  "demandId": "2026DM003303",
+  "employers": [
+    {
+      "slug": "north",
+      "name": "Northwind Foods Ltd",
+      "tan": "DELN30003C",
+      "gross": 800000,
+      "quarters": [
+        {
+          "deducted": 0
+        },
+        {
+          "deducted": 0
+        },
+        {
+          "deducted": 0
+        },
+        {
+          "deducted": 0
+        }
+      ]
+    },
+    {
+      "slug": "south",
+      "name": "Southgate Retail Ltd",
+      "tan": "DELS30004D",
+      "gross": 600000,
+      "quarters": [
+        {
+          "deducted": 0
+        },
+        {
+          "deducted": 0
+        },
+        {
+          "deducted": 0
+        },
+        {
+          "deducted": 0
+        }
+      ]
+    }
+  ],
+  "standardDeductionClaimed": 150000,
+  "selfAssessmentPaid": [
+    {
+      "date": "2026-07-22",
+      "amount": 52000
+    }
+  ]
+}

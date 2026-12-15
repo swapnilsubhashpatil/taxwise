@@ -1,0 +1,87 @@
+{
+  "ITR": {
+    "ITR1": {
+      "Form_ITR1": {
+        "FormName": "ITR-1",
+        "AssessmentYear": "2026-27",
+        "SchemaVer": "Ver1.1"
+      },
+      "PersonalInfo": {
+        "PAN": "FFPPS6606F",
+        "AssesseeName": {
+          "FirstName": "Ananya",
+          "SurNameOrOrgName": "Sinha"
+        },
+        "DOB": "1990-05-10"
+      },
+      "FilingStatus": {
+        "ReturnFileSec": 11,
+        "OptOutNewTaxRegime": "N"
+      },
+      "ITR1_IncomeDeductions": {
+        "GrossSalary": 2275000,
+        "DeductionUs16ia": 75000,
+        "IncomeFromSal": 2200000,
+        "OthersInc": {
+          "InterestSavings": 0,
+          "InterestDeposits": 0,
+          "Dividend": 0,
+          "Other": 0
+        },
+        "IncomeOthSrc": 0,
+        "GrossTotIncome": 2200000,
+        "DeductUndChapVIA": {
+          "Section80C": 0,
+          "Section80D": 0,
+          "Section80TTA": 0,
+          "Other": 0,
+          "TotalChapVIADeductions": 0
+        },
+        "TotalIncome": 2200000
+      },
+      "ITR1_TaxComputation": {
+        "TotalTaxPayable": 250000,
+        "Rebate87A": 0,
+        "TaxPayableOnRebate": 250000,
+        "EducationCess": 10000,
+        "GrossTaxLiability": 260000,
+        "NetTaxLiability": 260000,
+        "IntrstPay": {
+          "IntrstPayUs234A": 0,
+          "IntrstPayUs234B": 0,
+          "IntrstPayUs234C": 0,
+          "LateFilingFee234F": 0
+        },
+        "TotTaxPlusIntrstPay": 260000
+      },
+      "TaxPaid": {
+        "TaxesPaid": {
+          "AdvanceTax": 0,
+          "TDS": 260000,
+          "TCS": 0,
+          "SelfAssessmentTax": 0,
+          "TotalTaxesPaid": 260000
+        },
+        "BalTaxPayable": 0
+      },
+      "Refund": {
+        "RefundDue": 0
+      },
+      "TaxPayments": {
+        "TaxPayment": []
+      },
+      "TDSonSalaries": {
+        "TDSonSalary": [
+          {
+            "EmployerOrDeductorOrCollectDetl": {
+              "TAN": "CHEZ60006G",
+              "EmployerOrDeductorOrCollecterName": "Zenith Power Ltd"
+            },
+            "IncChrgSal": 2275000,
+            "TotalTDSSal": 260000
+          }
+        ]
+      }
+    }
+  }
+}

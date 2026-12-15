@@ -1,0 +1,11 @@
+Form 26AS - Annual Tax Statement (SYNTHETIC)
+Permanent Account Number (PAN)^MMPPC1212M
+Assessment Year^2026-27
+Name of Assessee^ARNAV CHOPRA
+
+PART-I - Details of Tax Deducted at Source
+Sr. No.^Name of Deductor^TAN of Deductor^Total Amount Paid / Credited(Rs.)^Total Tax Deducted(Rs.)^Total TDS Deposited(Rs.)
+1^NORTHWIND FOODS LTD^DELN30003C^0.00^0.00^0.00
+^Sr. No.^Section^Transaction Date^Status of Booking^Date of Booking^Remarks^Amount Paid / Credited(Rs.)^Tax Deducted(Rs.)^TDS Deposited(Rs.)
+2^SOUTHGATE RETAIL LTD^DELS30004D^0.00^0.00^0.00
+^Sr. No.^Section^Transaction Date^Status of Booking^Date of Booking^Remarks^Amount Paid / Credited(Rs.)^Tax Deducted(Rs.)^TDS Deposited(Rs.)

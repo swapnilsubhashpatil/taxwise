@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Apex Cloud Pvt Ltd
+TAN: HYDA70007H
+Employee PAN: GGPPM7707G
+Employee Name: Karan Malhotra
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | HYDAQ17707 | 418750 | 31200 | 31200
+Q2 | HYDAQ27707 | 418750 | 31200 | 31200
+Q3 | HYDAQ37707 | 418750 | 31200 | 31200
+Q4 | HYDAQ47707 | 418750 | 31200 | 31200
+
+PART B
+Gross Salary: 1675000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

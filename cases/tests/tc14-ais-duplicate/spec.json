@@ -1,0 +1,51 @@
+{
+  "caseId": "tc14-ais-duplicate",
+  "asOf": "2026-12-15",
+  "pan": "PPPPA1414P",
+  "firstName": "Rohit",
+  "lastName": "Agarwal",
+  "dob": "1990-05-10",
+  "regime": "NEW",
+  "filedOn": "2026-07-22",
+  "employers": [
+    {
+      "slug": "delta",
+      "name": "Delta Freight Pvt Ltd",
+      "tan": "PNED50005F",
+      "gross": 1375000,
+      "quarters": [
+        {
+          "deducted": 19500
+        },
+        {
+          "deducted": 19500
+        },
+        {
+          "deducted": 19500
+        },
+        {
+          "deducted": 19500
+        }
+      ]
+    }
+  ],
+  "otherIncome": {
+    "interestDeposits": 30000
+  },
+  "ais": [
+    {
+      "infoCode": "SFT-016(TD)",
+      "description": "Interest income - term deposit",
+      "sourceName": "Western Bank Ltd",
+      "sourceId": "WSTB00555K",
+      "amount": 30000
+    },
+    {
+      "infoCode": "SFT-016(TD)",
+      "description": "Interest income - term deposit",
+      "sourceName": "Western Bank Ltd",
+      "sourceId": "WSTB00555K",
+      "amount": 30000
+    }
+  ]
+}

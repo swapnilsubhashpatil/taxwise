@@ -1,0 +1,33 @@
+INTIMATION UNDER SECTION 143(1) OF THE INCOME-TAX ACT, 1961 (SYNTHETIC)
+PAN: HHPPB8808H
+Name: Pooja Bhat
+Assessment Year: 2026-27
+Date of filing: 2026-07-22
+Date of intimation: 2026-11-20
+Section: 139(1)
+Demand ID: 2026DM008808
+
+Particulars | As provided by taxpayer in return of income | As computed under section 143(1)
+Income from Salaries | 1550000 | 1625000
+Income from Other Sources | 25000 | 25000
+Gross Total Income | 1575000 | 1650000
+Deductions under Chapter VI-A | 0 | 0
+Total Income | 1575000 | 1650000
+Tax on Total Income | 116250 | 130000
+Rebate u/s 87A | 0 | 0
+Tax after Rebate | 116250 | 130000
+Health and Education Cess | 4650 | 5200
+Total Tax and Cess | 120900 | 135200
+Interest u/s 234A | 0 | 0
+Interest u/s 234B | 0 | 4580
+Interest u/s 234C | 0 | 2160
+Fee u/s 234F | 0 | 0
+Total Tax, Interest and Fee | 120900 | 141940
+TDS | 104000 | 78000
+TCS | 0 | 0
+Advance Tax | 0 | 0
+Self Assessment Tax | 0 | 0
+Total Taxes Paid | 104000 | 78000
+Interest u/s 244A | 0 | 0
+Amount Payable | 16900 | 63940
+Refund | 0 | 0

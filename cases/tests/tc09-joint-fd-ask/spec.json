@@ -1,0 +1,43 @@
+{
+  "caseId": "tc09-joint-fd-ask",
+  "asOf": "2026-12-15",
+  "pan": "JJPPK9909J",
+  "firstName": "Lata",
+  "lastName": "Kapoor",
+  "dob": "1990-05-10",
+  "regime": "NEW",
+  "filedOn": "2026-07-22",
+  "employers": [
+    {
+      "slug": "vista",
+      "name": "Vista Hotels Pvt Ltd",
+      "tan": "GOAV90009K",
+      "gross": 1100000,
+      "quarters": [
+        {
+          "deducted": 0
+        },
+        {
+          "deducted": 0
+        },
+        {
+          "deducted": 0
+        },
+        {
+          "deducted": 0
+        }
+      ]
+    }
+  ],
+  "ais": [
+    {
+      "infoCode": "SFT-016(TD)",
+      "description": "Interest income - term deposit",
+      "sourceName": "Konkan Bank Ltd",
+      "sourceId": "KNKB00999M",
+      "amount": 150000,
+      "remarks": "Joint account (2 holders)"
+    }
+  ],
+  "nudge": "Dear taxpayer, interest income reported in your AIS for AY 2026-27 is not reflected in your return. You may revise your return by 31-12-2026."
+}

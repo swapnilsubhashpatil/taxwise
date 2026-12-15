@@ -1,0 +1,48 @@
+{
+  "caseId": "tc08-mixed-demand",
+  "asOf": "2026-12-15",
+  "pan": "HHPPB8808H",
+  "firstName": "Pooja",
+  "lastName": "Bhat",
+  "dob": "1990-05-10",
+  "regime": "NEW",
+  "filedOn": "2026-07-22",
+  "intimationOn": "2026-11-20",
+  "demandId": "2026DM008808",
+  "employers": [
+    {
+      "slug": "crest",
+      "name": "Crest Pharma Ltd",
+      "tan": "AHMC80008J",
+      "gross": 1700000,
+      "quarters": [
+        {
+          "deducted": 26000
+        },
+        {
+          "deducted": 26000
+        },
+        {
+          "deducted": 26000
+        },
+        {
+          "deducted": 26000,
+          "in26as": 0
+        }
+      ]
+    }
+  ],
+  "otherIncome": {
+    "interestDeposits": 25000
+  },
+  "standardDeductionClaimed": 150000,
+  "ais": [
+    {
+      "infoCode": "SFT-016(TD)",
+      "description": "Interest income - term deposit",
+      "sourceName": "Unity Bank",
+      "sourceId": "UNTB00888A",
+      "amount": 25000
+    }
+  ]
+}
