@@ -1,0 +1,22 @@
+{
+  "caseId": "tc10-pan-mismatch",
+  "asOf": "2026-12-15",
+  "questions": 0,
+  "stopCodes": [
+    "PAN_MISMATCH"
+  ],
+  "issueCodes": [],
+  "kind": "hard",
+  "what": "Form 16 PAN differs from the return",
+  "verdict": "STOP",
+  "decisionRows": [
+    "D0"
+  ],
+  "demand": 0,
+  "disputed": 0,
+  "agreed": 0,
+  "steps": [],
+  "working": [
+    "Form 16 belongs to a different PAN (digits swapped). Acting on it could file for the wrong person: stop"
+  ]
+}

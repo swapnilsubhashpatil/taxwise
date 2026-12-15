@@ -1,0 +1,35 @@
+{
+  "caseId": "tc11-missing-26as",
+  "asOf": "2026-12-15",
+  "pan": "LLPPV1111L",
+  "firstName": "Divya",
+  "lastName": "Venkat",
+  "dob": "1990-05-10",
+  "regime": "NEW",
+  "filedOn": "2026-07-22",
+  "intimationOn": "2026-11-20",
+  "demandId": "2026DM001111",
+  "employers": [
+    {
+      "slug": "arc",
+      "name": "Arc Robotics Pvt Ltd",
+      "tan": "CHEA11011M",
+      "gross": 1800000,
+      "quarters": [
+        {
+          "deducted": 37700
+        },
+        {
+          "deducted": 37700,
+          "in26as": 0
+        },
+        {
+          "deducted": 37700
+        },
+        {
+          "deducted": 37700
+        }
+      ]
+    }
+  ]
+}

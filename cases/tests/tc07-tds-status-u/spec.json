@@ -1,0 +1,35 @@
+{
+  "caseId": "tc07-tds-status-u",
+  "asOf": "2026-12-15",
+  "pan": "GGPPM7707G",
+  "firstName": "Karan",
+  "lastName": "Malhotra",
+  "dob": "1990-05-10",
+  "regime": "NEW",
+  "filedOn": "2026-07-22",
+  "intimationOn": "2026-11-20",
+  "demandId": "2026DM007707",
+  "employers": [
+    {
+      "slug": "apex",
+      "name": "Apex Cloud Pvt Ltd",
+      "tan": "HYDA70007H",
+      "gross": 1675000,
+      "quarters": [
+        {
+          "deducted": 31200
+        },
+        {
+          "deducted": 31200
+        },
+        {
+          "deducted": 31200,
+          "status": "U"
+        },
+        {
+          "deducted": 31200
+        }
+      ]
+    }
+  ]
+}

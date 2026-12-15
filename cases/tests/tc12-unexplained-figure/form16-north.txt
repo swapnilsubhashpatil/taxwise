@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Northwind Foods Ltd
+TAN: DELN30003C
+Employee PAN: MMPPC1212M
+Employee Name: Arnav Chopra
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | DELNQ11212 | 200000 | 0 | 0
+Q2 | DELNQ21212 | 200000 | 0 | 0
+Q3 | DELNQ31212 | 200000 | 0 | 0
+Q4 | DELNQ41212 | 200000 | 0 | 0
+
+PART B
+Gross Salary: 800000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

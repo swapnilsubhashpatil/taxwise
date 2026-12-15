@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Southgate Retail Ltd
+TAN: DELS30004D
+Employee PAN: CCPPJ3303C
+Employee Name: Sameer Khan
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | DELSQ13303 | 150000 | 0 | 0
+Q2 | DELSQ23303 | 150000 | 0 | 0
+Q3 | DELSQ33303 | 150000 | 0 | 0
+Q4 | DELSQ43303 | 150000 | 0 | 0
+
+PART B
+Gross Salary: 600000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

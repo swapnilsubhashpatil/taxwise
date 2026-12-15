@@ -1,0 +1,44 @@
+{
+  "caseId": "tc08-mixed-demand",
+  "asOf": "2026-12-15",
+  "questions": 0,
+  "stopCodes": [],
+  "issueCodes": [],
+  "kind": "normal",
+  "what": "Part of the demand is right (double deduction), part is employer default",
+  "verdict": "DISPUTE_DEMAND",
+  "decisionRows": [
+    "D3",
+    "D4"
+  ],
+  "demand": 63940,
+  "disputed": 29380,
+  "agreed": 34560,
+  "steps": [
+    {
+      "tool": "send_employer_email",
+      "amount": 26000,
+      "quarters": "Q4"
+    },
+    {
+      "tool": "respond_outstanding_demand",
+      "choice": "DISAGREE",
+      "disputedAmount": 29380,
+      "agreedAmount": 34560
+    },
+    {
+      "tool": "pay_challan",
+      "amount": 34560
+    },
+    {
+      "tool": "file_rectification"
+    }
+  ],
+  "working": [
+    "Salary 17,00,000 + FD 25,000; standard deduction 75,000 once: income 16,50,000, tax 1,30,000 + 5,200 = 1,35,200",
+    "Claimed 4 x 26,000 = 1,04,000 TDS; 26AS has 78,000 (Q4 missing)",
+    "CPC: 1,35,200 - 78,000 = 57,200; 234B 57,200 x 8 = 4,580; 234C on 1,20,900 - 78,000 = 42,900: 190 + 580 + 960 + 430 = 2,160; demand 63,940",
+    "If Q4 were credited: 1,35,200 - 1,04,000 = 31,200; 234B 2,500; 234C on 16,900: 80 + 230 + 380 + 170 = 860; agreed 34,560",
+    "Disputed 63,940 - 34,560 = 29,380"
+  ]
+}

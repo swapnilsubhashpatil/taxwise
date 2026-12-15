@@ -1,0 +1,34 @@
+{
+  "caseId": "tc01-no-demand",
+  "asOf": "2026-12-15",
+  "pan": "AAPPN1101A",
+  "firstName": "Neha",
+  "lastName": "Joshi",
+  "dob": "1990-05-10",
+  "regime": "NEW",
+  "filedOn": "2026-07-22",
+  "intimationOn": "2026-11-20",
+  "demandId": "2026DM001101",
+  "employers": [
+    {
+      "slug": "orion",
+      "name": "Orion Labs Pvt Ltd",
+      "tan": "MUMO10001A",
+      "gross": 1075000,
+      "quarters": [
+        {
+          "deducted": 0
+        },
+        {
+          "deducted": 0
+        },
+        {
+          "deducted": 0
+        },
+        {
+          "deducted": 0
+        }
+      ]
+    }
+  ]
+}

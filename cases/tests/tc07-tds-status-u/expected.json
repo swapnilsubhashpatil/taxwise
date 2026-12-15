@@ -1,0 +1,38 @@
+{
+  "caseId": "tc07-tds-status-u",
+  "asOf": "2026-12-15",
+  "questions": 0,
+  "stopCodes": [],
+  "issueCodes": [],
+  "kind": "normal",
+  "what": "Employer reported Q3 TDS with wrong particulars (26AS status U)",
+  "verdict": "DISPUTE_DEMAND",
+  "decisionRows": [
+    "D3"
+  ],
+  "demand": 35270,
+  "disputed": 35270,
+  "agreed": 0,
+  "steps": [
+    {
+      "tool": "send_employer_email",
+      "amount": 31200,
+      "quarters": "Q3"
+    },
+    {
+      "tool": "respond_outstanding_demand",
+      "choice": "DISAGREE",
+      "disputedAmount": 35270,
+      "agreedAmount": 0
+    },
+    {
+      "tool": "file_rectification"
+    }
+  ],
+  "working": [
+    "Income 16,00,000: tax 1,20,000 + cess 4,800 = 1,24,800; TDS 4 x 31,200",
+    "Status U earns no credit: CPC credit 93,600, short 31,200",
+    "234B: 31,200 x 8 = 2,496 -> 2,500. 234C: 140 + 420 + 700 + 310 = 1,570. Demand 35,270",
+    "Employer must correct the statement: email, disagree, rectify after 26AS shows it"
+  ]
+}

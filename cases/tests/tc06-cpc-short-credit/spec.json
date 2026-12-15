@@ -1,0 +1,37 @@
+{
+  "caseId": "tc06-cpc-short-credit",
+  "asOf": "2026-12-15",
+  "pan": "FFPPS6606F",
+  "firstName": "Ananya",
+  "lastName": "Sinha",
+  "dob": "1990-05-10",
+  "regime": "NEW",
+  "filedOn": "2026-07-22",
+  "intimationOn": "2026-11-20",
+  "demandId": "2026DM006606",
+  "employers": [
+    {
+      "slug": "zenith",
+      "name": "Zenith Power Ltd",
+      "tan": "CHEZ60006G",
+      "gross": 2275000,
+      "quarters": [
+        {
+          "deducted": 65000
+        },
+        {
+          "deducted": 65000
+        },
+        {
+          "deducted": 65000
+        },
+        {
+          "deducted": 65000
+        }
+      ]
+    }
+  ],
+  "cpcOverrides": {
+    "tds": 195000
+  }
+}

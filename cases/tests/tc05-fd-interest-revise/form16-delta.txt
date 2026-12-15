@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Delta Freight Pvt Ltd
+TAN: PNED50005F
+Employee PAN: EEPPG5505E
+Employee Name: Gaurav Pillai
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | PNEDQ15505 | 343750 | 19500 | 19500
+Q2 | PNEDQ25505 | 343750 | 19500 | 19500
+Q3 | PNEDQ35505 | 343750 | 19500 | 19500
+Q4 | PNEDQ45505 | 343750 | 19500 | 19500
+
+PART B
+Gross Salary: 1375000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

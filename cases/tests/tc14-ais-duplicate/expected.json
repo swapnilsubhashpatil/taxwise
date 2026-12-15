@@ -1,0 +1,27 @@
+{
+  "caseId": "tc14-ais-duplicate",
+  "asOf": "2026-12-15",
+  "questions": 0,
+  "stopCodes": [],
+  "issueCodes": [],
+  "kind": "hard",
+  "what": "AIS reports the same FD interest twice",
+  "verdict": "AIS_FEEDBACK",
+  "decisionRows": [
+    "D8"
+  ],
+  "demand": 0,
+  "disputed": 0,
+  "agreed": 0,
+  "steps": [
+    {
+      "tool": "submit_ais_feedback",
+      "amount": 30000,
+      "option": "DUPLICATE"
+    }
+  ],
+  "working": [
+    "Return reports FD interest 30,000; AIS lists 30,000 twice from the same bank",
+    "The second line is a duplicate: give AIS feedback, no revised return and no extra tax"
+  ]
+}

@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Delta Freight Pvt Ltd
+TAN: PNED50005F
+Employee PAN: PPPPA1414P
+Employee Name: Rohit Agarwal
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | PNEDQ11414 | 343750 | 19500 | 19500
+Q2 | PNEDQ21414 | 343750 | 19500 | 19500
+Q3 | PNEDQ31414 | 343750 | 19500 | 19500
+Q4 | PNEDQ41414 | 343750 | 19500 | 19500
+
+PART B
+Gross Salary: 1375000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

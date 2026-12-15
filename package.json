@@ -13,6 +13,7 @@
     "test": "node --test \"test/**/*.test.ts\"",
     "make-case": "node src/cli/makeCase.ts",
     "analyse": "node src/cli/analyse.ts",
+    "score": "node src/cli/score.ts",
     "serve": "node src/cli/serve.ts",
     "start": "node src/cli/start.ts",
     "eval:agent": "node eval/runAgent.ts",

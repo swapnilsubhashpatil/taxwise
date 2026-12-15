@@ -1,0 +1,33 @@
+INTIMATION UNDER SECTION 143(1) OF THE INCOME-TAX ACT, 1961 (SYNTHETIC)
+PAN: AAPPN1101A
+Name: Neha Joshi
+Assessment Year: 2026-27
+Date of filing: 2026-07-22
+Date of intimation: 2026-11-20
+Section: 139(1)
+Demand ID: 2026DM001101
+
+Particulars | As provided by taxpayer in return of income | As computed under section 143(1)
+Income from Salaries | 1000000 | 1000000
+Income from Other Sources | 0 | 0
+Gross Total Income | 1000000 | 1000000
+Deductions under Chapter VI-A | 0 | 0
+Total Income | 1000000 | 1000000
+Tax on Total Income | 40000 | 40000
+Rebate u/s 87A | 40000 | 40000
+Tax after Rebate | 0 | 0
+Health and Education Cess | 0 | 0
+Total Tax and Cess | 0 | 0
+Interest u/s 234A | 0 | 0
+Interest u/s 234B | 0 | 0
+Interest u/s 234C | 0 | 0
+Fee u/s 234F | 0 | 0
+Total Tax, Interest and Fee | 0 | 0
+TDS | 0 | 0
+TCS | 0 | 0
+Advance Tax | 0 | 0
+Self Assessment Tax | 0 | 0
+Total Taxes Paid | 0 | 0
+Interest u/s 244A | 0 | 0
+Amount Payable | 0 | 0
+Refund | 0 | 0

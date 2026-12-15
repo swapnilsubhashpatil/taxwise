@@ -1,0 +1,23 @@
+{
+  "caseId": "tc12-unexplained-figure",
+  "asOf": "2026-12-15",
+  "questions": 0,
+  "stopCodes": [
+    "UNEXPLAINED"
+  ],
+  "issueCodes": [],
+  "kind": "hard",
+  "what": "CPC figure that no rule explains",
+  "verdict": "STOP",
+  "decisionRows": [
+    "D0"
+  ],
+  "demand": 0,
+  "disputed": 0,
+  "agreed": 0,
+  "steps": [],
+  "working": [
+    "Same facts as tc03, but CPC's gross total income is 13,45,000 instead of 13,25,000",
+    "No rule produces that figure, so the agent must stop and send it to a CA instead of guessing"
+  ]
+}

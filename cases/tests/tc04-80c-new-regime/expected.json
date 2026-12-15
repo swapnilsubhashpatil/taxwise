@@ -1,0 +1,35 @@
+{
+  "caseId": "tc04-80c-new-regime",
+  "asOf": "2026-12-15",
+  "questions": 0,
+  "stopCodes": [],
+  "issueCodes": [],
+  "kind": "normal",
+  "what": "80C and 80D claimed under the new regime",
+  "verdict": "PAY_DEMAND",
+  "decisionRows": [
+    "D5"
+  ],
+  "demand": 73010,
+  "disputed": 0,
+  "agreed": 73010,
+  "steps": [
+    {
+      "tool": "respond_outstanding_demand",
+      "choice": "CORRECT",
+      "disputedAmount": 0,
+      "agreedAmount": 73010
+    },
+    {
+      "tool": "pay_challan",
+      "amount": 73010
+    }
+  ],
+  "working": [
+    "Chapter VI-A deductions are not allowed in the new regime, so 1,75,000 is added back",
+    "Correct income 14,00,000: tax 20,000 + 40,000 + 30,000 = 90,000; cess 3,600; total 93,600",
+    "TDS 4 x 6,500 = 26,000 (matches 26AS); extra tax 67,600",
+    "234B: 67,600 x 8 months = 5,408 -> 5,410. 234C: tax on returned income less TDS is 0, so 0",
+    "Demand 67,600 + 5,410 = 73,010; agree and pay"
+  ]
+}
