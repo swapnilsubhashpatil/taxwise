@@ -7,6 +7,8 @@ const PATHS = {
   close: "M4 4l8 8M12 4l-8 8",
   chevron: "M4 6l4 4 4-4",
   lock: "M4.5 7.5V5.5a3.5 3.5 0 017 0v2M3.5 7.5h9v6h-9z",
+  play: "M5 3.5v9l7.5-4.5z",
+  pause: "M5.5 3.5v9M10.5 3.5v9",
   clock: "M8 2.5a5.5 5.5 0 110 11 5.5 5.5 0 010-11zM8 5v3.2l2 1.3",
 };
 
