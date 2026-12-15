@@ -7,37 +7,33 @@ const COLUMNS = [
   {
     head: "Taxwise",
     links: [
-      { to: "/#story", label: "How it works" },
-      { to: "/#approvals", label: "Approvals" },
-      { to: "/#results", label: "Results" },
-      { to: "/#notices", label: "Common notices" },
+      { to: "/#flow", label: "How it works" },
+      { to: "/#tools", label: "MCP tools" },
+      { to: "/#agents", label: "Agents" },
+      { to: "/#proof", label: "Benchmarks" },
     ],
   },
   {
-    head: "Start here",
+    head: "Tax guide",
     links: [
-      { to: "/docs", label: "What is Taxwise" },
-      { to: "/docs/getting-started", label: "Getting started" },
       { to: "/docs/reading-your-notice", label: "Reading your notice" },
-      { to: "/docs/sample-cases", label: "Sample cases" },
+      { to: "/docs/remedies", label: "Remedies" },
+      { to: "/docs/decision-table", label: "Decision table" },
+      { to: "/docs/provisions", label: "Provisions" },
     ],
   },
   {
-    head: "Reference",
+    head: "Use it",
     links: [
-      { to: "/docs/how-it-works", label: "Architecture" },
-      { to: "/docs/tax-rules", label: "Tax rules covered" },
-      { to: "/docs/benchmarks", label: "Benchmarks" },
-      { to: "/docs/glossary", label: "Glossary" },
+      { to: "/docs/getting-started", label: "Getting started" },
+      { to: "/docs/sample-cases", label: "Sample cases" },
+      { to: "/docs/make-your-own-case", label: "Make and score a case" },
+      { to: "/docs/approvals", label: "Approvals and safety" },
     ],
   },
   {
     head: "Built on",
-    links: [
-      { to: TRUEFORGE_URL, label: "TrueForge" },
-      { to: "/docs/approvals", label: "Approvals and safety" },
-      { to: "/docs/faq", label: "FAQ and disclaimer" },
-    ],
+    links: [{ to: TRUEFORGE_URL, label: "TrueForge" }],
   },
 ];
 
