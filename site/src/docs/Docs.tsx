@@ -10,11 +10,11 @@ const href = (slug: string) => (slug ? `/docs/${slug}` : "/docs");
 
 function Sidebar({ current, onPick }: { current: string; onPick?: () => void }) {
   return (
-    <nav aria-label="Documentation" className="space-y-8">
+    <nav aria-label="Documentation" className="space-y-7">
       {groups.map((group) => (
         <div key={group}>
-          <p className="eyebrow text-hushed">{group}</p>
-          <ul className="mt-2">
+          <p className="px-3 text-[13px] text-hushed">{group}</p>
+          <ul className="mt-2 space-y-0.5">
             {pages
               .filter((page) => page.group === group)
               .map((page) => {
@@ -25,7 +25,7 @@ function Sidebar({ current, onPick }: { current: string; onPick?: () => void }) 
                       to={href(page.slug)}
                       onClick={onPick}
                       aria-current={active ? "page" : undefined}
-                      className={`-mx-3 flex min-h-11 items-center rounded-md px-3 text-sm transition-colors duration-[240ms] ease-sine lg:min-h-9 ${active ? "bg-frame text-ink" : "text-hushed hover:text-ink"}`}
+                      className={`flex min-h-11 w-full items-center rounded-[8px] px-3 text-sm transition-colors duration-200 ease-standard lg:min-h-9 ${active ? "bg-frame font-medium text-ink" : "text-hushed hover:bg-frame/60 hover:text-ink"}`}
                     >
                       {page.title}
                     </Link>
@@ -93,7 +93,7 @@ export function Docs({ path }: { path: string }) {
           )}
         </div>
         <div className="flex gap-16">
-          <aside className="sticky top-[62px] hidden h-[calc(100dvh-62px)] w-56 shrink-0 overflow-y-auto pt-16 pb-12 lg:block">
+          <aside className="sticky top-[62px] hidden h-[calc(100dvh-62px)] w-60 shrink-0 overflow-x-hidden overflow-y-auto overscroll-contain pt-12 pb-12 [scrollbar-width:none] lg:block [&::-webkit-scrollbar]:hidden">
             <Sidebar current={page.slug} />
           </aside>
           <article className="min-w-0 max-w-[720px] flex-1 pt-12 lg:pt-16">
