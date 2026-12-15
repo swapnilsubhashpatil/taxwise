@@ -83,7 +83,7 @@ export function RunPage({ runId }: { runId: string }) {
             </a>
           </header>
           {s.error && <Message icon="alert" tone="text-bad">{s.error}</Message>}
-          <div className="max-w-[760px]">{s.caseId ? <CaseRun caseId={s.caseId} run={run} /> : <DeskWideRun session={s} />}</div>
+          <div className="mx-auto max-w-[760px]">{s.caseId ? <CaseRun caseId={s.caseId} run={run} /> : <DeskWideRun session={s} />}</div>
         </>
       )}
     </main>
