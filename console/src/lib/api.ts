@@ -1,4 +1,4 @@
-export type Verdict = "STOP" | "ASK_USER" | "NO_ACTION" | "PAY_DEMAND" | "DISPUTE_DEMAND" | "CORRECT_RETURN" | "AIS_FEEDBACK";
+export type Verdict = "STOP" | "ASK_USER" | "NO_ACTION" | "PAY_DEMAND" | "DISPUTE_DEMAND" | "CORRECT_RETURN" | "AIS_FEEDBACK" | "FIX_BEFORE_FILING" | "READY_TO_FILE";
 
 export interface Money {
   rupees: number;
@@ -17,6 +17,7 @@ export interface CaseSummary {
   files: number;
   stopReasons: string[];
   taxpayer: { name: string; pan: string; regime: string } | null;
+  stage?: "DRAFT" | "FILED" | null;
   verdict: Verdict;
   headline: string;
   decisionRows: string[];
@@ -115,6 +116,15 @@ export interface CaseDetail extends Omit<CaseSummary, "steps" | "files"> {
   steps: Step[];
   variances: Variance[];
   income?: IncomeRow[];
+  preFiling?: {
+    section: string;
+    deadline: string;
+    fixes: { code: string; label: string; text: string; what: string; drafted: Money; corrected: Money }[];
+    ifFiledAsIs: { demand: Money; refund: Money; refundDrafted: Money };
+    toPay: Money;
+    refund: Money;
+    atRisk: Money;
+  } | null;
   correction: { current: string | null; timeline: { label: string; from: string; until: string; total: number; current: boolean }[] } | null;
 }
 

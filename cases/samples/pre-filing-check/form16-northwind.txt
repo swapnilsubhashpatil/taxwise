@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Northwind Tech Pvt Ltd
+TAN: BLRN24680J
+Employee PAN: GTRPS6158N
+Employee Name: Riya Sharma
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | BLRNQ16158 | 250000 | 20000 | 20000
+Q2 | BLRNQ26158 | 250000 | 20000 | 20000
+Q3 | BLRNQ36158 | 250000 | 20000 | 20000
+Q4 | BLRNQ46158 | 250000 | 20000 | 20000
+
+PART B
+Gross Salary: 1000000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

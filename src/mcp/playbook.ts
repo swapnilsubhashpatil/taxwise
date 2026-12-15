@@ -15,6 +15,12 @@ D9  AIS item from a joint account: ask who funded it before deciding.
 D10 Correction window closed or an updated return would lower tax or raise a refund: refuse, refer to a CA.
 D11 Refund reduced u/s 245 against another year's demand: explain the netting, check that demand separately.
 
+Pre-filing check (the return is a draft, not filed yet)
+D12 The draft has errors (claim not allowed, AIS income left out, TDS over- or under-claimed, late-filing interest or fee missing). Show the predicted intimation, correct the draft, pay the balance as self-assessment tax, then file u/s 139(1) or, after 31 Jul 2026, belated u/s 139(4).
+D13 The draft agrees with Form 26AS, AIS and the law. Pay any balance, then file.
+D14 Form 16 shows TDS that Form 26AS lacks (deductor default) before filing. Email the deductor for a 24Q correction. The claim stays in the return; until 26AS is corrected CPC will raise a demand that can be disputed u/s 205.
+A draft that comes with an intimation or a nudge is contradictory: stop (D0). After 31 Dec 2026 a belated return is no longer possible: stop and refer to a CA.
+
 Rules of the desk
 - The engine computes every figure. Quote figures only from tool output, with their source refs.
 - Follow the plan's order. A step with blockedUntil waits; the server refuses it until then.

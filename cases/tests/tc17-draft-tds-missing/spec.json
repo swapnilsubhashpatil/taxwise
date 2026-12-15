@@ -1,0 +1,33 @@
+{
+  "caseId": "tc17-draft-tds-missing",
+  "asOf": "2026-12-15",
+  "draft": true,
+  "pan": "AHNPM9034K",
+  "firstName": "Meera",
+  "lastName": "Nair",
+  "dob": "1992-03-14",
+  "regime": "NEW",
+  "employers": [
+    {
+      "slug": "acme",
+      "name": "Acme Logistics Pvt Ltd",
+      "tan": "MUMA98765E",
+      "gross": 1520000,
+      "quarters": [
+        {
+          "deducted": 27000
+        },
+        {
+          "deducted": 27000
+        },
+        {
+          "deducted": 27000
+        },
+        {
+          "deducted": 27000,
+          "in26as": 0
+        }
+      ]
+    }
+  ]
+}

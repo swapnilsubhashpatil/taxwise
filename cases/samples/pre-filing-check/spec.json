@@ -1,0 +1,54 @@
+{
+  "caseId": "pre-filing-check",
+  "asOf": "2026-12-15",
+  "draft": true,
+  "pan": "GTRPS6158N",
+  "firstName": "Riya",
+  "lastName": "Sharma",
+  "dob": "1992-03-14",
+  "regime": "NEW",
+  "standardDeductionClaimed": 150000,
+  "employers": [
+    {
+      "slug": "northwind",
+      "name": "Northwind Tech Pvt Ltd",
+      "tan": "BLRN24680J",
+      "gross": 1000000,
+      "quarters": [
+        {
+          "deducted": 20000
+        },
+        {
+          "deducted": 20000
+        },
+        {
+          "deducted": 20000
+        },
+        {
+          "deducted": 20000
+        }
+      ]
+    },
+    {
+      "slug": "bluepeak",
+      "name": "Bluepeak Retail Ltd",
+      "tan": "BLRB13579K",
+      "gross": 800000,
+      "quarters": [
+        {
+          "deducted": 10000
+        },
+        {
+          "deducted": 10000
+        },
+        {
+          "deducted": 10000
+        },
+        {
+          "deducted": 10000,
+          "in26as": 0
+        }
+      ]
+    }
+  ]
+}

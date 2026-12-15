@@ -98,7 +98,7 @@ export function DashboardPage({ overview }: { overview: Resource<Overview> }) {
       </header>
 
       <dl className="grid overflow-hidden rounded-card border border-line sm:grid-cols-2 lg:grid-cols-5">
-        <Tile label="Open notices" value={count(open.length)} note={`of ${cases.length} cases`} />
+        <Tile label="Open cases" value={count(open.length)} note={`of ${cases.length} cases`} />
         <Tile label="At stake" value={inr(atStake)} note="demands and correction costs" />
         <Tile label="Due in 7 days" value={count(dueSoon.length)} tone={dueSoon.length ? "text-bad" : undefined} note={dueSoon.length ? "including overdue" : "nothing urgent"} />
         <Tile label="Waiting for you" value={count(waiting.length)} tone={waiting.length ? "text-accent" : undefined} note={`${live.length} live ${live.length === 1 ? "run" : "runs"}`} />

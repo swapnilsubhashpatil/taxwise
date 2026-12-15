@@ -34,7 +34,7 @@ export function assembleCase(caseId: string, files: CaseFile[], asOf: IsoDate): 
 
   const itrFile = byName.get(CASE_FILES.itr);
   const filed = itrFile ? take(parseItrJson(itrFile.text, itrFile.name)) : null;
-  if (!itrFile) issues.push(issue("FILE_MISSING", "stop", `${CASE_FILES.itr} (filed return) is required`, [caseId]));
+  if (!itrFile) issues.push(issue("FILE_MISSING", "stop", `${CASE_FILES.itr} (the return, filed or draft) is required`, [caseId]));
 
   const f26 = byName.get(CASE_FILES.form26as);
   const form26as = f26 ? take(parseForm26as(f26.text, f26.name)) : null;
@@ -55,6 +55,11 @@ export function assembleCase(caseId: string, files: CaseFile[], asOf: IsoDate): 
   const nudge = nudgeFile ? parseNudge(nudgeFile.text, nudgeFile.name) : null;
   if (nudge?.category === "FOREIGN_ASSET") {
     issues.push(issue("OUT_OF_SCOPE", "stop", "Foreign-asset nudges need a CA (Schedule FA / Black Money Act)", [nudge.ref]));
+  }
+
+  if (filed?.stage === "DRAFT" && (intFile || nudgeFile)) {
+    const notice = intFile ? CASE_FILES.intimation : CASE_FILES.nudge;
+    issues.push(issue("DRAFT_HAS_NOTICE", "stop", `${CASE_FILES.itr} is marked as a draft, but the case also has ${notice}. A notice only follows a filed return; check which return this is`, [CASE_FILES.itr, notice]));
   }
 
   let answers: Record<string, string> = {};

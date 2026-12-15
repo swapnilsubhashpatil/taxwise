@@ -69,6 +69,7 @@ export function parseItrJson(text: string, file = "itr.json"): ParseResult<Filed
   const via = [...ded, "DeductUndChapVIA"];
   const tax = ["ITR1_TaxComputation"];
   const filed: FiledReturn = {
+    stage: text_(["FilingStatus", "ReturnStatus"]).toUpperCase() === "DRAFT" ? "DRAFT" : "FILED",
     pan,
     name,
     ay: text_(["Form_ITR1", "AssessmentYear"]) || "2026-27",

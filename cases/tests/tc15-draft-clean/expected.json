@@ -1,0 +1,33 @@
+{
+  "caseId": "tc15-draft-clean",
+  "asOf": "2026-07-20",
+  "questions": 0,
+  "stopCodes": [],
+  "issueCodes": [],
+  "kind": "normal",
+  "what": "Draft return, nothing wrong, filed on time",
+  "verdict": "READY_TO_FILE",
+  "decisionRows": [
+    "D13"
+  ],
+  "demand": 0,
+  "disputed": 0,
+  "agreed": 0,
+  "steps": [
+    {
+      "tool": "file_return",
+      "section": "139(1)",
+      "totalIncome": 1325000,
+      "taxPayable": 81900,
+      "tdsClaimed": 96000,
+      "refund": 14100
+    }
+  ],
+  "working": [
+    "Draft, to be filed on 20 Jul 2026 (before the 31 Jul due date), so no interest u/s 234A and no fee u/s 234F",
+    "Salary 14,00,000 less standard deduction 75,000 = 13,25,000",
+    "Tax 20,000 + 40,000 + 18,750 = 78,750; cess 3,150; total 81,900",
+    "Form 26AS shows TDS 96,000, same as the draft claims; refund 96,000 - 81,900 = 14,100",
+    "Nothing to fix and nothing to pay: file u/s 139(1)"
+  ]
+}

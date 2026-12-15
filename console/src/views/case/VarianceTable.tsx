@@ -22,16 +22,16 @@ export function MoneyCell({ money, strong }: { money: Money; strong?: boolean })
   );
 }
 
-export function VarianceTable({ rows }: { rows: Variance[] }) {
+export function VarianceTable({ rows, draft = false }: { rows: Variance[]; draft?: boolean }) {
   return (
     <div className="overflow-x-auto rounded-card border border-line">
       <table className="w-full min-w-[640px] text-sm">
         <thead>
           <tr className="border-b border-line text-hushed">
-            <th scope="col" className="px-4 py-2.5 text-left font-normal">Line on the notice</th>
-            <th scope="col" className="px-4 py-2.5 text-right font-normal">You filed</th>
-            <th scope="col" className="px-4 py-2.5 text-right font-normal">Tax office</th>
-            <th scope="col" className="px-4 py-2.5 text-right font-normal">Taxwise</th>
+            <th scope="col" className="px-4 py-2.5 text-left font-normal">{draft ? "Line on the return" : "Line on the notice"}</th>
+            <th scope="col" className="px-4 py-2.5 text-right font-normal">{draft ? "Your draft" : "You filed"}</th>
+            <th scope="col" className="px-4 py-2.5 text-right font-normal">{draft ? "Tax office would compute" : "Tax office"}</th>
+            {!draft && <th scope="col" className="px-4 py-2.5 text-right font-normal">Taxwise</th>}
             <th scope="col" className="px-4 py-2.5 text-left font-normal">Why it differs</th>
           </tr>
         </thead>
@@ -43,7 +43,7 @@ export function VarianceTable({ rows }: { rows: Variance[] }) {
                 <th scope="row" className={cx("px-4 py-2.5 text-left font-normal", root ? "text-text" : "text-hushed")}>{v.row}</th>
                 <MoneyCell money={v.filed} />
                 <MoneyCell money={v.cpc} strong={root} />
-                <MoneyCell money={v.engine} strong={root} />
+                {!draft && <MoneyCell money={v.engine} strong={root} />}
                 <td className="px-4 py-2.5">
                   <span className="flex flex-wrap gap-1">
                     {v.reasons.map((r) => r.code === CAUSE ? <span key={r.code} className="text-hushed">{r.label}</span> : <Badge key={r.code} tone="accent">{r.label}</Badge>)}

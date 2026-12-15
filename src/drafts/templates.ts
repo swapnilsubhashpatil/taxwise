@@ -33,7 +33,9 @@ export function draftForStep(model: CaseModel, analysis: Analysis, step: ActionS
           `Dear Payroll team,`,
           ``,
           `My Form 16 Part A from ${a.deductor} shows tax of ${inr(a.amount)} deducted from my salary for ${a.quarters} of FY 2025-26 (receipt ${receipts.map((q) => q.receipt).join(", ") || "as per Form 16"}).`,
-          `This credit is missing from my Form 26AS, so CPC has raised a demand on me under s.143(1).`,
+          filed.stage === "DRAFT"
+            ? `This credit is missing from my Form 26AS, so I will not get credit for it when I file my return, and a demand will follow.`
+            : `This credit is missing from my Form 26AS, so CPC has raised a demand on me under s.143(1).`,
           ``,
           `Please deposit the tax if it is pending and file a correction statement (Form 24Q) for ${a.quarters} under TAN ${a.tan} against PAN ${pan}, then share the revised Form 16.`,
           `Form 26AS currently shows ${inr(tan?.creditable26as.value)} against the ${inr(tan?.claimed.value)} deducted.`,
@@ -84,6 +86,19 @@ export function draftForStep(model: CaseModel, analysis: Analysis, step: ActionS
         body: `Pay ${inr(a.amount)} as ${a.minorHead === "400" ? "tax on regular assessment (demand)" : "self-assessment tax"} for AY ${a.ay}.`,
       };
     case "file_return":
+      if (analysis.plan.preFiling) {
+        const pre = analysis.plan.preFiling;
+        return {
+          ...base,
+          title: `${a.section === "139(4)" ? "Belated return u/s 139(4)" : "Return of income u/s 139(1)"}, AY ${a.ay}`,
+          to: "e-Filing portal > File Income Tax Return (mock)",
+          body: [
+            ...(pre.fixes.length ? ["Corrections to the draft:", ...pre.fixes.map((f) => `- ${f.what}: ${inr(f.drafted.value)} becomes ${inr(f.corrected.value)}. ${REASON_TEXT[f.code]}`), ""] : ["The draft is filed without change.", ""]),
+            `Total income ${inr(a.totalIncome)}. Tax, interest and fee ${inr(a.taxPayable)}. TDS claimed ${inr(a.tdsClaimed)}.`,
+            Number(a.refund) > 0 ? `Refund claimed ${inr(a.refund)}.` : pre.corrected.toPay.value > 0 ? `Balance of ${inr(pre.corrected.toPay.value)} paid by challan before filing.` : "Nothing more to pay.",
+          ].join("\n"),
+        };
+      }
       return {
         ...base,
         title: `${a.section === "139(8A)" ? "Updated return u/s 139(8A)" : "Revised return u/s 139(5)"}, AY ${a.ay}`,

@@ -1,0 +1,32 @@
+{
+  "caseId": "tc15-draft-clean",
+  "asOf": "2026-07-20",
+  "draft": true,
+  "pan": "CKTPS4821L",
+  "firstName": "Sneha",
+  "lastName": "Kulkarni",
+  "dob": "1992-03-14",
+  "regime": "NEW",
+  "employers": [
+    {
+      "slug": "orbit",
+      "name": "Orbit Analytics Pvt Ltd",
+      "tan": "PNEO12345B",
+      "gross": 1400000,
+      "quarters": [
+        {
+          "deducted": 24000
+        },
+        {
+          "deducted": 24000
+        },
+        {
+          "deducted": 24000
+        },
+        {
+          "deducted": 24000
+        }
+      ]
+    }
+  ]
+}

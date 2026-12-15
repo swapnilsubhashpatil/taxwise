@@ -28,6 +28,8 @@ const VERDICT_VARIANT: Record<Plan["verdict"], "success" | "warning" | "danger" 
   DISPUTE_DEMAND: "success",
   CORRECT_RETURN: "warning",
   AIS_FEEDBACK: "info",
+  FIX_BEFORE_FILING: "warning",
+  READY_TO_FILE: "success",
 };
 
 export function decisionCard(analysis: Analysis): string {
@@ -38,13 +40,35 @@ export function decisionCard(analysis: Analysis): string {
   p.set("hdr", `CardHeader(${q(`Taxwise · ${plan.caseId}`)}, ${q(`AY 2026-27 · as of ${plan.asOf} · rows ${plan.decisionRows.join(", ")}`)})`);
   p.set("verdict", `Callout(${q(VERDICT_VARIANT[plan.verdict])}, ${q(plan.headline)}, ${q(plan.reasons.map((r) => REASON_TEXT[r]).join(" ") || plan.stopReasons.join(" "))})`);
   p.set("kpis", 'Stack([k1, k2, k3, k4], "row", "m", "stretch", "start", true)');
-  p.set("k1", kpi("Demand raised", formatInr(plan.money.demand.value)));
-  p.set("k2", kpi("Disputed", formatInr(plan.money.disputed.value)));
-  p.set("k3", kpi("Agreed / to pay", formatInr(plan.money.agreed.value)));
+  const pre = plan.preFiling;
+  p.set("k1", kpi(pre ? "Demand if filed as it is" : "Demand raised", formatInr(plan.money.demand.value)));
+  p.set("k2", kpi(pre ? "At risk until 26AS is fixed" : "Disputed", formatInr(plan.money.disputed.value)));
+  p.set("k3", kpi(pre ? (plan.money.refund.value > 0 ? "Refund after fixes" : "To pay before filing") : "Agreed / to pay", formatInr(pre && plan.money.refund.value > 0 ? plan.money.refund.value : plan.money.agreed.value)));
   const nextDeadline = plan.steps.map((s) => s.deadline).filter((d): d is string => Boolean(d)).sort()[0];
   p.set("k4", kpi("Next deadline", nextDeadline ?? "None"));
 
-  if (replay?.variances.length) {
+  if (pre?.fixes.length) {
+    parts.push("fixtitle", "fixes");
+    const f = pre.fixes;
+    p.set("fixtitle", `TextContent(${q("Fix these in the draft before filing")}, "large-heavy")`);
+    p.set(
+      "fixes",
+      `Table([Col("What", ${arr(f.map((x) => q(x.what)))}), Col("In the draft", ${arr(f.map((x) => q(formatInr(x.drafted.value))))}), Col("Should be", ${arr(
+        f.map((x) => q(formatInr(x.corrected.value))),
+      )}), Col("Why", ${arr(f.map((x) => tag(REASON_LABEL[x.code], "warning")))}), Col("Source", ${arr(f.map((x) => q(x.drafted.refs.join(" "))))})])`,
+    );
+  }
+  if (pre && replay?.variances.length) {
+    parts.push("difftitle", "diff");
+    const v = replay.variances;
+    p.set("difftitle", `TextContent(${q("Predicted intimation u/s 143(1) if this draft is filed unchanged")}, "large-heavy")`);
+    p.set(
+      "diff",
+      `Table([Col("Row", ${arr(v.map((x) => q(x.label)))}), Col("As drafted", ${arr(v.map((x) => q(formatInr(x.taxpayer.value))))}), Col("CPC would compute", ${arr(
+        v.map((x) => q(formatInr(x.cpc.value))),
+      )}), Col("Why", ${arr(v.map((x) => tag(x.reasons.map((r) => REASON_LABEL[r]).join(", "), x.reasons.includes("CONSEQUENTIAL") ? "info" : "warning")))})])`,
+    );
+  } else if (replay?.variances.length) {
     parts.push("difftitle", "diff");
     const v = replay.variances;
     p.set("difftitle", `TextContent(${q("Intimation u/s 143(1): where CPC differs from the return")}, "large-heavy")`);

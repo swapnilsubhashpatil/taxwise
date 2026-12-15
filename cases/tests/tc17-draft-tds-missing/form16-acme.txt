@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Acme Logistics Pvt Ltd
+TAN: MUMA98765E
+Employee PAN: AHNPM9034K
+Employee Name: Meera Nair
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | MUMAQ19034 | 380000 | 27000 | 27000
+Q2 | MUMAQ29034 | 380000 | 27000 | 27000
+Q3 | MUMAQ39034 | 380000 | 27000 | 27000
+Q4 | MUMAQ49034 | 380000 | 27000 | 27000
+
+PART B
+Gross Salary: 1520000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

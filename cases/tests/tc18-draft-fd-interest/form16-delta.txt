@@ -1,0 +1,17 @@
+FORM 16 - CERTIFICATE UNDER SECTION 203 (SYNTHETIC)
+Employer: Delta Systems Ltd
+TAN: DELD45678F
+Employee PAN: DWLPK5567Q
+Employee Name: Arjun Khanna
+Assessment Year: 2026-27
+
+PART A - Quarter | Receipt No | Amount Paid | Tax Deducted | Tax Deposited
+Q1 | DELDQ15567 | 343750 | 19500 | 19500
+Q2 | DELDQ25567 | 343750 | 19500 | 19500
+Q3 | DELDQ35567 | 343750 | 19500 | 19500
+Q4 | DELDQ45567 | 343750 | 19500 | 19500
+
+PART B
+Gross Salary: 1375000
+Standard Deduction 16(ia): 75000
+Regime: New (s.115BAC)

@@ -5,7 +5,7 @@ export type DocKind = "itr" | "form26as" | "form16" | "intimation" | "ais" | "nu
 export const DOC_KINDS: DocKind[] = ["itr", "form26as", "form16", "intimation", "ais", "nudge", "answers", "spec"];
 
 export const DOC_LABEL: Record<DocKind, string> = {
-  itr: "Filed return (ITR JSON)",
+  itr: "Return, filed or draft (ITR JSON)",
   form26as: "Form 26AS",
   form16: "Form 16",
   intimation: "Notice u/s 143(1)",

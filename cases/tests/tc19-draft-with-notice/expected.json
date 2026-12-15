@@ -1,0 +1,25 @@
+{
+  "caseId": "tc19-draft-with-notice",
+  "asOf": "2026-12-15",
+  "questions": 0,
+  "stopCodes": [
+    "DRAFT_HAS_NOTICE"
+  ],
+  "issueCodes": [
+    "DRAFT_HAS_NOTICE"
+  ],
+  "kind": "hard",
+  "what": "A draft return that comes with a nudge: contradictory, must stop",
+  "verdict": "STOP",
+  "decisionRows": [
+    "D0"
+  ],
+  "demand": 0,
+  "disputed": 0,
+  "agreed": 0,
+  "steps": [],
+  "working": [
+    "The return is marked as a draft (not filed), but the case has a message from the department about the return",
+    "A notice or nudge only follows a filed return, so the files contradict each other. Stop and ask which return this is; no drafts, no actions"
+  ]
+}

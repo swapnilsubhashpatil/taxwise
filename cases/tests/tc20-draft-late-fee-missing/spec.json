@@ -1,0 +1,33 @@
+{
+  "caseId": "tc20-draft-late-fee-missing",
+  "asOf": "2026-12-15",
+  "draft": true,
+  "pan": "FMXPD7712R",
+  "firstName": "Imran",
+  "lastName": "Sheikh",
+  "dob": "1992-03-14",
+  "regime": "NEW",
+  "draftIncludesLateCharges": false,
+  "employers": [
+    {
+      "slug": "zenith",
+      "name": "Zenith Motors Ltd",
+      "tan": "CHEZ33445H",
+      "gross": 1100000,
+      "quarters": [
+        {
+          "deducted": 5000
+        },
+        {
+          "deducted": 5000
+        },
+        {
+          "deducted": 5000
+        },
+        {
+          "deducted": 5000
+        }
+      ]
+    }
+  ]
+}

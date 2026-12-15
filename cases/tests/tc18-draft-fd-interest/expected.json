@@ -1,0 +1,37 @@
+{
+  "caseId": "tc18-draft-fd-interest",
+  "asOf": "2026-07-20",
+  "questions": 0,
+  "stopCodes": [],
+  "issueCodes": [],
+  "kind": "normal",
+  "what": "Draft return leaves out FD interest that AIS shows",
+  "verdict": "FIX_BEFORE_FILING",
+  "decisionRows": [
+    "D12"
+  ],
+  "demand": 0,
+  "disputed": 0,
+  "agreed": 9360,
+  "steps": [
+    {
+      "tool": "pay_challan",
+      "amount": 9360
+    },
+    {
+      "tool": "file_return",
+      "section": "139(1)",
+      "totalIncome": 1360000,
+      "taxPayable": 87360,
+      "tdsClaimed": 78000,
+      "refund": 0
+    }
+  ],
+  "working": [
+    "Draft income 13,00,000: tax 75,000 + cess 3,000 = 78,000, fully covered by TDS",
+    "AIS shows FD interest of 60,000 that the draft leaves out. CPC would not add it at 143(1), so no demand is predicted, but a nudge and a revised return would follow",
+    "Add it: income 13,60,000, tax 84,000 + cess 3,360 = 87,360",
+    "Filed on 20 Jul 2026, on time: no 234A, no fee. 234B/234C are 0 because the shortfall of 9,360 is below 10,000",
+    "Pay 9,360 as self-assessment tax, then file u/s 139(1)"
+  ]
+}

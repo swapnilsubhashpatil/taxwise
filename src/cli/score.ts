@@ -25,7 +25,7 @@ const expectedSchema = z.object({
 type Expected = z.infer<typeof expectedSchema>;
 type Check = { name: string; ok: boolean; detail: string };
 
-const AMOUNT_ARGS = new Set(["amount", "disputedAmount", "agreedAmount"]);
+const AMOUNT_ARGS = new Set(["amount", "disputedAmount", "agreedAmount", "totalIncome", "taxPayable", "tdsClaimed", "refund"]);
 const sameAmount = (paise: number, rupees: number) => Math.abs(paise / 100 - rupees) <= TOLERANCE_RUPEES;
 
 async function scoreCase(dir: string): Promise<{ expected: Expected; checks: Check[] }> {

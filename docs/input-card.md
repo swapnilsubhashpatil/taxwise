@@ -4,7 +4,7 @@ A case is one folder. Taxwise reads these files from it (text formats only; no s
 
 | File | Required | What it is | Format |
 |---|---|---|---|
-| `itr.json` | yes | The filed return (ITR-1, AY 2026-27) | Official ITR-1 JSON structure (`ITR.ITR1.*`). `OthersInc` uses named fields `InterestSavings`, `InterestDeposits`, `Dividend`, `Other`; `TaxPayments.TaxPayment[]` adds `Kind` (`ADVANCE` or `SELF_ASSESSMENT`) |
+| `itr.json` | yes | The return (ITR-1, AY 2026-27): filed, or a draft not filed yet | Official ITR-1 JSON structure (`ITR.ITR1.*`). A draft carries `FilingStatus.ReturnStatus: "DRAFT"`; Taxwise then runs a pre-filing check and expects no intimation or nudge. `OthersInc` uses named fields `InterestSavings`, `InterestDeposits`, `Dividend`, `Other`; `TaxPayments.TaxPayment[]` adds `Kind` (`ADVANCE` or `SELF_ASSESSMENT`) |
 | `26as.txt` | yes | Form 26AS | TRACES text export, caret (`^`) separated. Deductor summary rows `1^NAME^TAN^paid^deducted^deposited`, transaction rows `^1^192^30-Jun-2025^F^31-Jul-2025^remarks^paid^deducted^deposited`. Status F/P earns credit, O up to the deposited amount, U none |
 | `form16-<employer>.txt` | one per employer | Form 16 | `Key: value` lines (`Employer`, `TAN`, `Employee PAN`, `Assessment Year`, `Gross Salary`, `Standard Deduction 16(ia)`, `Regime`) and Part A rows `Q1 \| receipt \| amount paid \| tax deducted \| tax deposited` |
 | `intimation.txt` | when there is one | The s.143(1) intimation | Header `Key: value` lines (`PAN`, `Assessment Year`, `Date of filing`, `Date of intimation`, `Demand ID`, optional `Adjusted u/s 245`), then rows `Label \| As provided by taxpayer \| As computed under section 143(1)` |
@@ -37,5 +37,7 @@ Write a short spec and generate every file from it. The CPC column of the intima
 npm run make-case -- my-spec.json cases/samples
 npm run analyse -- cases/samples/my-case 2026-12-15
 ```
+
+For a pre-filing check, describe a draft instead: set `"draft": true` and leave out `filedOn`, `intimationOn` and `demandId`. `asOf` is then the day the return would be filed. `"draftIncludesLateCharges": false` makes a late draft that shows no interest or fee.
 
 Other spec fields: `standardDeductionClaimed`, `chapterVIA` (`section80C`, `section80D`, `section80TTA`), quarter `status` (`F`, `P`, `U`, `O`) and `remarks`, `selfAssessmentPaid` (`date`, `amount`), `cpcOverrides` (for example `{"tds": 171000}` when CPC allows less credit), `adjustment245`, `nudge`, `answers`.
