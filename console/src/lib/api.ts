@@ -6,8 +6,16 @@ export interface Money {
   refs: string[];
 }
 
+export type CaseSource = "sample" | "uploaded";
+
 export interface CaseSummary {
   caseId: string;
+  source: CaseSource;
+  title: string | null;
+  lastRun: { id: string; status: UiSession["status"]; startedAt: number } | null;
+  atStakeRupees: number;
+  files: number;
+  stopReasons: string[];
   taxpayer: { name: string; pan: string; regime: string } | null;
   verdict: Verdict;
   headline: string;
@@ -23,6 +31,7 @@ export interface Overview {
   actions: number;
   integrity: { ok: boolean; brokenAt: number | null };
   agents: { desk: string; batch: string; watcher: string };
+  uploads: boolean;
 }
 
 export interface LedgerEntry {
@@ -33,7 +42,13 @@ export interface LedgerEntry {
   tool: string;
   args: Record<string, unknown>;
   acknowledgement: string;
+  prevHash: string;
   hash: string;
+}
+
+export interface Ledger {
+  integrity: { ok: boolean; brokenAt: number | null };
+  entries: LedgerEntry[];
 }
 
 export interface Step {
@@ -73,10 +88,25 @@ export interface Health {
   cases: number;
 }
 
-export interface CaseDetail extends Omit<CaseSummary, "steps"> {
+export interface CaseDocument {
+  name: string;
+  originalName: string;
+  addedAt: string | null;
+  replaced: number;
+  sha256: string | null;
+}
+
+export interface Issue {
+  code: string;
+  severity: "stop" | "warn";
+  message: string;
+}
+
+export interface CaseDetail extends Omit<CaseSummary, "steps" | "files"> {
   asOf: string;
   files: { name: string; text: string }[];
-  issues: unknown[];
+  documents: CaseDocument[];
+  issues: Issue[];
   reasons: { code: string; label: string; text: string }[];
   money: Record<string, Money>;
   notes: string[];
@@ -121,7 +151,89 @@ export interface UiSession {
   subAgents: { threadId: string; title: string }[];
   metrics: { inputTokens: number; outputTokens: number; cacheReadTokens: number; seconds: number } | null;
   startedAt: number;
+  endedAt: number | null;
   trueforgeUrl: string;
+}
+
+export type AgentKey = "desk" | "batch" | "watcher";
+
+export interface RunSummary {
+  id: string;
+  agent: string;
+  caseId: string | null;
+  title: string;
+  status: UiSession["status"];
+  error: string | null;
+  startedAt: number;
+  endedAt: number | null;
+  metrics: UiSession["metrics"];
+  toolCalls: number;
+  actions: { done: number; denied: number; refused: number };
+  pending: UiPending[];
+  subAgents: number;
+  trueforgeUrl: string;
+  costUsd: number | null;
+}
+
+export interface Runs {
+  model: string;
+  pricesAsOf: string;
+  runs: RunSummary[];
+}
+
+export type DocKind = "itr" | "form26as" | "form16" | "intimation" | "ais" | "nudge" | "answers" | "spec";
+
+export interface UploadFile {
+  name: string;
+  text: string;
+  kind?: DocKind;
+}
+
+export interface IntakeCheck {
+  taxpayer: { name: string; pan: string } | null;
+  verdict: Verdict;
+  headline: string;
+  demand: Money;
+  issues: Issue[];
+  ready: boolean;
+}
+
+export interface IntakePreview {
+  caseId: string;
+  fromSpec: boolean;
+  files: { originalName: string; name: string; kind: DocKind; label: string; bytes: number; lines: number }[];
+  unknown: string[];
+  duplicates: string[];
+  check: IntakeCheck;
+}
+
+export interface LibraryCase {
+  id: string;
+  name: string | null;
+  what: string | null;
+  kind: "normal" | "hard";
+  onDesk: boolean;
+}
+
+export interface AgentInfo {
+  name: string;
+  key: AgentKey;
+  description: string;
+  canAct: boolean;
+  approvalTools: string[];
+  disabledTools: string[];
+  enabledTools: string[] | null;
+  subAgents: boolean;
+  askUser: boolean;
+  iterationLimit: number | null;
+}
+
+export interface Agents {
+  model: string;
+  price: { input: number; output: number; cacheRead: number } | null;
+  pricesAsOf: string;
+  schedule: { name: string; cron: string | null; timezone: string | null; status: string | null; found: boolean };
+  agents: AgentInfo[];
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -134,13 +246,28 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 const post = <T>(path: string, body: unknown = {}) =>
   request<T>(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 
+const del = <T>(path: string) => request<T>(path, { method: "DELETE" });
+
+const enc = encodeURIComponent;
+
 export const api = {
   health: () => request<Health>("/api/health"),
   overview: () => request<Overview>("/api/overview"),
   caseDetail: (id: string) => request<CaseDetail>(`/api/cases/${encodeURIComponent(id)}`),
+  ledger: () => request<Ledger>("/api/ledger"),
   reset: () => post<{ ok: boolean }>("/api/reset"),
   sessions: () => request<UiSession[]>("/api/sessions"),
-  startSession: (body: { caseId?: string; agent?: "desk" | "batch" }) => post<UiSession>("/api/sessions", body),
+  session: (id: string) => request<UiSession>(`/api/sessions/${enc(id)}`),
+  runs: () => request<Runs>("/api/runs"),
+  agents: () => request<Agents>("/api/agents"),
+  startSession: (body: { caseId?: string; agent?: AgentKey }) => post<UiSession>("/api/sessions", body),
+  preview: (files: UploadFile[]) => post<IntakePreview>("/api/intake/preview", { files }),
+  createCase: (body: { caseId?: string; title?: string; files: UploadFile[] }) => post<{ caseId: string; check: IntakeCheck }>("/api/cases", body),
+  putFiles: (caseId: string, files: UploadFile[]) => post<{ ok: boolean; files: { originalName: string; name: string; kind: DocKind }[]; unknown: string[] }>(`/api/cases/${enc(caseId)}/files`, { files }),
+  removeFile: (caseId: string, name: string) => del<{ ok: boolean }>(`/api/cases/${enc(caseId)}/files/${enc(name)}`),
+  deleteCase: (caseId: string) => del<{ ok: boolean }>(`/api/cases/${enc(caseId)}`),
+  library: () => request<LibraryCase[]>("/api/library"),
+  importCase: (id: string) => post<{ caseId: string }>(`/api/library/${enc(id)}/import`),
   approve: (id: string, toolCallId: string, allow: boolean, reason?: string) => post(`/api/sessions/${id}/approve`, { toolCallId, allow, reason }),
   answer: (id: string, toolCallId: string, content: string) => post(`/api/sessions/${id}/answer`, { toolCallId, content }),
   cancel: (id: string) => post(`/api/sessions/${id}/cancel`),

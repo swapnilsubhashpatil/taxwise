@@ -10,7 +10,7 @@ import { useElapsed } from "../../state/useElapsed.ts";
 import type { Resource } from "../../state/useResource.ts";
 import { caseHref } from "../../state/useRoute.ts";
 import { useRun } from "../../state/useRun.ts";
-import { Deadline } from "../home/CaseCard.tsx";
+import { Deadline } from "../../components/Deadline.tsx";
 
 type Brief = { state: "working" } | { state: "done"; text: string } | null;
 

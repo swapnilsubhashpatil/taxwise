@@ -3,7 +3,7 @@ import { Badge } from "../../components/Badge.tsx";
 import { Icon } from "../../components/Icon.tsx";
 import type { CaseDetail } from "../../lib/api.ts";
 import { cx, prose, VERDICT } from "../../lib/format.ts";
-import { Deadline } from "../home/CaseCard.tsx";
+import { Deadline } from "../../components/Deadline.tsx";
 
 export function CaseHeader({ detail, action }: { detail: CaseDetail; action: ReactNode }) {
   const verdict = VERDICT[detail.verdict];
