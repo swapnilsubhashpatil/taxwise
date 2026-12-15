@@ -4,7 +4,15 @@ import { cx, formatDate, inr } from "../../lib/format.ts";
 export function KpiStrip({ detail }: { detail: CaseDetail }) {
   const current = detail.correction?.timeline.find((t) => t.current);
   const toPay = (detail.money.agreed?.rupees ?? 0) + (current?.total ?? 0);
-  const tiles: { label: string; value: string; plain?: boolean }[] = [
+  const pre = detail.preFiling;
+  const tiles: { label: string; value: string; plain?: boolean }[] = pre
+    ? [
+        { label: "Demand if filed as it is", value: pre.ifFiledAsIs.demand.inr },
+        { label: "At risk until 26AS is fixed", value: pre.atRisk.inr },
+        pre.refund.rupees > 0 ? { label: "Refund after fixes", value: pre.refund.inr } : { label: "Pay before filing", value: pre.toPay.inr },
+        { label: "File by", value: formatDate(pre.deadline), plain: true },
+      ]
+    : [
     { label: "Demand on the notice", value: detail.demand.inr },
     { label: "You dispute", value: detail.money.disputed?.inr ?? inr(0) },
     { label: "You pay", value: inr(toPay) },

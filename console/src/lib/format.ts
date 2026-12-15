@@ -34,6 +34,8 @@ export const VERDICT: Record<Verdict, { label: string; tone: Tone }> = {
   PAY_DEMAND: { label: "Pay the demand", tone: "neutral" },
   CORRECT_RETURN: { label: "Fix the return", tone: "accent" },
   AIS_FEEDBACK: { label: "Correct AIS", tone: "info" },
+  FIX_BEFORE_FILING: { label: "Fix before filing", tone: "accent" },
+  READY_TO_FILE: { label: "Ready to file", tone: "good" },
   ASK_USER: { label: "Needs your answer", tone: "accent" },
   NO_ACTION: { label: "Nothing to do", tone: "good" },
   STOP: { label: "Stopped", tone: "bad" },

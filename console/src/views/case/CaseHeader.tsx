@@ -7,7 +7,7 @@ import { Deadline } from "../../components/Deadline.tsx";
 
 export function CaseHeader({ detail, action }: { detail: CaseDetail; action: ReactNode }) {
   const verdict = VERDICT[detail.verdict];
-  const notice = detail.demand.rupees > 0 ? `Tax demand of ${detail.demand.inr}` : "Message about income in AIS";
+  const notice = detail.stage === "DRAFT" ? "Draft return, not filed yet" : detail.demand.rupees > 0 ? `Tax demand of ${detail.demand.inr}` : "Message about income in AIS";
   return (
     <header className="space-y-6">
       <a href="#/cases" className="btn min-h-8 px-3 text-sm">

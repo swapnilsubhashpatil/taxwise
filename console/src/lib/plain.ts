@@ -11,6 +11,7 @@ export const ACTION_TOOLS = new Set(["send_employer_email", "submit_ais_feedback
 export const IRREVERSIBLE = new Set(["respond_outstanding_demand", "file_rectification", "pay_challan", "file_return"]);
 
 const revised = (args: Args) => str(args.section).startsWith("139(5)");
+const original = (args: Args) => /^139\((1|4)\)/.test(str(args.section));
 
 export function askTitle(tool: string, args: Args): string {
   switch (tool) {
@@ -21,7 +22,7 @@ export function askTitle(tool: string, args: Args): string {
     case "pay_challan":
       return `Pay ${inr(num(args.amount))} tax?`;
     case "file_return":
-      return revised(args) ? "File the revised return?" : "File the updated return?";
+      return original(args) ? "File the return?" : revised(args) ? "File the revised return?" : "File the updated return?";
     case "file_rectification":
       return `Ask the tax office to fix the ${inr(num(args.tdsAmount))} TDS credit?`;
     case "submit_ais_feedback":
@@ -40,7 +41,7 @@ export function doneTitle(tool: string, args: Args): string {
     case "pay_challan":
       return `Paid ${inr(num(args.amount))} tax`;
     case "file_return":
-      return revised(args) ? "Filed the revised return" : "Filed the updated return";
+      return original(args) ? "Filed the return" : revised(args) ? "Filed the revised return" : "Filed the updated return";
     case "file_rectification":
       return `Asked for the ${inr(num(args.tdsAmount))} TDS credit`;
     case "submit_ais_feedback":
@@ -72,12 +73,16 @@ const LABELS: Record<string, string> = {
   extraTax: "Extra tax",
   extraInterest: "Extra interest",
   extraCharge: "Fee or extra charge",
+  totalIncome: "Total income",
+  taxPayable: "Tax, interest and fee",
+  tdsClaimed: "TDS claimed",
+  refund: "Refund claimed",
   itemRef: "AIS line",
   infoCode: "Information code",
   option: "Feedback",
 };
 
-const MONEY = new Set(["amount", "disputedAmount", "agreedAmount", "tdsAmount", "additionalIncome", "extraTax", "extraInterest", "extraCharge"]);
+const MONEY = new Set(["amount", "disputedAmount", "agreedAmount", "tdsAmount", "additionalIncome", "extraTax", "extraInterest", "extraCharge", "totalIncome", "taxPayable", "tdsClaimed", "refund"]);
 
 const CODES = new Set(["tan", "demandId", "itemRef", "infoCode", "ay", "quarters"]);
 
@@ -86,7 +91,7 @@ const VALUES: Record<string, Record<string, string>> = {
   option: { DUPLICATE: "Duplicate entry", OTHER_PAN: "Belongs to someone else" },
   type: { TAX_CREDIT_MISMATCH: "TDS credit mismatch" },
   minorHead: { "400": "Demand payment (400)", "300": "Self-assessment tax (300)" },
-  section: { "139(5)": "Revised return, s.139(5)", "139(8A)": "Updated return, s.139(8A)" },
+  section: { "139(1)": "Return, s.139(1)", "139(4)": "Belated return, s.139(4)", "139(5)": "Revised return, s.139(5)", "139(8A)": "Updated return, s.139(8A)" },
 };
 
 export function argRows(args: Args): { label: string; value: string; figure: boolean }[] {
@@ -110,6 +115,9 @@ const FINDING: Record<string, string> = {
   D7: "Income in AIS is missing from your return",
   D8: "AIS lists the same income twice",
   D9: "A joint account: whoever funded it owes the tax",
+  D12: "The draft has errors to fix before filing",
+  D13: "The draft is ready to file",
+  D14: "Form 26AS is missing TDS your employer deducted",
 };
 
 export function finding(c: CaseSummary): string {
@@ -118,6 +126,7 @@ export function finding(c: CaseSummary): string {
 }
 
 export function noticeLine(c: CaseSummary): string {
+  if (c.stage === "DRAFT") return c.verdict === "STOP" ? "Draft return that could not be checked" : "Draft return, not filed yet";
   if (c.demand.rupees > 0) return `Tax demand of ${c.demand.inr}`;
   if (c.verdict === "STOP") return "Notice that could not be read";
   return "Message about income in AIS";

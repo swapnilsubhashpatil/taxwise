@@ -16,6 +16,19 @@ export function SummaryTab({ detail }: { detail: CaseDetail }) {
         </section>
       )}
       <KpiStrip detail={detail} />
+      {detail.preFiling && detail.preFiling.fixes.length > 0 && (
+        <section aria-labelledby="fix-title">
+          <h3 id="fix-title" className="micro">Fix in the draft before filing</h3>
+          <ul className="mt-3 divide-y divide-line border-y border-line">
+            {detail.preFiling.fixes.map((f) => (
+              <li key={`${f.code}-${f.what}`} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3 text-base">
+                <span className="min-w-0 flex-1">{f.what} <span className="text-hushed">{f.text}</span></span>
+                <span className="figure text-sm text-hushed">{f.drafted.inr} → <span className="text-text">{f.corrected.inr}</span></span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {(detail.stopReasons.length > 0 || detail.questions.length > 0 || detail.notes.length > 0) && (
         <div>
           {detail.stopReasons.map((s) => <Message key={s} icon="stop" tone="text-bad">{s}</Message>)}
