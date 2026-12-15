@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Message } from "../../components/Message.tsx";
 import { RefContext } from "../../components/RefChip.tsx";
 import { api } from "../../lib/api.ts";
-import { cx } from "../../lib/format.ts";
 import { useResource } from "../../state/useResource.ts";
 import { useRun } from "../../state/useRun.ts";
 import { RunPanel } from "../run/RunPanel.tsx";
@@ -19,14 +18,24 @@ export function CasePage({ caseId }: { caseId: string }) {
   const [runError, setRunError] = useState<string | null>(null);
   const session = run.session;
   const doneCount = session?.toolCalls.filter((c) => c.status === "done").length ?? 0;
+  const runRef = useRef<HTMLElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const running = session !== null || run.connecting;
 
   useEffect(() => {
     if (session) setTick((t) => t + 1);
   }, [doneCount, session?.status]);
 
+  useEffect(() => {
+    if (!running) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    runRef.current?.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+  }, [running, detail.data !== null]);
+
   const openRef = (ref: string) => {
     setFocusRef(ref);
     setTab("documents");
+    tabsRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
   };
 
   const d = detail.data;
@@ -39,22 +48,23 @@ export function CasePage({ caseId }: { caseId: string }) {
       </main>
     );
 
-  const running = session !== null || run.connecting;
-
   return (
     <RefContext.Provider value={openRef}>
-      <main className={cx("grid gap-x-10 gap-y-12 pb-24", running && "lg:grid-cols-[minmax(0,1fr)_440px]")}>
-        <div className="min-w-0 space-y-12">
-          <CaseHeader detail={d} action={running ? null : <RunCallout onRun={run.start} />} />
-          <CaseTabs detail={d} tab={tab} onTab={setTab} focusRef={focusRef} onOpenRef={openRef} onChanged={() => setTick((t) => t + 1)} refresh={tick} />
-        </div>
+      <main className="space-y-12 pb-24">
+        <CaseHeader detail={d} action={running ? null : <RunCallout onRun={run.start} />} />
         {running && (
-          <aside aria-label="Taxwise run" className="max-lg:row-start-1 lg:sticky lg:top-[72px] lg:max-h-[calc(100vh-88px)] lg:self-start lg:overflow-y-auto lg:pb-4">
-            <h2 className="mb-4 text-xl leading-[26px]">Taxwise run</h2>
+          <section ref={runRef} aria-labelledby="run-title" className="mx-auto w-full max-w-[760px] scroll-mt-20">
+            <div className="mb-5 text-center">
+              <h2 id="run-title" className="text-2xl leading-8">Taxwise run</h2>
+              <p className="mt-1 text-sm text-hushed">Four steps. When Taxwise needs you, the decision opens inside the step, right here.</p>
+            </div>
             {runError && <Message icon="alert" tone="text-bad">{runError}</Message>}
             <RunPanel run={run} detail={d} onError={setRunError} />
-          </aside>
+          </section>
         )}
+        <div ref={tabsRef} className="scroll-mt-20">
+          <CaseTabs detail={d} tab={tab} onTab={setTab} focusRef={focusRef} onOpenRef={openRef} onChanged={() => setTick((t) => t + 1)} refresh={tick} />
+        </div>
       </main>
     </RefContext.Provider>
   );

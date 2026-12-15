@@ -66,7 +66,7 @@ export function ApprovalPanel({ pending, step, calls, onDecide }: Props) {
           <div className="border-t border-line px-4 py-3 text-sm">
             <p className="text-hushed">To: {draft.to}</p>
             <p className="mt-1 text-text">{draft.title}</p>
-            <p className="mt-3 max-h-32 overflow-y-auto whitespace-pre-line text-hushed">{draft.body}</p>
+            <p className="mt-3 whitespace-pre-line text-hushed">{draft.body}</p>
           </div>
         </details>
       )}
@@ -79,7 +79,7 @@ export function ApprovalPanel({ pending, step, calls, onDecide }: Props) {
       )}
       {error && <p role="alert" className="text-sm text-bad">{error}</p>}
 
-      <div className="sticky bottom-0 -mx-1 flex gap-3 bg-page px-1 pb-1 pt-3">
+      <div className="flex gap-3 pt-1">
         {denying ? (
           <>
             <button type="button" className="btn" disabled={busy} onClick={() => setDenying(false)}>Back</button>
