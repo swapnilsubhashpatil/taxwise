@@ -1,4 +1,4 @@
-import { providersFromEnv } from "./agent/providers.ts";
+import { DEFAULT_MODEL, GATEWAY_PROVIDER, providersFromEnv } from "./agent/providers.ts";
 import { readFileSync } from "node:fs";
 
 export function loadEnv(path = ".env"): void {
@@ -32,6 +32,6 @@ export function config() {
     anthropicKey: env.ANTHROPIC_API_KEY ?? env.CLAUDE_KEY ?? "",
     providers: providersFromEnv(env),
     effort: env.TW_EFFORT || null,
-    model: env.TW_MODEL ?? "anthropic/claude-sonnet-5-5",
+    model: env.TW_MODEL || (providersFromEnv(env).custom.some((p) => p.name === GATEWAY_PROVIDER) ? DEFAULT_MODEL.gateway : DEFAULT_MODEL.anthropic),
   };
 }
