@@ -14,13 +14,13 @@ Every figure is traced to a file and row. The model never computes money.
 
 ## Quick start
 
-Needs Node 22.18 or newer and an Anthropic API key.
+Needs Node 22.18 or newer and one model key: a TrueFoundry AI Gateway key (the default model, GLM 5.3 Flash) or an Anthropic API key (Claude Haiku 5.5).
 
 ```bash
 git clone <this repo> taxwise
 cd taxwise
 npm install
-cp .env.example .env          # then set ANTHROPIC_API_KEY and any long random TW_MCP_TOKEN
+cp .env.example .env          # then set TFY_BASE_URL + TFY_API_KEY (or ANTHROPIC_API_KEY) and any long random TW_MCP_TOKEN
 npm start                     # MCP server + TrueForge 0.189.0 on 127.0.0.1, agents and schedule set up
 npm run preflight             # in a second terminal: every check should say PASS
 ```
@@ -35,7 +35,7 @@ A return that is not filed yet takes the same instruction, or:
 
 For a CA desk, choose **taxwise-batch** and ask it to triage all cases.
 
-Prefer a desk view? Open the **Taxwise console** at http://localhost:8780 (build it once with `npm run console:build`):
+Prefer a desk view? Build the **Taxwise console** once with `npm run console:build` (it installs its own packages), then open http://localhost:8780:
 
 - **New case**: drop a taxpayer's files under any names (Taxwise recognises each document by its content), paste a case spec, or copy a test case from the library. Missing files and PAN mismatches show before any model call. Cases you add are kept in `.data/cases`.
 - **Dashboard**: what needs you now, deadlines, money at stake, recent runs and portal actions.
@@ -98,7 +98,7 @@ Taxwise MCP server: 19 tools (13 read-only, 2 write, 4 destructive)
 See [eval/results](eval/results/README.md).
 - Given the same files with no tools, the same model is fully correct on **7 of 12** cases; Taxwise is correct on **12 of 12**.
 - The engine agrees with an independent oracle on **1,500 of 1,500** checks.
-- A live case runs end to end in about 25 seconds.
+- A live case runs end to end in about 20 seconds on the default model and costs under half a US cent.
 - The desk agent was run on 8 models through TrueForge (B6): with one `analyse_case` call instead of six, tokens per case fell by about half and accuracy held (Haiku at medium effort lost one case, gpt-oss-120b rose from 7 to 16 of 20), with 0 actions taken without approval in 368 scored runs.
 
 ## Models and cost
@@ -124,8 +124,9 @@ Known limits: gpt-oss-120b returned provider errors on the gateway and sometimes
 
 | Command | What it does |
 |---|---|
-| `npm start` | Start the MCP server and TrueForge, register provider, tools, agents and schedule |
+| `npm start` | Start the MCP server, TrueForge and the console; register providers, tools, agents and schedule |
 | `npm run preflight` | Check the whole stack before a live run |
+| `npm test` | Typecheck and score the test set |
 | `npm run gateway:models` | List the models on the TrueFoundry AI Gateway and print the `.env` lines to use them |
 | `npm run console:build` | Build the Taxwise console served at http://localhost:8780 |
 | `npm run serve` | MCP server only |
@@ -133,6 +134,7 @@ Known limits: gpt-oss-120b returned provider errors on the gateway and sometimes
 | `npm run analyse -- <case-dir> [YYYY-MM-DD]` | Print the engine's analysis and plan |
 | `npm run score [-- <folder>]` | Score every case in `cases/tests` (or a folder) against its `expected.json` |
 | `npm run eval:agent -- <case> approve\|deny\|deny-first` | Run a case through the live agent over the SDK |
+| `npm run bench:models -- --models <provider/model,...> [--dry-run]` | Run the desk agent on several models and score them (see eval/results, B6) |
 
 ## Contribution to TrueForge
 
@@ -143,7 +145,7 @@ While building Taxwise we found that a paused turn fails with `Error: Unreachabl
 
 ## Models and declarations
 
-- Agent model: `tfy-gateway/glm-5-3-flash` (GLM 5.3 Flash on the TrueFoundry AI Gateway) by default, or `anthropic/claude-haiku-5-5` without the gateway; set `TW_MODEL` to change it. Every call goes through TrueForge. To use the TrueFoundry AI Gateway instead, set `TFY_BASE_URL` and `TFY_API_KEY` in `.env`, run `npm run gateway:models`, copy the `TFY_MODELS` and `TW_MODEL` lines it prints, then `npm start`. TrueForge registers the gateway as the `tfy-gateway` provider, and the console shows the cost the gateway reports.
+- Agent model: `tfy-gateway/glm-5-3-flash` (GLM 5.3 Flash on the TrueFoundry AI Gateway) by default, or `anthropic/claude-haiku-5-5` without the gateway; set `TW_MODEL` to change it. Every call goes through TrueForge, which registers the TrueFoundry gateway as the `tfy-gateway` provider when `TFY_BASE_URL` and `TFY_API_KEY` are set; `npm run gateway:models` lists the other models it offers. The console shows the cost the gateway reports for each run.
 - Models used in development and benchmarks, all through TrueForge: Claude Sonnet 5.5, Haiku 5.5 and Opus 5.5 (Anthropic API and TrueFoundry gateway), GPT-6 Luna, GPT-6.2 Sol, GPT-6.2 Astra, DeepSeek V4.1 Flash, DeepSeek V4 Flash, Qwen 3.8 27B, gpt-oss-120b and GLM 5.3 Flash (TrueFoundry gateway).
 - Reused from our Round 1 project (Anvil): the pattern of the localhost MCP HTTP server. Everything else is new.
 - AI coding tools were used during development (Claude Code).
