@@ -1,18 +1,9 @@
+import { MotionConfig } from "motion/react";
 import { useEffect } from "react";
 import { Page } from "./components/Page";
 import { Docs } from "./docs/Docs";
+import { Agents, Closing, Documents, Figures, Flow, Hero, Proof, Tools } from "./landing/Sections";
 import { usePath } from "./router";
-import { CtaStrip } from "./sections/CtaStrip";
-import { Documents } from "./sections/Documents";
-import { Faq } from "./sections/Faq";
-import { Hero } from "./sections/Hero";
-import { Notices } from "./sections/Notices";
-import { Platform } from "./sections/Platform";
-import { Results } from "./sections/Results";
-import { Rows } from "./sections/Rows";
-import { Scene } from "./sections/Scene";
-import { Steps } from "./sections/Steps";
-import { Try } from "./sections/Try";
 
 function Landing() {
   useEffect(() => {
@@ -23,21 +14,18 @@ function Landing() {
   return (
     <Page title="Taxwise: Tax notice? Know what to do.">
       <Hero />
+      <Figures />
       <Documents />
-      <Platform />
-      <Scene />
-      <Steps />
-      <Rows />
-      <CtaStrip />
-      <Results />
-      <Notices />
-      <Faq />
-      <Try />
+      <Flow />
+      <Tools />
+      <Agents />
+      <Proof />
+      <Closing />
     </Page>
   );
 }
 
 export function App() {
   const path = usePath();
-  return path.startsWith("/docs") ? <Docs path={path} /> : <Landing />;
+  return <MotionConfig reducedMotion="user">{path.startsWith("/docs") ? <Docs path={path} /> : <Landing />}</MotionConfig>;
 }

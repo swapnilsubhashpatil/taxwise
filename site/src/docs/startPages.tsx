@@ -33,12 +33,18 @@ export const startPages = [
           "Nothing happens without you. Each action pauses for approval, and the server checks it again before it runs.",
         ]}
       />
+      <H2>Who it is for</H2>
+      <P>A resident individual below 60 filing ITR-1 for AY 2026-27, with up to 2 employers, salary plus interest and dividends, and income up to ₹50 lakh. Anything else stops with “needs a CA”.</P>
+      <Note>
+        Independent project, not affiliated with the Income Tax Department. Synthetic data only, nothing real is filed or paid. Not tax advice: a chartered
+        accountant should sign off on disputed points of law.
+      </Note>
       <H2>Where to go next</H2>
       <List
         items={[
           <><A to="/docs/getting-started">Getting started</A>: install it and run a sample case.</>,
-          <><A to="/docs/sample-cases">Sample cases</A>: the six notices included.</>,
-          <><A to="/docs/benchmarks">Benchmarks</A>: the numbers behind 12 of 12.</>,
+          <><A to="/docs/remedies">Remedies</A>: what you can do about a notice, and what each costs.</>,
+          <><A to="/docs/decision-table">Decision table</A>: how Taxwise picks the remedy, row by row.</>,
         ]}
       />
     </>,
@@ -87,7 +93,7 @@ npm start`}</Pre>
   ),
   doc(
     "reading-your-notice",
-    GROUP,
+    "Tax guide",
     "Reading your notice",
     "What a section 143(1) intimation, a demand and a CBDT nudge mean.",
     <>

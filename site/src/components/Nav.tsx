@@ -7,11 +7,11 @@ import { Container } from "./Layout";
 import { Wordmark } from "./Wordmark";
 
 const LINKS = [
-  { to: "/#story", label: "How it works" },
-  { to: "/#approvals", label: "Approvals" },
-  { to: "/#results", label: "Results" },
-  { to: "/#notices", label: "Notices" },
-  { to: "/docs", label: "Docs" },
+  { to: "/#flow", label: "How it works" },
+  { to: "/#tools", label: "MCP tools" },
+  { to: "/#agents", label: "Agents" },
+  { to: "/#proof", label: "Benchmarks" },
+  { to: "/docs", label: "Tax guide" },
 ];
 
 const NAV_LINE = 31;
@@ -81,7 +81,7 @@ export function Nav() {
           >
             TrueForge
           </Anchor>
-          <Button to="/#try" size="sm">
+          <Button to="/docs/sample-cases" size="sm">
             Run a sample case
           </Button>
           <Button to="/docs/getting-started" size="sm" kind={dark ? "light" : "dark"}>
@@ -112,7 +112,7 @@ export function Nav() {
               ))}
             </ul>
             <div className="mt-4 grid gap-2">
-              <Button to="/#try" size="lg">
+              <Button to="/docs/sample-cases" size="lg">
                 Run a sample case
               </Button>
               <Button to="/docs/getting-started" size="lg" kind="dark">

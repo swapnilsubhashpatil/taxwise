@@ -184,49 +184,8 @@
     font-variant-numeric: tabular-nums lining-nums;
   }
 
-  .dots {
-    background-image: radial-gradient(circle, rgb(12 10 8 / 0.16) 1px, transparent 1.4px);
-    background-size: 16px 16px;
-  }
-
-  .fade-x {
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  }
-
-  .shimmer {
-    color: transparent;
-    background: linear-gradient(90deg, var(--text-hushed) 0%, var(--text-hushed) 35%, var(--text) 50%, var(--text-hushed) 65%, var(--text-hushed) 100%);
-    background-size: 250% 100%;
-    background-clip: text;
-    animation: shimmer 1.4s linear infinite;
-  }
-
-  .reveal {
-    animation: reveal 520ms var(--ease-expo) both;
-  }
-
   .flash {
     animation: flash 1s var(--ease-standard) both;
-  }
-
-  .caret::after {
-    content: "";
-    display: inline-block;
-    width: 1px;
-    height: 1em;
-    margin-left: 1px;
-    vertical-align: -0.15em;
-    background: currentColor;
-    animation: caret 1s steps(1) infinite;
-  }
-
-  .marquee {
-    animation: marquee var(--marquee-duration, 60s) linear infinite;
-  }
-
-  .progress {
-    transform-origin: left;
-    animation: progress var(--progress-duration, 7s) linear both;
   }
 
   .group:hover .arrow-slide,
@@ -240,44 +199,9 @@
   }
 }
 
-@keyframes shimmer {
-  from {
-    background-position: 120% 0;
-  }
-  to {
-    background-position: -20% 0;
-  }
-}
-
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-    filter: blur(8px);
-  }
-}
-
 @keyframes flash {
   from {
     background-color: var(--accent-soft);
-  }
-}
-
-@keyframes caret {
-  50% {
-    opacity: 0;
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes progress {
-  from {
-    transform: scaleX(0);
   }
 }
 
@@ -311,15 +235,5 @@
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .marquee,
-  .shimmer,
-  .caret::after {
-    animation: none !important;
-  }
-
-  .shimmer {
-    color: var(--text-hushed);
   }
 }
