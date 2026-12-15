@@ -37,20 +37,28 @@ export function RunPanel({ run, detail, onError }: { run: Run; detail: CaseDetai
       )}
       {run.lost && <Message icon="alert" tone="text-bad">Lost the live connection. Reconnecting.</Message>}
 
-      {pending?.kind === "approval" && (
-        <ApprovalPanel
-          key={pending.toolCallId}
-          pending={pending}
-          step={detail.steps.find((s) => s.id === pending.args.stepId)}
-          calls={session.toolCalls}
-          onDecide={(allow, reason) => run.approve(pending.toolCallId, allow, reason)}
-        />
-      )}
-      {pending?.kind === "question" && <QuestionPanel key={pending.toolCallId} pending={pending} onAnswer={(content) => run.answer(pending.toolCallId, content)} />}
-      {session.pending.length > 1 && <p className="text-sm text-hushed">{session.pending.length - 1} more waiting after this one.</p>}
-
       {finished && <ResultCard session={session} detail={detail} onRestart={() => void guard(run.restart())} />}
-      <RunTimeline phases={phases} />
+      <RunTimeline
+        phases={phases}
+        decision={
+          pending && (
+            <>
+              {pending.kind === "approval" ? (
+                <ApprovalPanel
+                  key={pending.toolCallId}
+                  pending={pending}
+                  step={detail.steps.find((s) => s.id === pending.args.stepId)}
+                  calls={session.toolCalls}
+                  onDecide={(allow, reason) => run.approve(pending.toolCallId, allow, reason)}
+                />
+              ) : (
+                <QuestionPanel key={pending.toolCallId} pending={pending} onAnswer={(content) => run.answer(pending.toolCallId, content)} />
+              )}
+              {session.pending.length > 1 && <p className="mt-2 text-sm text-hushed">{session.pending.length - 1} more waiting after this one.</p>}
+            </>
+          )
+        }
+      />
     </div>
   );
 }

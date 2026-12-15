@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Icon, type IconName } from "../../components/Icon.tsx";
 import type { UiToolCall } from "../../lib/api.ts";
 import { cx, prose, toolBase } from "../../lib/format.ts";
@@ -38,7 +38,7 @@ function ActionRow({ call }: { call: UiToolCall }) {
   );
 }
 
-function PhaseItem({ phase, index, last }: { phase: Phase; index: number; last: boolean }) {
+function PhaseItem({ phase, index, last, decision }: { phase: Phase; index: number; last: boolean; decision?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const mark = MARK[phase.state];
   const actions = phase.id === "act" ? phase.calls.filter((c) => ACTION_TOOLS.has(toolBase(c.name))) : [];
@@ -61,6 +61,7 @@ function PhaseItem({ phase, index, last }: { phase: Phase; index: number; last: 
           </p>
         )}
         {actions.length > 0 && <ul className="mt-2">{actions.map((c) => <ActionRow key={c.id} call={c} />)}</ul>}
+        {decision && <div className="mt-4">{decision}</div>}
         {phase.calls.length > 0 && (
           <>
             <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="btn mt-2 min-h-7 px-2.5 text-xs">
@@ -75,10 +76,12 @@ function PhaseItem({ phase, index, last }: { phase: Phase; index: number; last: 
   );
 }
 
-export function RunTimeline({ phases }: { phases: Phase[] }) {
+export function RunTimeline({ phases, decision }: { phases: Phase[]; decision?: ReactNode }) {
+  const host = phases.findIndex((p) => p.state === "needs_you");
   return (
     <ol aria-label="Run progress" className="rounded-card border border-line p-5">
-      {phases.map((p, i) => <PhaseItem key={p.id} phase={p} index={i} last={i === phases.length - 1} />)}
+      {decision && host < 0 && <li className="pb-6">{decision}</li>}
+      {phases.map((p, i) => <PhaseItem key={p.id} phase={p} index={i} last={i === phases.length - 1} decision={i === host ? decision : undefined} />)}
     </ol>
   );
 }
