@@ -169,6 +169,7 @@ export interface RunSummary {
   metrics: UiSession["metrics"];
   toolCalls: number;
   actions: { done: number; denied: number; refused: number };
+  refusals: { tool: string; stepId: string | null; code: string; reason: string }[];
   pending: UiPending[];
   subAgents: number;
   trueforgeUrl: string;
