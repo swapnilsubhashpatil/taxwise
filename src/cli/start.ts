@@ -18,7 +18,7 @@ if (missing.length) {
   process.exit(1);
 }
 
-const desk = new Desk(cfg.casesDir, cfg.ledgerPath, cfg.asOf);
+const desk = new Desk(cfg.casesDir, cfg.ledgerPath, cfg.asOf, { uploadsRoot: cfg.uploadsDir, libraryRoot: cfg.libraryDir });
 const mcp = await startMcpServer({ host: cfg.mcpHost, port: cfg.mcpPort, token: cfg.mcpToken, tools: buildTools(desk), log: log("mcp"), onReset: () => desk.reset() });
 log("mcp")(`listening on ${mcp.url}`);
 
@@ -59,7 +59,7 @@ while (Date.now() < deadline) {
 
 try {
   await setupTrueForge({ trueforgeUrl: cfg.trueforgeUrl, mcpUrl: mcp.url, mcpToken: cfg.mcpToken, anthropicKey: cfg.anthropicKey, model: cfg.model, log: log("setup") });
-  const consoleServer = await startApiServer({ trueforgeUrl: cfg.trueforgeUrl, mcpHealthUrl: `http://${cfg.mcpHost}:${cfg.mcpPort}/health`, model: cfg.model, host: "127.0.0.1", port: cfg.consolePort, desk, hub: new SessionHub(cfg.trueforgeUrl), staticDir: "console/dist", log: log("console") });
+  const consoleServer = await startApiServer({ trueforgeUrl: cfg.trueforgeUrl, mcpHealthUrl: `http://${cfg.mcpHost}:${cfg.mcpPort}/health`, model: cfg.model, host: "127.0.0.1", port: cfg.consolePort, desk, hub: new SessionHub(cfg.trueforgeUrl, cfg.runsPath), staticDir: "console/dist", log: log("console") });
   console.log(`\nTaxwise console: ${consoleServer.url}`);
   console.log(`\nTaxwise is ready. Open ${cfg.trueforgeUrl.replace("127.0.0.1", "localhost")} and pick the agent taxwise-desk.`);
   console.log(`Try: "Case employer-default: what should I do about this intimation?"\n`);

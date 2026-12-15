@@ -8,7 +8,7 @@ if (!cfg.mcpToken) {
   console.error("TW_MCP_TOKEN is not set. Copy .env.example to .env and set it.");
   process.exit(1);
 }
-const desk = new Desk(cfg.casesDir, cfg.ledgerPath, cfg.asOf);
+const desk = new Desk(cfg.casesDir, cfg.ledgerPath, cfg.asOf, { uploadsRoot: cfg.uploadsDir, libraryRoot: cfg.libraryDir });
 const tools = buildTools(desk);
 const server = await startMcpServer({
   host: cfg.mcpHost,
