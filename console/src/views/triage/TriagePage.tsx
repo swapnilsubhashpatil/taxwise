@@ -47,7 +47,7 @@ export function TriagePage({ overview }: { overview: Resource<Overview> }) {
   };
 
   return (
-    <main className="space-y-12 pt-14 pb-24 md:pt-20">
+    <main className="space-y-12 pb-24">
       <header className="flex flex-wrap items-end justify-between gap-8">
         <div className="max-w-[720px]">
           <p className="text-base text-hushed">CA desk</p>
