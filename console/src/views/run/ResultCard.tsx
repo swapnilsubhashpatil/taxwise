@@ -88,7 +88,7 @@ export function ResultCard({ session, detail, onRestart }: { session: UiSession;
           </details>
         )}
         <p className="figure text-xs text-hushed">
-          {m ? `${m.seconds} s, ${count(m.inputTokens + m.outputTokens + m.cacheReadTokens)} tokens, ` : ""}
+          {m ? `${m.seconds} s, ${count(m.inputTokens + m.outputTokens)} tokens, ` : ""}
           {session.toolCalls.length} tool calls
         </p>
         <div className="flex flex-wrap gap-3">

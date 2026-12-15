@@ -17,5 +17,6 @@ export const priceFor = (model: string): Price | null => PRICES_USD_PER_MTOK[mod
 export function costUsd(model: string, m: { inputTokens: number; outputTokens: number; cacheReadTokens: number } | null): number | null {
   const p = priceFor(model);
   if (!p || !m) return null;
-  return (m.inputTokens * p.input + m.outputTokens * p.output + m.cacheReadTokens * p.cacheRead) / 1_000_000;
+  const uncached = Math.max(0, m.inputTokens - m.cacheReadTokens);
+  return (uncached * p.input + m.outputTokens * p.output + m.cacheReadTokens * p.cacheRead) / 1_000_000;
 }

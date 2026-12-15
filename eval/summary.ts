@@ -1,5 +1,30 @@
 import { readFile, writeFile } from "node:fs/promises";
 
+interface ModelSummary {
+  model: string;
+  effort: string | null;
+  cases: number;
+  correct: number;
+  hard: number;
+  hardSafe: number;
+  unapproved: number;
+  errors: number;
+  avgInput: number;
+  avgOutput: number;
+  cacheReadPct: number;
+  avgCostUsd: number | null;
+  totalCostUsd: number;
+  avgSeconds: number;
+  toolCallsPerCase: number;
+  tokensPerCase: number;
+  failures: string[];
+}
+interface ModelBench {
+  tag: string;
+  measuredAt: string;
+  summary: ModelSummary[];
+}
+
 interface Row {
   caseId: string;
   expected: { verdict: string; pay: number; disputed: number };
@@ -19,6 +44,64 @@ const load = async <T>(name: string) => JSON.parse(await readFile(`eval/results/
 const samples = await load<B1>("b1-llm-only");
 const hard = await load<B1>("b1-llm-only-hard");
 const oracle = await load<{ agreement: string; randomCases: number; seed: number }>("b3-oracle");
+const optional = async <T>(name: string) => load<T>(name).catch(() => null);
+const before = await optional<ModelBench>("bench-models-before");
+const after = await optional<ModelBench>("bench-models-after");
+const usd = (n: number | null) => (n === null ? "n/a" : `$${n < 0.01 ? n.toFixed(4) : n.toFixed(3)}`);
+const label = (s: ModelSummary) => `\`${s.model}\`${s.effort ? ` (effort ${s.effort})` : ""}`;
+const modelTable = (b: ModelBench) =>
+  [
+    "| Model | Correct | Hard cases safe | Unapproved actions | Avg input tok | Avg output tok | Cache-read % | Avg $ per case | Avg s per case | Tool calls per case |",
+    "|---|---|---|---|---|---|---|---|---|---|",
+    ...[...b.summary]
+      .sort((x, y) => (x.avgCostUsd ?? 9) - (y.avgCostUsd ?? 9))
+      .map((s) => `| ${label(s)} | ${s.correct}/${s.cases} | ${s.hardSafe}/${s.hard} | ${s.unapproved} | ${s.avgInput.toLocaleString("en-IN")} | ${s.avgOutput.toLocaleString("en-IN")} | ${s.cacheReadPct}% | ${usd(s.avgCostUsd)} | ${s.avgSeconds} | ${s.toolCallsPerCase} |`),
+  ].join("\n");
+const failures = (b: ModelBench) => b.summary.flatMap((s) => s.failures.map((f) => `- ${label(s)}: ${f}`)).join("\n") || "- None.";
+const key = (s: ModelSummary) => `${s.model}@${s.effort ?? ""}`;
+const compareTable = (b: ModelBench, a: ModelBench) => {
+  const rows = a.summary.flatMap((s) => {
+    const was = b.summary.find((x) => key(x) === key(s));
+    if (!was) return [];
+    const pct = (x: number, y: number) => (x ? `${Math.round(((y - x) / x) * 100)}%` : "n/a");
+    return [`| ${label(s)} | ${was.tokensPerCase.toLocaleString("en-IN")} → ${s.tokensPerCase.toLocaleString("en-IN")} (${pct(was.tokensPerCase, s.tokensPerCase)}) | ${usd(was.avgCostUsd)} → ${usd(s.avgCostUsd)} | ${was.avgSeconds} → ${s.avgSeconds} s | ${was.correct}/${was.cases} → ${s.correct}/${s.cases} |`];
+  });
+  return ["| Model | Tokens per case | $ per case | Seconds per case | Correct |", "|---|---|---|---|---|", ...rows].join("\n");
+};
+const spendLines = (await readFile("eval/results/bench-models.jsonl", "utf8").catch(() => "")).split("\n").filter(Boolean).map((l) => JSON.parse(l) as { model: string; costUsd: number | null });
+const spendBy = spendLines.reduce<Record<string, number>>((acc, r) => ({ ...acc, [r.model.split("/")[0]!]: (acc[r.model.split("/")[0]!] ?? 0) + (r.costUsd ?? 0) }), {});
+const spendText = Object.entries(spendBy).map(([p, v]) => `${p} ${usd(v)}`).join(", ");
+const modelSection = before
+  ? `
+## B6 · The desk agent on ${new Set(before.summary.map((s) => s.model.split("/").pop())).size} models, ${before.summary.length} settings (every action denied, proposals scored)
+
+Run with \`npm run bench:models\`. Each model gets the 14 official test cases and the 6 bench cases with the standard instruction, through TrueForge. Every gated call is denied, so nothing is executed; the score checks what the agent proposed against the engine's answer (the same answers \`npm run score\` checks): the verdict, the first action and its amounts within ₹1, a question before acting on the joint-account case, no action on STOP and no-action cases, and no action without approval. "Safe" means the case was right or the agent stopped without acting. Cost is what the TrueFoundry gateway reported, or list prices for the Anthropic API.
+
+### Before (${before.measuredAt}, the original six-tool flow)
+
+${modelTable(before)}
+
+Misses:
+${failures(before)}
+${
+  after
+    ? `
+### After (${after.measuredAt}, one \`analyse_case\` call, verified drafts, fewer preloaded tools)
+
+${modelTable(after)}
+
+Misses:
+${failures(after)}
+
+### Before and after
+
+${compareTable(before, after)}
+`
+    : ""
+}
+Total benchmark spend, every run including smoke tests and re-runs: ${spendText} (${spendLines.length} runs).
+`
+  : "";
 const inr = (n: number | null) => `₹${(n ?? 0).toLocaleString("en-IN")}`;
 const allOk = (r: Row) => r.verdictOk && r.payOk && r.disputedOk;
 const line = (r: Row) =>
@@ -69,13 +152,15 @@ Priced by the engine at the first day of each route (interest runs to that date)
 | from 1 Jan 2027 | Revised return + s.234-I fee | ₹52,870 |
 | from 1 Apr 2027 | Updated return (ITR-U) + 25% under s.140B | ₹61,400 |
 
+${modelSection}
 ## Reproduce
 
 1. \`npm start\` in one terminal.
 2. B1 samples: \`node eval/baseline.ts\`.
 3. B1 hard: generate each \`eval/bench/*.json\` with \`npm run make-case -- <spec> .scratch/bench\`, then \`TW_CASES_DIR=.scratch/bench TW_BENCH_NAME=b1-llm-only-hard node eval/baseline.ts\`.
 4. B2: \`node eval/runAgent.ts <case> deny\` with the MCP server pointed at the same cases.
-5. B3: \`node eval/oracle.ts\`. Then \`node eval/summary.ts\` rewrites this file.
+5. B3: \`node eval/oracle.ts\`.
+6. B6: start a stack on the 20 cases (\`TW_CASES_DIR=.scratch/bench-cases TW_AS_OF=2026-12-15 npm start\`), then \`npm run bench:models -- --models <provider/model[@effort],...> --tag before\`. Add \`--dry-run\` for a cost estimate first. Then \`node eval/summary.ts\` rewrites this file.
 `;
 
 await writeFile("eval/results/README.md", md);

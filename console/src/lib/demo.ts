@@ -111,7 +111,7 @@ export function demoSession(stage: DemoStage, caseId: string | null): UiSession 
           call("c9", "verify_text", { caseId: id }, "done", { ok: true, unknown: [] }),
         ],
         messages: [{ id: "m1", threadId: ROOT, text: ANSWER }],
-        metrics: { inputTokens: 18_420, outputTokens: 2_310, cacheReadTokens: 121_800, seconds: 31 },
+        metrics: { inputTokens: 140_220, outputTokens: 2_310, cacheReadTokens: 121_800, seconds: 31 },
       };
     case "triage":
       return {

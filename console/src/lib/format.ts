@@ -41,7 +41,7 @@ export const VERDICT: Record<Verdict, { label: string; tone: Tone }> = {
 
 export const usd = (n: number | null | undefined) => (n === null || n === undefined ? "Not priced" : n < 0.01 ? "under $0.01" : `$${n.toFixed(2)}`);
 
-export const tokens = (m: { inputTokens: number; outputTokens: number; cacheReadTokens: number } | null) => (m ? m.inputTokens + m.outputTokens + m.cacheReadTokens : 0);
+export const tokens = (m: { inputTokens: number; outputTokens: number; cacheReadTokens: number } | null) => (m ? m.inputTokens + m.outputTokens : 0);
 
 export const duration = (start: number, end: number | null) => {
   const s = Math.max(0, Math.round(((end ?? Date.now()) - start) / 1000));
