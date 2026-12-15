@@ -13,7 +13,7 @@ export function App() {
     <>
       <StatusBar route={route} />
       <div className="mx-auto max-w-[1440px] px-4 md:px-8 lg:px-12 xl:px-16">
-        {route.page === "home" && <HomePage overview={overview} />}
+        {(route.page === "dashboard" || route.page === "cases") && <HomePage overview={overview} />}
         {route.page === "triage" && <TriagePage overview={overview} />}
         {route.page === "case" && <CasePage key={route.caseId} caseId={route.caseId} />}
       </div>
