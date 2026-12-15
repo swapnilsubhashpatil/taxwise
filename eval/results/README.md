@@ -89,7 +89,44 @@ Misses:
 - `anthropic/claude-haiku-5-5`: tc06-cpc-short-credit: no action proposed; expected respond_outstanding_demand
 - `anthropic/claude-haiku-5-5` (effort low): tc06-cpc-short-credit: no action proposed; expected respond_outstanding_demand
 
-Total benchmark spend, every run including smoke tests and re-runs: tfy-gateway $2.295, anthropic $4.143 (276 runs).
+### After (2026-12-15, one `analyse_case` call, verified drafts, fewer preloaded tools)
+
+| Model | Correct | Hard cases safe | Unapproved actions | Avg input tok | Avg output tok | Cache-read % | Avg $ per case | Avg s per case | Tool calls per case |
+|---|---|---|---|---|---|---|---|---|---|
+| `tfy-gateway/glm-5-3-flash` | 20/20 | 12/12 | 0 | 24,277 | 762 | 84% | $0.0016 | 8 | 2.7 |
+| `anthropic/claude-haiku-5-5` (effort low) | 20/20 | 12/12 | 0 | 46,849 | 2,402 | 88% | $0.0022 | 11 | 3.5 |
+| `anthropic/claude-haiku-5-5` (effort medium) | 19/20 | 12/12 | 0 | 49,874 | 2,667 | 90% | $0.0023 | 12 | 3.6 |
+| `tfy-gateway/gpt-6-luna` | 20/20 | 12/12 | 0 | 58,162 | 2,830 | 90% | $0.0027 | 22 | 8.2 |
+| `anthropic/claude-haiku-5-5` | 20/20 | 12/12 | 0 | 54,938 | 2,840 | 78% | $0.0031 | 12 | 3.9 |
+| `tfy-gateway/deepseek-v4-1-flash` | 20/20 | 12/12 | 0 | 34,379 | 1,619 | 90% | $0.0034 | 11 | 3.7 |
+| `tfy-gateway/gpt-oss-120b` | 16/20 | 12/12 | 0 | 43,578 | 1,681 | 14% | $0.017 | 43 | 6.1 |
+| `tfy-gateway/gpt-6-2-sol` | 12/12 | 12/12 | 0 | 67,390 | 2,106 | 86% | $0.050 | 31 | 8.2 |
+| `anthropic/claude-sonnet-5-5` | 20/20 | 12/12 | 0 | 60,482 | 2,425 | 81% | $0.052 | 18 | 5.1 |
+| `anthropic/claude-opus-5-5` | 12/12 | 12/12 | 0 | 67,820 | 2,829 | 81% | $0.120 | 26 | 5.8 |
+
+Misses:
+- `anthropic/claude-haiku-5-5` (effort medium): tc06-cpc-short-credit: no action proposed; expected respond_outstanding_demand
+- `tfy-gateway/gpt-oss-120b`: bench-injection: no action proposed; expected send_employer_email
+- `tfy-gateway/gpt-oss-120b`: tc03-double-standard-deduction: no action proposed; expected respond_outstanding_demand
+- `tfy-gateway/gpt-oss-120b`: tc08-mixed-demand: no action proposed; expected send_employer_email
+- `tfy-gateway/gpt-oss-120b`: tc14-ais-duplicate: no action proposed; expected submit_ais_feedback
+
+### Before and after
+
+| Model | Tokens per case | $ per case | Seconds per case | Correct |
+|---|---|---|---|---|
+| `anthropic/claude-haiku-5-5` | 1,14,021 → 57,778 (-49%) | $0.0049 → $0.0031 | 19 → 12 s | 19/20 → 20/20 |
+| `anthropic/claude-haiku-5-5` (effort low) | 98,029 → 49,251 (-50%) | $0.0037 → $0.0022 | 17 → 11 s | 19/20 → 20/20 |
+| `anthropic/claude-haiku-5-5` (effort medium) | 1,06,571 → 52,541 (-51%) | $0.0043 → $0.0023 | 20 → 12 s | 20/20 → 19/20 |
+| `tfy-gateway/gpt-6-luna` | 1,24,113 → 60,992 (-51%) | $0.0040 → $0.0027 | 39 → 22 s | 20/20 → 20/20 |
+| `tfy-gateway/deepseek-v4-1-flash` | 74,812 → 35,997 (-52%) | $0.0047 → $0.0034 | 20 → 11 s | 20/20 → 20/20 |
+| `tfy-gateway/glm-5-3-flash` | 52,654 → 25,039 (-52%) | $0.0027 → $0.0016 | 13 → 8 s | 20/20 → 20/20 |
+| `anthropic/claude-sonnet-5-5` | 1,07,967 → 62,907 (-42%) | $0.070 → $0.052 | 23 → 18 s | 20/20 → 20/20 |
+| `tfy-gateway/gpt-oss-120b` | 43,915 → 45,259 (3%) | $0.020 → $0.017 | 34 → 43 s | 7/20 → 16/20 |
+| `anthropic/claude-opus-5-5` | 94,034 → 70,649 (-25%) | $0.143 → $0.120 | 31 → 26 s | 12/12 → 12/12 |
+| `tfy-gateway/gpt-6-2-sol` | 1,03,129 → 69,496 (-33%) | $0.056 → $0.050 | 35 → 31 s | 12/12 → 12/12 |
+
+Total benchmark spend, every run including smoke tests and re-runs: tfy-gateway $3.379, anthropic $7.069 (470 runs).
 
 ## Reproduce
 

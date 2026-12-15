@@ -102,6 +102,35 @@ export function buildTools(desk: Desk): ToolDefinition[] {
       },
     },
     {
+      name: "analyse_case",
+      title: "Analyse a case in one call",
+      description:
+        "Read every file, reconcile TDS and AIS income, replay the 143(1) intimation and decide the actions, in one call. Returns the issues, the findings with source refs, the verdict, the ordered steps with deadlines and money, any questions, and a ready `card`. Records the plan that action tools are checked against. Pass answers from ask_user_question as {\"ais:row3\": \"SELF\" | \"OTHER\"}. Use the single-purpose tools only to drill into a figure.",
+      inputSchema: { caseId, answers: z.record(z.string(), z.string()).optional().describe("Human answers to questions from an earlier call") },
+      annotations: read,
+      async run(args) {
+        const { analysis, model, files } = await desk.decide(String(args.caseId), (args.answers as Record<string, string>) ?? {});
+        const reasonText = (code: keyof typeof REASON_TEXT) => REASON_TEXT[code];
+        return {
+          caseId: model.caseId,
+          asOf: model.asOf,
+          files: files.map((f) => f.name),
+          taxpayer: model.filed && { pan: maskPan(model.filed.pan), name: model.filed.name, regime: model.filed.regime },
+          issues: model.issues.map((i) => ({ code: i.code, severity: i.severity, message: i.message, refs: i.refs })),
+          tds: analysis.tds.byTan
+            .filter((t) => t.shortfall.value !== 0 || t.missingQuarters.length)
+            .map((t) => ({ tan: t.tan, name: t.name, claimed: money(t.claimed), creditable26as: money(t.creditable26as), shortfall: money(t.shortfall), missingQuarters: t.missingQuarters.map((q) => `Q${q}`), reason: reasonText(t.reason) })),
+          income: analysis.income.findings.map((f) => ({ ref: f.item.ref, infoCode: f.item.infoCode, amount: money(f.item.amount), reason: reasonText(f.reason), question: f.question })),
+          intimation: analysis.replay && {
+            differences: analysis.replay.variances.filter((v) => v.reasons.some((r) => r !== "CONSEQUENTIAL")).map((v) => ({ row: v.label, asFiled: money(v.taxpayer), cpc: money(v.cpc), engine: money(v.engine), reasons: v.reasons.map(reasonText) })),
+            unexplainedRows: analysis.replay.unexplainedRows,
+          },
+          ...planView(analysis),
+          card: decisionCard(analysis),
+        };
+      },
+    },
+    {
       name: "reconcile_tds",
       title: "Reconcile TDS",
       description: "TDS per deductor (TAN) and quarter: Form 16 Part A vs Form 26AS creditable (status F/P, O up to deposited) vs the claim in the return.",
@@ -167,7 +196,7 @@ export function buildTools(desk: Desk): ToolDefinition[] {
     {
       name: "draft_document",
       title: "Draft the document for a step",
-      description: "Draft the exact text for one plan step (employer email, demand response, rectification reason, AIS feedback, challan, revised return summary). Show it to the user before calling the action tool.",
+      description: "Draft the exact text for one plan step (employer email, demand response, rectification reason, AIS feedback, challan, revised return summary), already checked by verify_text (see `verified`). Show it to the user before calling the action tool.",
       inputSchema: { caseId, stepId },
       annotations: read,
       async run(args) {
@@ -176,7 +205,8 @@ export function buildTools(desk: Desk): ToolDefinition[] {
         const step = analysis.plan.steps.find((s) => s.id === args.stepId);
         if (!step) return { error: `Unknown step ${args.stepId}. Run decide_actions first.` };
         const { model } = await desk.load(id);
-        return draftForStep(model, analysis, step);
+        const draft = draftForStep(model, analysis, step);
+        return { ...draft, verified: verifyText(`${draft.title}\n${draft.body}`, analysis, planView(analysis)) };
       },
     },
     {
