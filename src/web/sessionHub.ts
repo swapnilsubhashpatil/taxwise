@@ -31,6 +31,7 @@ export interface UiPending {
 export interface UiSession {
   id: string;
   agent: string;
+  model?: string | null;
   caseId: string | null;
   title: string;
   status: "starting" | "running" | "paused" | "done" | "error";
@@ -49,6 +50,7 @@ export interface UiSession {
 export interface RunSummary {
   id: string;
   agent: string;
+  model: string | null;
   caseId: string | null;
   title: string;
   status: UiSession["status"];
@@ -84,6 +86,7 @@ export function summarise(s: UiSession): RunSummary {
   return {
     id: s.id,
     agent: s.agent,
+    model: s.model ?? null,
     caseId: s.caseId,
     title: s.title,
     status: s.status,
@@ -171,7 +174,7 @@ export class SessionHub {
     return () => live.listeners.delete(listener);
   }
 
-  async start(agent: string, prompt: string, caseId: string | null): Promise<UiSession> {
+  async start(agent: string, prompt: string, caseId: string | null, model: string | null = null): Promise<UiSession> {
     const { data } = await this.tf.sessions.create({ agent: { name: agent } });
     const title = (caseId ? `${caseId}: ${prompt}` : prompt).slice(0, 50);
     await this.tf.sessions.update(data.id, { title }).catch(() => undefined);
@@ -179,6 +182,7 @@ export class SessionHub {
       ui: {
         id: data.id,
         agent,
+        model,
         caseId,
         title,
         status: "starting",
