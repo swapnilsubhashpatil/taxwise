@@ -63,7 +63,7 @@ function PhaseItem({ phase, index, last }: { phase: Phase; index: number; last: 
         {actions.length > 0 && <ul className="mt-2">{actions.map((c) => <ActionRow key={c.id} call={c} />)}</ul>}
         {phase.calls.length > 0 && (
           <>
-            <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="link mt-1.5 inline-flex items-center gap-1 text-xs">
+            <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="btn mt-2 min-h-7 px-2.5 text-xs">
               {open ? "Hide" : "Show"} {phase.calls.length} tool {phase.calls.length === 1 ? "call" : "calls"}
               <Icon name="chevron" size={12} className={cx(open && "rotate-180")} />
             </button>

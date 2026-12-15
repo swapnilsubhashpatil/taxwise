@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Badge } from "../../components/Badge.tsx";
 import { DropZone } from "../../components/DropZone.tsx";
+import { Dropdown } from "../../components/Dropdown.tsx";
 import { Icon } from "../../components/Icon.tsx";
 import { Message } from "../../components/Message.tsx";
 import { api, type DocKind, type IntakePreview, type LibraryCase, type UploadFile } from "../../lib/api.ts";
@@ -105,16 +106,19 @@ function UploadTab({ onSaved, initial }: { onSaved: (id: string) => void; initia
                     </span>
                   </span>
                   {(unknown || f.kind) && (
-                    <label className="text-xs text-hushed">
-                      <span className="sr-only">Document type for {f.name}</span>
-                      <select className="field min-h-8 py-1 text-sm" value={f.kind ?? ""} onChange={(e) => setKind(f.name, e.target.value as DocKind)}>
-                        <option value="" disabled>Pick a type</option>
-                        {KINDS.map((k) => <option key={k.kind} value={k.kind}>{k.label}</option>)}
-                      </select>
-                    </label>
+                    <Dropdown
+                      label={`Document type for ${f.name}`}
+                      hideLabel
+                      size="sm"
+                      className="w-[210px]"
+                      value={f.kind ?? ""}
+                      placeholder="Pick a type"
+                      onChange={(k) => setKind(f.name, k)}
+                      options={KINDS.map((k) => ({ value: k.kind, label: k.label }))}
+                    />
                   )}
-                  <button type="button" className="link" onClick={() => drop(f.name)} aria-label={`Remove ${f.name}`}>
-                    <Icon name="close" size={16} />
+                  <button type="button" className="btn min-h-8 px-2" onClick={() => drop(f.name)} aria-label={`Remove ${f.name}`}>
+                    <Icon name="close" size={14} />
                   </button>
                 </li>
               );
@@ -312,7 +316,7 @@ export function NewCaseDrawer({ open, initial, onClose, onCreated }: { open: boo
             <Icon name="close" />
           </button>
         </div>
-        <div role="tablist" aria-label="How to add the case" className="mt-4 flex gap-5 overflow-x-auto">
+        <div role="tablist" aria-label="How to add the case" className="mt-4 flex gap-5 overflow-x-auto overflow-y-hidden">
           {TABS.map((t) => (
             <button
               key={t.id}

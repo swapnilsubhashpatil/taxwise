@@ -38,7 +38,7 @@ export function SourceViewer({ files, focus, onPick }: Props) {
               type="button"
               aria-pressed={f.name === active.name}
               onClick={() => onPick(f.name)}
-              className={cx("w-full rounded-button px-3 py-2 text-left text-sm whitespace-nowrap", f.name === active.name ? "bg-frame text-text" : "link hover:bg-frame")}
+              className={cx("w-full rounded-button px-3 py-2 text-left text-sm whitespace-nowrap", f.name === active.name ? "border border-ink-700 bg-frame text-text" : "border border-line bg-white text-hushed hover:border-line-input hover:text-text")}
             >
               {labelFor(f.name)}
               <span className="figure block text-xs text-hushed">{f.name}</span>
